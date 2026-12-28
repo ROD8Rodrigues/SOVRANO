@@ -198,6 +198,16 @@ Anthropic Messages, or Gemini. JSON alone does not translate an arbitrary
 proprietary protocol; a provider with a different request, streaming, tool-call,
 or response shape needs a small backend adapter.
 
+### SOVRANO Claud
+
+The bundled SOVRANO Claud plugin connects to the separate
+[SOVRANO-CLAUD engine](https://github.com/ROD8Rodrigues/SOVRANO-CLAUD).
+Start the engine, then activate the plugin and select `sovrano-claud`.
+The default API base URL is `http://localhost:8000/v1`, as seen by the
+WebUI backend. If the engine requires authentication, set `SOVRANO_API_KEY`
+in the backend environment for the bundled route. For a connection override,
+save a credential for the effective route in the account's plugin settings.
+
 ### OpenAI Image Generation
 
 The bundled OpenAI provider exposes the Image API at

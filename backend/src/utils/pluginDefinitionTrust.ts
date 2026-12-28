@@ -60,6 +60,8 @@ export const BUNDLED_PLUGIN_DEFINITION_FINGERPRINTS: Readonly<
     '16e96eb41aff47da6bc192f5c6cd63dbcb8ae526a45ac2d43652f62c999dee17',
   'qwen-tts':
     '3a663efb46a9a228a78f850996b8006e886a67c32b52d0e31627586f856a9ba9',
+  'sovrano-claud':
+    '34da6ffff1dde743fd4c279bd1ec9418b1346c4b17d2233a434d461c13156339',
 });
 
 const RUNTIME_DEFINITION_FIELDS = new Set([
