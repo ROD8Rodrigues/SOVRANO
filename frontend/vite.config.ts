@@ -65,7 +65,10 @@ const getLatestReleaseNotes = () => {
     return {
       version: first[1],
       date: first[2],
-      body: changelog.slice(start, end).trim(),
+      body: changelog
+        .slice(start, end)
+        .trim()
+        .replace(/\bLibre WebUI\b/g, 'SOVRANO'),
     };
   } catch {
     return null;

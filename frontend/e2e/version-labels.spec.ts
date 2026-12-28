@@ -51,3 +51,20 @@ test('development image suffix appears on Login', async ({ page }) => {
     developmentVersion
   );
 });
+
+test('release notes display the SOVRANO brand and repository', async ({
+  page,
+}) => {
+  await mockLibreWebUiApi(page, {
+    systemInfo: baseSystemInfo,
+    showWhatsNew: true,
+  });
+  await page.goto('/');
+
+  const releaseNotes = page.getByRole('dialog');
+  await expect(releaseNotes).toBeVisible();
+  await expect(releaseNotes).not.toContainText('Libre WebUI');
+  await expect(
+    releaseNotes.getByRole('link', { name: /star/i })
+  ).toHaveAttribute('href', 'https://github.com/ROD8Rodrigues/SOVRANO');
+});

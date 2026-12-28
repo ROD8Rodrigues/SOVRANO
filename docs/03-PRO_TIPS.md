@@ -450,8 +450,8 @@ Then open the machine’s LAN or Tailscale IP **on port 8080** from the other de
 tells you when you're current, links the release page when you're behind, and
 says so when a `-dev` build is running ahead of the pinned release. The same
 line has a **View changelog** button that reopens the release notes you saw
-after upgrading — and if Libre WebUI is useful to you, the **Star on GitHub**
-link there is the easiest way to help others find it.
+after upgrading. The app displays the notes with SOVRANO branding, and the
+**Star on GitHub** link opens the SOVRANO repository.
 
 ## Keep Docs and UI in Sync
 

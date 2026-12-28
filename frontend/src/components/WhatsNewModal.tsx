@@ -116,7 +116,7 @@ export const WhatsNewModal: React.FC<WhatsNewModalProps> = ({
 
           <div className='flex items-center justify-between gap-3 border-t border-gray-200/70 px-6 py-4 dark:border-white/8'>
             <a
-              href='https://github.com/libre-webui/libre-webui'
+              href='https://github.com/ROD8Rodrigues/SOVRANO'
               target='_blank'
               rel='noopener noreferrer'
               className='inline-flex min-w-0 items-center gap-1.5 text-xs text-gray-500 transition-colors hover:text-gray-900 dark:text-dark-500 dark:hover:text-dark-900'

@@ -78,7 +78,7 @@ export const DemoModeBanner: React.FC<DemoModeBannerProps> = ({
             className='h-8 px-2 text-white/70 hover:bg-white/10 hover:text-white dark:text-gray-950/70 dark:hover:bg-black/6 dark:hover:text-gray-950'
             onClick={() =>
               window.open(
-                'https://github.com/libre-webui/libre-webui',
+                'https://github.com/ROD8Rodrigues/SOVRANO',
                 '_blank',
                 'noopener,noreferrer'
               )
