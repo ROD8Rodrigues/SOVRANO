@@ -45,8 +45,11 @@
     "skipToContent": "Přeskočit na obsah"
   },
   "brand": {
-    "name": "Libre WebUI",
-    "shortName": "Libre"
+    "name": "SOVRANO",
+    "shortName": "SOVRANO",
+    "category": "Personal Intelligence System",
+    "slogan": "Intelligenza senza compromessi.",
+    "customization": "© 2026 Christopher Chanquet — SOVRANO."
   },
   "appInitialization": {
     "ollamaUnavailable": "Služba Ollama není dostupná. Modely pluginů lze stále používat.",
@@ -129,7 +132,7 @@
     "jwtDescription": "JWT autentizace s GitHub OAuth",
     "github": "GitHub",
     "provider": "Poskytovatel",
-    "tagline": "Váš AI stack by měl odpovídat vám.",
+    "tagline": "Intelligenza senza compromessi.",
     "selfHosted": "Vlastní hosting · Apache 2.0",
     "highlights": {
       "local": {
@@ -222,9 +225,9 @@
   },
   "setup": {
     "welcome": {
-      "title": "Vítejte v Libre WebUI",
+      "title": "Vítejte v SOVRANO",
       "subtitle": "Začněme",
-      "description": "Nastavte Libre WebUI v několika jednoduchých krocích",
+      "description": "Nastavte SOVRANO v několika jednoduchých krocích",
       "createAdmin": "Vytvořit účet správce",
       "features": {
         "secure": {
@@ -244,7 +247,7 @@
     "admin": {
       "title": "Vytvořit účet správce",
       "subtitle": "Nastavení správce",
-      "description": "Vytvořte první účet správce pro vaši instanci Libre WebUI",
+      "description": "Vytvořte první účet správce pro vaši instanci SOVRANO",
       "usernamePlaceholder": "Zadejte jméno správce",
       "passwordPlaceholder": "Zadejte heslo (alespoň 12 znaků)",
       "confirmPlaceholder": "Potvrďte heslo",
@@ -254,7 +257,7 @@
       "failed": "Nepodařilo se vytvořit účet správce",
       "approvalUnexpected": "Počátečního správce nebylo možné aktivovat. Zkuste to znovu.",
       "fillAllFields": "Vyplňte všechna pole",
-      "note": "Toto bude hlavní účet správce pro vaši instanci Libre WebUI"
+      "note": "Toto bude hlavní účet správce pro vaši instanci SOVRANO"
     },
     "encryptionKey": {
       "title": "Uložte šifrovací klíč",
@@ -270,7 +273,7 @@
       "envNote": "Tento klíč je také uložen v souboru backend/.env jako ENCRYPTION_KEY",
       "acknowledgment": "Uložil jsem šifrovací klíč na bezpečné místo a chápu, že jeho ztráta může vést ke ztrátě dat.",
       "confirmRequired": "Potvrďte, že jste uložili šifrovací klíč",
-      "continue": "Pokračovat do Libre WebUI",
+      "continue": "Pokračovat do SOVRANO",
       "loadFailed": "Šifrovací klíč se nepodařilo načíst. Pro pokračování to zkuste znovu."
     },
     "connectModels": {
@@ -1172,7 +1175,7 @@
       "toSkip": "k přeskočení",
       "documents": "Dokumenty",
       "warnings": "Varování",
-      "refreshAfterImportFailed": "Data byla importována, ale některá zobrazení se nepodařilo obnovit. Načtěte Libre WebUI znovu, aby se zobrazily všechny změny.",
+      "refreshAfterImportFailed": "Data byla importována, ale některá zobrazení se nepodařilo obnovit. Načtěte SOVRANO znovu, aby se zobrazily všechny změny.",
       "exportSuccess": "Přenositelný datový archiv byl exportován",
       "exportFailed": "Export se nezdařil",
       "importSuccess": "Přenositelný datový archiv byl importován",
@@ -1181,7 +1184,7 @@
         "invalidJson": "Přenositelný archiv neobsahuje platný JSON.",
         "objectRequired": "Přenositelný archiv musí obsahovat objekt JSON.",
         "unsupportedVersion": "Nepodporovaná verze přenositelného archivu {{version}}.",
-        "unrecognized": "Tento soubor není přenositelným archivem Libre WebUI."
+        "unrecognized": "Tento soubor není přenositelným archivem SOVRANO."
       },
       "errors": "Chyby",
       "archivedChats": {
@@ -1244,6 +1247,11 @@
         "ahead": "Jste před posledním vydáním ({{version}})",
         "checkFailed": "Nepodařilo se zkontrolovat aktualizace",
         "viewChangelog": "Zobrazit seznam změn"
+      },
+      "legal": {
+        "title": "Legal & customization",
+        "basedOn": "SOVRANO is a customized distribution of Libre WebUI. Original code © 2025 Kroonen AI, Inc. and contributors, licensed under the Apache License, Version 2.0.",
+        "license": "Apache License 2.0"
       }
     },
     "groups": {
@@ -1460,7 +1468,7 @@
       "saveFile": "Uložit soubor",
       "formatCode": "Formátovat kód"
     },
-    "description": "Všechny klávesové zkratky dostupné v Libre WebUI.",
+    "description": "Všechny klávesové zkratky dostupné v SOVRANO.",
     "newChat": "Nový chat",
     "newWork": "Nová relace Work",
     "openPalette": "Otevřít příkazovou paletu"
@@ -1854,7 +1862,7 @@
   "userManager": {
     "title": "Správa uživatelů",
     "subtitle": "Spravujte uživatelské účty a oprávnění",
-    "pageDescription": "Spravujte uživatelské účty, oprávnění a řízení přístupu pro vaši instanci Libre WebUI.",
+    "pageDescription": "Spravujte uživatelské účty, oprávnění a řízení přístupu pro vaši instanci SOVRANO.",
     "sections": {
       "users": "Uživatelé",
       "access": "Přístup a zásady",
@@ -2268,7 +2276,7 @@
       "title": "Zatím žádná volání poskytovatelů",
       "description": "Požadavky se zde zobrazí, jakmile poskytovatel nebo agent zpracuje chat, Work, vektory, obrázky, řeč, zvuk nebo video."
     },
-    "privacyNote": "Využití požadavků poskytovatelů a agentů se zaznamenává na serveru. Libre WebUI ukládá poskytovatele, model, časování, stav a nahlášené čítače — nikdy výzvy, odpovědi, endpointy, přihlašovací údaje ani těla chyb poskytovatele. Součty tokenů zahrnují pouze volání, kde poskytovatel vrátil metadata o využití.",
+    "privacyNote": "Využití požadavků poskytovatelů a agentů se zaznamenává na serveru. SOVRANO ukládá poskytovatele, model, časování, stav a nahlášené čítače — nikdy výzvy, odpovědi, endpointy, přihlašovací údaje ani těla chyb poskytovatele. Součty tokenů zahrnují pouze volání, kde poskytovatel vrátil metadata o využití.",
     "heatmap": {
       "title": "Rok aktivity",
       "description": "Denní volání poskytovatelů za poslední rok, obarvená podle nejpoužívanějšího modelu daného dne.",
@@ -2291,7 +2299,7 @@
   "systemPage": {
     "eyebrow": "Správa",
     "title": "Systém",
-    "description": "Monitorujte stroj a běhové prostředí hostující tuto instanci Libre WebUI.",
+    "description": "Monitorujte stroj a běhové prostředí hostující tuto instanci SOVRANO.",
     "updated": "Aktualizováno {{date}}",
     "refresh": "Obnovit systémové informace",
     "loadFailed": "Systémové informace nelze načíst.",
@@ -2309,7 +2317,7 @@
     },
     "host": {
       "title": "Hostitel a běhové prostředí",
-      "description": "Operační systém, procesor a detaily procesu Libre WebUI.",
+      "description": "Operační systém, procesor a detaily procesu SOVRANO.",
       "container": "Kontejnerové běhové prostředí",
       "native": "Nativní běhové prostředí",
       "hostname": "Název hostitele",
@@ -2317,7 +2325,7 @@
       "processor": "Procesor",
       "logicalCpus": "logických CPU",
       "loadAverage": "Průměrné zatížení · 1 / 5 / 15 min",
-      "libreVersion": "Libre WebUI",
+      "libreVersion": "SOVRANO",
       "nodeVersion": "Node.js",
       "process": "Proces",
       "workingDirectory": "Pracovní adresář"
@@ -2369,7 +2377,7 @@
       "internal": "interní",
       "empty": "Běhovému prostředí aplikace nejsou viditelná žádná síťová rozhraní."
     },
-    "securityNote": "Tato stránka je přístupná pouze správcům. Server vrací pouze provozní shrnutí: neodhaluje proměnné prostředí, přihlašovací údaje, Docker štítky, připojené svazky, příkazy kontejnerů ani inspect payloady. Když běží Libre WebUI v kontejneru, detaily o CPU a paměti hostitele pocházejí z Docker Engine, pokud je dostupný lokální socket; ostatní hodnoty popisují běhové prostředí aplikace.",
+    "securityNote": "Tato stránka je přístupná pouze správcům. Server vrací pouze provozní shrnutí: neodhaluje proměnné prostředí, přihlašovací údaje, Docker štítky, připojené svazky, příkazy kontejnerů ani inspect payloady. Když běží SOVRANO v kontejneru, detaily o CPU a paměti hostitele pocházejí z Docker Engine, pokud je dostupný lokální socket; ostatní hodnoty popisují běhové prostředí aplikace.",
     "work": {
       "title": "Work",
       "description": "Sandboxy napříč všemi uživateli",
@@ -2553,9 +2561,9 @@
     "referenceTranscript": "Přesný přepis referenční nahrávky",
     "referenceTranscriptPlaceholder": "Zadejte přesně to, co zazní v referenční nahrávce…",
     "referenceAudioTooLarge": "Referenční zvuk musí mít velikost nejvýše {{max}}.",
-    "cloneConsent": "Klonujte hlas pouze se souhlasem mluvčího. Nahrávka se pro toto generování odešle vybranému poskytovateli a Libre WebUI ji neukládá.",
+    "cloneConsent": "Klonujte hlas pouze se souhlasem mluvčího. Nahrávka se pro toto generování odešle vybranému poskytovateli a SOVRANO ji neukládá.",
     "saveVoiceProfile": "Uložit jako opakovaně použitelný hlas",
-    "saveVoiceProfileDescription": "Bezpečně uložte tuto referenční nahrávku a přepis. Libre WebUI je odešle vybranému poskytovateli s každou dávkou řeči, která tento hlas používá.",
+    "saveVoiceProfileDescription": "Bezpečně uložte tuto referenční nahrávku a přepis. SOVRANO je odešle vybranému poskytovateli s každou dávkou řeči, která tento hlas používá.",
     "voiceProfileName": "Název uloženého hlasu",
     "voiceProfileNamePlaceholder": "Například Můj hlas",
     "voiceStorageConsent": "Potvrzuji, že mám svolení mluvčího tento hlas klonovat a uložit. Reference zůstane uložená, dokud ji neodstraním.",
@@ -2849,7 +2857,7 @@
       "noModelSelected": "Není vybrán žádný model kompatibilní s režimem Práce.",
       "mentionAgents": "Zmínit agenta",
       "engine": "Engine",
-      "libreModels": "Modely Libre WebUI",
+      "libreModels": "Modely SOVRANO",
       "strandsDisabled": "Engine Strands není pro váš účet k dispozici.",
       "modelLabel": "Model"
     },
@@ -3241,7 +3249,7 @@
     "title": "Co je nového",
     "releaseNotes": "Poznámky k vydání",
     "cta": "Dobře, jdeme na to",
-    "starAsk": "Líbí se vám Libre WebUI? Dejte hvězdičku na GitHubu"
+    "starAsk": "Líbí se vám SOVRANO? Dejte hvězdičku na GitHubu"
   },
   "notes": {
     "title": "Poznámky",
@@ -3730,7 +3738,7 @@
     "description": "Nástrojové servery, které model může volat, a schválení, která jste jim udělili.",
     "approvalNotice": "Nástroje, které mění data mimo chat, si vždy říkají o schválení, pokud jste danému nástroji neudělili trvalé schválení nebo schválení pro tento chat.",
     "registerServer": "Zaregistrovat server",
-    "registerHint": "Libre WebUI si server jednou přečte a připne nástroje, které nabízí. Později server obnovte, aby se změny promítly.",
+    "registerHint": "SOVRANO si server jednou přečte a připne nástroje, které nabízí. Později server obnovte, aby se změny promítly.",
     "editServer": "Upravit server",
     "empty": "Žádné nástrojové servery",
     "emptyHintAdmin": "Zaregistrujte server OpenAPI nebo MCP, aby měl model co volat.",
@@ -4195,7 +4203,7 @@
   },
   "strands": {
     "title": "Strands",
-    "subtitle": "Vestavěný agentní engine běžící na vašich modelech Libre WebUI.",
+    "subtitle": "Vestavěný agentní engine běžící na vašich modelech SOVRANO.",
     "subtitleVersion": "Vestavěný agentní engine, harness {{version}}.",
     "newSession": "Nová relace",
     "sessions": "Relace",

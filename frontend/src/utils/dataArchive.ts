@@ -96,6 +96,6 @@ export function parsePortableArchiveJson(
   if (archive.format === LEGACY_FORMAT) return archive;
   throw new PortableArchiveParseError(
     'unrecognized',
-    'This file is not a Libre WebUI portable archive.'
+    'This file is not a SOVRANO portable archive.'
   );
 }

@@ -173,7 +173,7 @@ function WorkAvatar({
     return (
       <div
         role='img'
-        aria-label='Libre WebUI'
+        aria-label='SOVRANO'
         data-testid='work-assistant-avatar'
         className={cn(
           'flex shrink-0 items-center justify-center rounded-full border border-line bg-surface-raised text-ink shadow-subtle',

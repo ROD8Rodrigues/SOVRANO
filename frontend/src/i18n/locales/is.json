@@ -45,8 +45,11 @@
     "skipToContent": "Fara í efni"
   },
   "brand": {
-    "name": "Libre WebUI",
-    "shortName": "Libre"
+    "name": "SOVRANO",
+    "shortName": "SOVRANO",
+    "category": "Personal Intelligence System",
+    "slogan": "Intelligenza senza compromessi.",
+    "customization": "© 2026 Christopher Chanquet — SOVRANO."
   },
   "appInitialization": {
     "ollamaUnavailable": "Ollama-þjónustan er ekki tiltæk. Enn er hægt að nota líkön úr viðbótum.",
@@ -129,7 +132,7 @@
     "jwtDescription": "JWT-auðkenning með GitHub OAuth",
     "github": "GitHub",
     "provider": "Veitandi",
-    "tagline": "AI-stafli þinn á að svara þér.",
+    "tagline": "Intelligenza senza compromessi.",
     "selfHosted": "Sjálvhýst · Apache 2.0",
     "highlights": {
       "local": {
@@ -222,9 +225,9 @@
   },
   "setup": {
     "welcome": {
-      "title": "Velkomin í Libre WebUI",
+      "title": "Velkomin í SOVRANO",
       "subtitle": "Byrjum",
-      "description": "Settu upp Libre WebUI í örfáum skrefum",
+      "description": "Settu upp SOVRANO í örfáum skrefum",
       "createAdmin": "Stofna stjórnendareikning",
       "features": {
         "secure": {
@@ -244,7 +247,7 @@
     "admin": {
       "title": "Stofna stjórnendareikning",
       "subtitle": "Uppsetning stjórnanda",
-      "description": "Stofnaðu fyrsta stjórnandareikninginn fyrir Libre WebUI",
+      "description": "Stofnaðu fyrsta stjórnandareikninginn fyrir SOVRANO",
       "usernamePlaceholder": "Sláðu inn notandanafn stjórnanda",
       "passwordPlaceholder": "Sláðu inn lykilorð (minnst 12 stafir)",
       "confirmPlaceholder": "Staðfestu lykilorðið",
@@ -254,7 +257,7 @@
       "failed": "Ekki tókst að stofna stjórnendareikning",
       "approvalUnexpected": "Ekki tókst að virkja upphaflega stjórnandann. Reyndu aftur.",
       "fillAllFields": "Fylltu út alla reiti",
-      "note": "Þetta verður aðal stjórnandareikningurinn fyrir Libre WebUI"
+      "note": "Þetta verður aðal stjórnandareikningurinn fyrir SOVRANO"
     },
     "encryptionKey": {
       "title": "Vistaðu dulritunarlyklinn þinn",
@@ -270,7 +273,7 @@
       "envNote": "Þessi lykill er einnig vistaður í backend/.env skránni sem ENCRYPTION_KEY",
       "acknowledgment": "Ég hef vistað dulritunarlyklinn minn á öruggum stað og skil að ef ég týni honum gætu gögn glatast.",
       "confirmRequired": "Staðfestu að þú hafir vistað dulritunarlyklinn",
-      "continue": "Halda áfram í Libre WebUI",
+      "continue": "Halda áfram í SOVRANO",
       "loadFailed": "Ekki tókst að hlaða dulkóðunarlyklinum. Reyndu aftur til að halda áfram."
     },
     "connectModels": {
@@ -1172,7 +1175,7 @@
       "toSkip": "til að sleppa",
       "documents": "Skjöl",
       "warnings": "Viðvaranir",
-      "refreshAfterImportFailed": "Gögn voru flutt inn, en ekki tókst að endurnýja sumar sýnir. Endurhlaðið Libre WebUI til að sjá allar breytingar.",
+      "refreshAfterImportFailed": "Gögn voru flutt inn, en ekki tókst að endurnýja sumar sýnir. Endurhlaðið SOVRANO til að sjá allar breytingar.",
       "exportSuccess": "Færanlegt gagnasafn var flutt út",
       "exportFailed": "Útflutningur mistókst",
       "importSuccess": "Færanlegt gagnasafn var flutt inn",
@@ -1181,7 +1184,7 @@
         "invalidJson": "Færanlega safnið er ekki gilt JSON.",
         "objectRequired": "Færanlega safnið verður að innihalda JSON-hlut.",
         "unsupportedVersion": "Óstudd útgáfa færanlegs safns: {{version}}.",
-        "unrecognized": "Þessi skrá er ekki færanlegt Libre WebUI-safn."
+        "unrecognized": "Þessi skrá er ekki færanlegt SOVRANO-safn."
       },
       "errors": "Villur",
       "archivedChats": {
@@ -1244,6 +1247,11 @@
         "ahead": "Á undan nýjustu útgáfunni ({{version}})",
         "checkFailed": "Ekki tókst að athuga uppfærslur",
         "viewChangelog": "Skoða breytingaskrá"
+      },
+      "legal": {
+        "title": "Legal & customization",
+        "basedOn": "SOVRANO is a customized distribution of Libre WebUI. Original code © 2025 Kroonen AI, Inc. and contributors, licensed under the Apache License, Version 2.0.",
+        "license": "Apache License 2.0"
       }
     },
     "groups": {
@@ -1460,7 +1468,7 @@
       "saveFile": "Vista skrá",
       "formatCode": "Forsníða kóða"
     },
-    "description": "Allar flýtileiðir sem eru í boði í Libre WebUI.",
+    "description": "Allar flýtileiðir sem eru í boði í SOVRANO.",
     "newChat": "Nýtt spjall",
     "newWork": "Ný Work-lota",
     "openPalette": "Opna skipanaspjaldið"
@@ -1854,7 +1862,7 @@
   "userManager": {
     "title": "Notendastjórnun",
     "subtitle": "Stjórnaðu notendareikningum og heimildum",
-    "pageDescription": "Stjórnaðu notendareikningum, heimildum og aðgangsstýringum fyrir Libre WebUI tilvikið þitt.",
+    "pageDescription": "Stjórnaðu notendareikningum, heimildum og aðgangsstýringum fyrir SOVRANO tilvikið þitt.",
     "sections": {
       "users": "Notendur",
       "access": "Aðgangur og reglur",
@@ -2268,7 +2276,7 @@
       "title": "Engar beiningar til þjónustu enn",
       "description": "Beiðnir birtast hér eftir að þjónustuveitandi eða umboðsaðili afgreiðir spjall, Work, innfellingar, myndir, tal, hljóð eða myndskeið."
     },
-    "privacyNote": "Notkun vegna beiðna til þjónustuveitenda og umboðsaðila er skráð á netþjóninum. Libre WebUI geymir þjónustu, líkan, tímasetningu, stöðu og skráða teljara—aldrei kvaðningu, svör, endapunkta, skilríki eða villumeldingar þjónustu. Heildarfjöldi táknanna inniheldur aðeins beiningar þar sem þjónustan skilaði notkunarmetögögnum.",
+    "privacyNote": "Notkun vegna beiðna til þjónustuveitenda og umboðsaðila er skráð á netþjóninum. SOVRANO geymir þjónustu, líkan, tímasetningu, stöðu og skráða teljara—aldrei kvaðningu, svör, endapunkta, skilríki eða villumeldingar þjónustu. Heildarfjöldi táknanna inniheldur aðeins beiningar þar sem þjónustan skilaði notkunarmetögögnum.",
     "heatmap": {
       "title": "Ár af virkni",
       "description": "Dagleg köll til veitna síðastliðið ár, lituð eftir mest notaða líkani hvers dags.",
@@ -2291,7 +2299,7 @@
   "systemPage": {
     "eyebrow": "Stjórnun",
     "title": "Kerfi",
-    "description": "Fylgstu með vél og keyrsluumhverfi sem hýsa þetta Libre WebUI tilvik.",
+    "description": "Fylgstu með vél og keyrsluumhverfi sem hýsa þetta SOVRANO tilvik.",
     "updated": "Uppfært {{date}}",
     "refresh": "Endurlesa kerfisupplýsingar",
     "loadFailed": "Ekki tókst að hlaða kerfisupplýsingum.",
@@ -2309,7 +2317,7 @@
     },
     "host": {
       "title": "Netþjónn & keyrsluumhverfi",
-      "description": "Stýrikerfi, örgjörvi og upplýsingar um Libre WebUI ferli.",
+      "description": "Stýrikerfi, örgjörvi og upplýsingar um SOVRANO ferli.",
       "container": "Keyrsluumhverfi gáms",
       "native": "Native keyrsluumhverfi",
       "hostname": "Vélarheiti",
@@ -2317,7 +2325,7 @@
       "processor": "Örgjörvi",
       "logicalCpus": "rökrænir örgjörvar",
       "loadAverage": "Meðalálag · 1 / 5 / 15 mín",
-      "libreVersion": "Libre WebUI",
+      "libreVersion": "SOVRANO",
       "nodeVersion": "Node.js",
       "process": "Ferli",
       "workingDirectory": "Vinnuskrá"
@@ -2369,7 +2377,7 @@
       "internal": "innra",
       "empty": "Engin netkerfisviðmót eru sjáanleg keyrslutíma forritsins."
     },
-    "securityNote": "Þessi síða er aðeins fyrir kerfisstjóra. Þjónninn skilar aðeins rekstraryfirliti: hann gefur ekki upp umhverfisbreytur, skilríki, Docker merki, tengipunkta, gámaskipanir eða inspect gagnalöð. Þegar Libre WebUI keyrir í gámi koma upplýsingar um CPU og minni hýsitölvu frá Docker Engine þegar staðbundinn sökkull þess er tiltækur; aðrar gildi lýsa keyrslutíma forritsins.",
+    "securityNote": "Þessi síða er aðeins fyrir kerfisstjóra. Þjónninn skilar aðeins rekstraryfirliti: hann gefur ekki upp umhverfisbreytur, skilríki, Docker merki, tengipunkta, gámaskipanir eða inspect gagnalöð. Þegar SOVRANO keyrir í gámi koma upplýsingar um CPU og minni hýsitölvu frá Docker Engine þegar staðbundinn sökkull þess er tiltækur; aðrar gildi lýsa keyrslutíma forritsins.",
     "work": {
       "title": "Work",
       "description": "Sandkassar allra notenda",
@@ -2553,9 +2561,9 @@
     "referenceTranscript": "Nákvæm afritun viðmiðunarupptöku",
     "referenceTranscriptPlaceholder": "Sláðu nákvæmlega inn það sem sagt er í viðmiðunarupptökunni…",
     "referenceAudioTooLarge": "Viðmiðunarhljóðið má að hámarki vera {{max}}.",
-    "cloneConsent": "Klónaðu aðeins rödd með leyfi mælandans. Upptakan er send völdum þjónustuveitanda fyrir þessa myndun og Libre WebUI vistar hana ekki.",
+    "cloneConsent": "Klónaðu aðeins rödd með leyfi mælandans. Upptakan er send völdum þjónustuveitanda fyrir þessa myndun og SOVRANO vistar hana ekki.",
     "saveVoiceProfile": "Vista sem endurnýtanlega rödd",
-    "saveVoiceProfileDescription": "Vistaðu þessa viðmiðunarupptöku og afritun á öruggan hátt. Libre WebUI sendir þær völdum þjónustuveitanda fyrir hverja tallotu sem notar röddina.",
+    "saveVoiceProfileDescription": "Vistaðu þessa viðmiðunarupptöku og afritun á öruggan hátt. SOVRANO sendir þær völdum þjónustuveitanda fyrir hverja tallotu sem notar röddina.",
     "voiceProfileName": "Heiti vistaðrar raddar",
     "voiceProfileNamePlaceholder": "Til dæmis Röddin mín",
     "voiceStorageConsent": "Ég staðfesti að ég hafi leyfi mælandans til að klóna og vista þessa rödd. Viðmiðið verður vistað þar til ég eyði því.",
@@ -2849,7 +2857,7 @@
       "noModelSelected": "Ekkert líkan sem styður Vinnu er valið.",
       "mentionAgents": "Nefna fulltrúa",
       "engine": "Vél",
-      "libreModels": "Libre WebUI-líkön",
+      "libreModels": "SOVRANO-líkön",
       "strandsDisabled": "Strands-vélin er ekki í boði fyrir aðganginn þinn.",
       "modelLabel": "Líkan"
     },
@@ -3241,7 +3249,7 @@
     "title": "Nýjungar",
     "releaseNotes": "Útgáfuskýringar",
     "cta": "Allt í lagi, byrjum",
-    "starAsk": "Líkar þér Libre WebUI? Gefðu stjörnu á GitHub"
+    "starAsk": "Líkar þér SOVRANO? Gefðu stjörnu á GitHub"
   },
   "notes": {
     "title": "Glósur",
@@ -3730,7 +3738,7 @@
     "description": "Tólaþjónar sem líkanið getur kallað á, og samþykkin sem þú hefur veitt þeim.",
     "approvalNotice": "Tól sem breyta gögnum utan spjallsins biðja alltaf um samþykki, nema þú hafir veitt því tóli varanlegt samþykki eða samþykki fyrir spjallið.",
     "registerServer": "Skrá þjón",
-    "registerHint": "Libre WebUI les þjóninn einu sinni og festir tólin sem hann býður. Endurlestu þjóninn síðar til að ná í breytingar.",
+    "registerHint": "SOVRANO les þjóninn einu sinni og festir tólin sem hann býður. Endurlestu þjóninn síðar til að ná í breytingar.",
     "editServer": "Breyta þjóni",
     "empty": "Engir tólaþjónar",
     "emptyHintAdmin": "Skráðu OpenAPI- eða MCP-þjón svo líkanið hafi eitthvað til að kalla á.",
@@ -4195,7 +4203,7 @@
   },
   "strands": {
     "title": "Strands",
-    "subtitle": "Innbyggð umboðsvél sem keyrir á Libre WebUI-líkönunum þínum.",
+    "subtitle": "Innbyggð umboðsvél sem keyrir á SOVRANO-líkönunum þínum.",
     "subtitleVersion": "Innbyggð umboðsvél, harness {{version}}.",
     "newSession": "Ný lota",
     "sessions": "Lotur",

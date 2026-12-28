@@ -298,7 +298,7 @@ test('uses the Libre identity and authenticated user avatar in Work', async ({
 
   const assistantAvatar = page.getByTestId('work-assistant-avatar');
   await expect(assistantAvatar).toHaveCount(1);
-  await expect(assistantAvatar).toHaveAttribute('aria-label', 'Libre WebUI');
+  await expect(assistantAvatar).toHaveAttribute('aria-label', 'SOVRANO');
   // The avatar is the drawn mark, not the wordmark; the accessible name above
   // is what carries the product name.
   await expect(assistantAvatar.locator('svg')).toHaveCount(1);
@@ -2096,7 +2096,7 @@ test('renders live reasoning, tokens, skills, and tool activity from the Work ev
   // product name, as asserted for the conversation avatar above.
   await expect(
     liveRunMessage.getByTestId('work-assistant-avatar')
-  ).toHaveAttribute('aria-label', 'Libre WebUI');
+  ).toHaveAttribute('aria-label', 'SOVRANO');
   await expect(liveRun).toContainText('1/48');
   await expect(liveRun).toContainText('Workspace skills · 1');
   await expect(liveRun).not.toContainText('Web app workflow');

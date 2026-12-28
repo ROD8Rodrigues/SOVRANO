@@ -45,8 +45,11 @@
     "skipToContent": "انتقل إلى المحتوى"
   },
   "brand": {
-    "name": "Libre WebUI",
-    "shortName": "Libre"
+    "name": "SOVRANO",
+    "shortName": "SOVRANO",
+    "category": "Personal Intelligence System",
+    "slogan": "Intelligenza senza compromessi.",
+    "customization": "© 2026 Christopher Chanquet — SOVRANO."
   },
   "appInitialization": {
     "ollamaUnavailable": "خدمة Ollama غير متاحة. لا يزال من الممكن استخدام نماذج الإضافات.",
@@ -129,7 +132,7 @@
     "jwtDescription": "مصادقة JWT مع GitHub OAuth",
     "github": "GitHub",
     "provider": "المزود",
-    "tagline": "يجب أن يخضع مكدس الذكاء الاصطناعي الخاص بك لك.",
+    "tagline": "Intelligenza senza compromessi.",
     "selfHosted": "مستضاف ذاتيًا · Apache 2.0",
     "highlights": {
       "local": {
@@ -222,9 +225,9 @@
   },
   "setup": {
     "welcome": {
-      "title": "مرحباً بك في Libre WebUI",
+      "title": "مرحباً بك في SOVRANO",
       "subtitle": "لنبدأ",
-      "description": "قم بإعداد Libre WebUI الخاص بك في خطوات قليلة",
+      "description": "قم بإعداد SOVRANO الخاص بك في خطوات قليلة",
       "createAdmin": "إنشاء حساب المسؤول",
       "features": {
         "secure": {
@@ -244,7 +247,7 @@
     "admin": {
       "title": "إنشاء حساب المسؤول",
       "subtitle": "إعداد المسؤول",
-      "description": "أنشئ أول حساب مسؤول لـ Libre WebUI الخاص بك",
+      "description": "أنشئ أول حساب مسؤول لـ SOVRANO الخاص بك",
       "usernamePlaceholder": "أدخل اسم المسؤول",
       "passwordPlaceholder": "أدخل كلمة مرور (12 حرفًا على الأقل)",
       "confirmPlaceholder": "أكّد كلمة المرور",
@@ -254,7 +257,7 @@
       "failed": "فشل إنشاء حساب المسؤول",
       "approvalUnexpected": "تعذر تفعيل المسؤول الأولي. يرجى المحاولة مرة أخرى.",
       "fillAllFields": "يرجى ملء جميع الحقول",
-      "note": "سيكون هذا حساب المسؤول الرئيسي لـ Libre WebUI الخاص بك"
+      "note": "سيكون هذا حساب المسؤول الرئيسي لـ SOVRANO الخاص بك"
     },
     "encryptionKey": {
       "title": "احفظ مفتاح التشفير",
@@ -270,7 +273,7 @@
       "envNote": "هذا المفتاح محفوظ أيضاً في ملف backend/.env كـ ENCRYPTION_KEY",
       "acknowledgment": "لقد حفظت مفتاح التشفير في مكان آمن وأفهم أن فقدانه قد يؤدي إلى فقدان البيانات.",
       "confirmRequired": "يرجى التأكيد على أنك حفظت مفتاح التشفير",
-      "continue": "المتابعة إلى Libre WebUI",
+      "continue": "المتابعة إلى SOVRANO",
       "loadFailed": "تعذّر تحميل مفتاح التشفير. أعد المحاولة للمتابعة."
     },
     "connectModels": {
@@ -1172,7 +1175,7 @@
       "toSkip": "للتخطي",
       "documents": "المستندات",
       "warnings": "تحذيرات",
-      "refreshAfterImportFailed": "تم استيراد البيانات، لكن تعذّر تحديث بعض العروض. أعد تحميل Libre WebUI لرؤية جميع التغييرات.",
+      "refreshAfterImportFailed": "تم استيراد البيانات، لكن تعذّر تحديث بعض العروض. أعد تحميل SOVRANO لرؤية جميع التغييرات.",
       "exportSuccess": "تم تصدير أرشيف البيانات القابل للنقل",
       "exportFailed": "فشل التصدير",
       "importSuccess": "تم استيراد أرشيف البيانات القابل للنقل",
@@ -1181,7 +1184,7 @@
         "invalidJson": "أرشيف البيانات القابل للنقل ليس بتنسيق JSON صالح.",
         "objectRequired": "يجب أن يحتوي أرشيف البيانات القابل للنقل على كائن JSON.",
         "unsupportedVersion": "إصدار أرشيف البيانات القابل للنقل {{version}} غير مدعوم.",
-        "unrecognized": "هذا الملف ليس أرشيف بيانات قابلاً للنقل خاصاً بـ Libre WebUI."
+        "unrecognized": "هذا الملف ليس أرشيف بيانات قابلاً للنقل خاصاً بـ SOVRANO."
       },
       "errors": "أخطاء",
       "archivedChats": {
@@ -1244,6 +1247,11 @@
         "ahead": "أنت متقدم على أحدث إصدار ({{version}})",
         "checkFailed": "تعذّر التحقق من التحديثات",
         "viewChangelog": "عرض سجل التغييرات"
+      },
+      "legal": {
+        "title": "Legal & customization",
+        "basedOn": "SOVRANO is a customized distribution of Libre WebUI. Original code © 2025 Kroonen AI, Inc. and contributors, licensed under the Apache License, Version 2.0.",
+        "license": "Apache License 2.0"
       }
     },
     "groups": {
@@ -1460,7 +1468,7 @@
       "saveFile": "حفظ الملف",
       "formatCode": "تنسيق الشيفرة"
     },
-    "description": "كل اختصارات لوحة المفاتيح المتاحة في Libre WebUI.",
+    "description": "كل اختصارات لوحة المفاتيح المتاحة في SOVRANO.",
     "newChat": "محادثة جديدة",
     "newWork": "جلسة عمل جديدة",
     "openPalette": "فتح لوحة الأوامر"
@@ -1854,7 +1862,7 @@
   "userManager": {
     "title": "إدارة المستخدمين",
     "subtitle": "إدارة حسابات المستخدمين والصلاحيات",
-    "pageDescription": "إدارة حسابات المستخدمين والأذونات وعناصر التحكم في الوصول لمثيل Libre WebUI الخاص بك.",
+    "pageDescription": "إدارة حسابات المستخدمين والأذونات وعناصر التحكم في الوصول لمثيل SOVRANO الخاص بك.",
     "sections": {
       "users": "المستخدمون",
       "access": "الوصول والسياسات",
@@ -2268,7 +2276,7 @@
       "title": "لا توجد مكالمات مزود بعد",
       "description": "تظهر الطلبات هنا بعد أن يعالج مزوّد أو وكيل طلبات الدردشة أو العمل أو التضمين أو الصور أو الكلام أو الصوت أو الفيديو."
     },
-    "privacyNote": "يُسجَّل الاستخدام على الخادم لطلبات المزوّدين والوكلاء. يخزن Libre WebUI المزود، والنموذج، والتوقيت، والحالة، والعدادات المُبلغ عنها — وليس المطالبات، أو الاستجابات، أو نقاط النهاية، أو بيانات الاعتماد، أو هيئات أخطاء المزود. تشمل إجماليات الرموز فقط المكالمات التي أعاد فيها المزود بيانات الاستخدام الوصفية.",
+    "privacyNote": "يُسجَّل الاستخدام على الخادم لطلبات المزوّدين والوكلاء. يخزن SOVRANO المزود، والنموذج، والتوقيت، والحالة، والعدادات المُبلغ عنها — وليس المطالبات، أو الاستجابات، أو نقاط النهاية، أو بيانات الاعتماد، أو هيئات أخطاء المزود. تشمل إجماليات الرموز فقط المكالمات التي أعاد فيها المزود بيانات الاستخدام الوصفية.",
     "heatmap": {
       "title": "عام من النشاط",
       "description": "استدعاءات المزوّد اليومية خلال العام الماضي، ملوّنة حسب النموذج الأكثر استخدامًا في كل يوم.",
@@ -2291,7 +2299,7 @@
   "systemPage": {
     "eyebrow": "الإدارة",
     "title": "النظام",
-    "description": "راقب الجهاز ووقت التشغيل الذي يستضيف مثيل Libre WebUI هذا.",
+    "description": "راقب الجهاز ووقت التشغيل الذي يستضيف مثيل SOVRANO هذا.",
     "updated": "تم التحديث {{date}}",
     "refresh": "تحديث معلومات النظام",
     "loadFailed": "تعذر تحميل معلومات النظام.",
@@ -2309,7 +2317,7 @@
     },
     "host": {
       "title": "المضيف ووقت التشغيل",
-      "description": "تفاصيل نظام التشغيل والمعالج وعملية Libre WebUI.",
+      "description": "تفاصيل نظام التشغيل والمعالج وعملية SOVRANO.",
       "container": "وقت تشغيل الحاوية",
       "native": "وقت تشغيل أصلي",
       "hostname": "اسم المضيف",
@@ -2317,7 +2325,7 @@
       "processor": "المعالج",
       "logicalCpus": "وحدات CPU منطقية",
       "loadAverage": "متوسط الحمل · 1 / 5 / 15 دقيقة",
-      "libreVersion": "Libre WebUI",
+      "libreVersion": "SOVRANO",
       "nodeVersion": "Node.js",
       "process": "العملية",
       "workingDirectory": "دليل العمل"
@@ -2369,7 +2377,7 @@
       "internal": "داخلي",
       "empty": "لا توجد واجهات شبكة مرئية لوقت تشغيل التطبيق."
     },
-    "securityNote": "هذه الصفحة مخصصة للمسؤولين فقط. يُرجع الخادم ملخصات تشغيلية فقط: فهو لا يكشف متغيرات البيئة، أو بيانات الاعتماد، أو تسميات Docker، أو التثبيتات، أو أوامر الحاوية، أو حمولات الفحص. عندما يعمل Libre WebUI في حاوية، تأتي تفاصيل CPU والذاكرة على مستوى المضيف من Docker Engine عندما يكون مقبسه المحلي متاحًا؛ تصف القيم الأخرى وقت تشغيل التطبيق.",
+    "securityNote": "هذه الصفحة مخصصة للمسؤولين فقط. يُرجع الخادم ملخصات تشغيلية فقط: فهو لا يكشف متغيرات البيئة، أو بيانات الاعتماد، أو تسميات Docker، أو التثبيتات، أو أوامر الحاوية، أو حمولات الفحص. عندما يعمل SOVRANO في حاوية، تأتي تفاصيل CPU والذاكرة على مستوى المضيف من Docker Engine عندما يكون مقبسه المحلي متاحًا؛ تصف القيم الأخرى وقت تشغيل التطبيق.",
     "work": {
       "title": "Work",
       "description": "بيئات معزولة لجميع المستخدمين",
@@ -2553,9 +2561,9 @@
     "referenceTranscript": "النص المطابق للتسجيل المرجعي",
     "referenceTranscriptPlaceholder": "أدخل بالضبط ما يُقال في التسجيل المرجعي…",
     "referenceAudioTooLarge": "يجب ألا يتجاوز حجم الصوت المرجعي {{max}}.",
-    "cloneConsent": "لا تستنسخ صوتًا إلا بإذن المتحدث. يُرسل التسجيل إلى المزوّد المحدد لإنشاء هذا المقطع ولا يحفظه Libre WebUI.",
+    "cloneConsent": "لا تستنسخ صوتًا إلا بإذن المتحدث. يُرسل التسجيل إلى المزوّد المحدد لإنشاء هذا المقطع ولا يحفظه SOVRANO.",
     "saveVoiceProfile": "حفظ كصوت قابل لإعادة الاستخدام",
-    "saveVoiceProfileDescription": "خزّن هذا التسجيل المرجعي ونصه بأمان. يرسلهما Libre WebUI إلى المزوّد المحدد مع كل دفعة كلام تستخدم هذا الصوت.",
+    "saveVoiceProfileDescription": "خزّن هذا التسجيل المرجعي ونصه بأمان. يرسلهما SOVRANO إلى المزوّد المحدد مع كل دفعة كلام تستخدم هذا الصوت.",
     "voiceProfileName": "اسم الصوت المحفوظ",
     "voiceProfileNamePlaceholder": "مثال: صوتي",
     "voiceStorageConsent": "أؤكد أن لدي إذن المتحدث لاستنساخ هذا الصوت وحفظه. سيبقى المرجع محفوظًا حتى أحذفه.",
@@ -2849,7 +2857,7 @@
       "noModelSelected": "لم يتم اختيار نموذج متوافق مع وضع العمل.",
       "mentionAgents": "الإشارة إلى وكيل",
       "engine": "المحرك",
-      "libreModels": "نماذج Libre WebUI",
+      "libreModels": "نماذج SOVRANO",
       "strandsDisabled": "محرك Strands غير متاح لحسابك.",
       "modelLabel": "النموذج"
     },
@@ -3241,7 +3249,7 @@
     "title": "ما الجديد",
     "releaseNotes": "ملاحظات الإصدار",
     "cta": "حسنًا، هيا بنا",
-    "starAsk": "هل يعجبك Libre WebUI؟ اترك نجمة على GitHub"
+    "starAsk": "هل يعجبك SOVRANO؟ اترك نجمة على GitHub"
   },
   "notes": {
     "title": "الملاحظات",
@@ -3730,7 +3738,7 @@
     "description": "خوادم الأدوات التي يمكن للنموذج استدعاؤها، والموافقات التي منحتها لها.",
     "approvalNotice": "الأدوات التي تغيّر بيانات خارج المحادثة تطلب الموافقة دائمًا، إلا إذا منحت تلك الأداة موافقة دائمة أو موافقة لكل محادثة.",
     "registerServer": "تسجيل خادم",
-    "registerHint": "يقرأ Libre WebUI الخادم مرة واحدة ويثبّت الأدوات التي يعرضها. حدّث الخادم لاحقًا لالتقاط التغييرات.",
+    "registerHint": "يقرأ SOVRANO الخادم مرة واحدة ويثبّت الأدوات التي يعرضها. حدّث الخادم لاحقًا لالتقاط التغييرات.",
     "editServer": "تحرير الخادم",
     "empty": "لا توجد خوادم أدوات",
     "emptyHintAdmin": "سجّل خادم OpenAPI أو MCP لتمنح النموذج ما يستدعيه.",
@@ -4195,7 +4203,7 @@
   },
   "strands": {
     "title": "Strands",
-    "subtitle": "محرك وكلاء مدمج يعمل على نماذج Libre WebUI.",
+    "subtitle": "محرك وكلاء مدمج يعمل على نماذج SOVRANO.",
     "subtitleVersion": "محرك وكلاء مدمج، الإصدار {{version}}.",
     "newSession": "جلسة جديدة",
     "sessions": "الجلسات",

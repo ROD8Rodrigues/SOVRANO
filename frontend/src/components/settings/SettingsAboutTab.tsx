@@ -219,6 +219,10 @@ export function SettingsAboutTab({ appVersion }: SettingsAboutTabProps) {
         </div>
         <div className='text-sm text-gray-700 dark:text-gray-300 mb-6'>
           <span>{t('settings.about.title')}</span>
+          <span className='mx-2'>·</span>
+          <span>{t('brand.category')}</span>
+          <span className='mx-2'>·</span>
+          <span>{t('brand.slogan')}</span>
         </div>
         <div className='bg-gray-50 dark:bg-dark-100 rounded-lg p-6 border border-gray-200 dark:border-dark-300'>
           <div className='space-y-4 text-sm text-gray-700 dark:text-gray-300'>
@@ -311,6 +315,28 @@ export function SettingsAboutTab({ appVersion }: SettingsAboutTabProps) {
                 Kroonen AI
               </a>
             </span>
+          </div>
+        </div>
+
+        <div className='mt-6 p-4 bg-gray-50 dark:bg-dark-100 border border-gray-200 dark:border-dark-300 rounded-lg'>
+          <h4 className='text-sm font-semibold text-gray-900 dark:text-gray-100'>
+            {t('settings.about.legal.title')}
+          </h4>
+          <div className='mt-2 space-y-1.5 text-xs text-gray-500 dark:text-gray-400'>
+            <p className='font-medium text-gray-700 dark:text-gray-300'>
+              {t('brand.customization')}
+            </p>
+            <p>{t('settings.about.legal.basedOn')}</p>
+            <p>
+              <a
+                href='https://www.apache.org/licenses/LICENSE-2.0'
+                target='_blank'
+                rel='noopener noreferrer'
+                className='text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors'
+              >
+                {t('settings.about.legal.license')}
+              </a>
+            </p>
           </div>
         </div>
       </div>

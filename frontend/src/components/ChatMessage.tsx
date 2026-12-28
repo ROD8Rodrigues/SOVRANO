@@ -148,7 +148,7 @@ function ChatAvatar({ role, user, persona, modelAvatar }: ChatAvatarProps) {
     return (
       <div
         role='img'
-        aria-label='Libre WebUI'
+        aria-label='SOVRANO'
         data-testid='chat-assistant-avatar'
         className='mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-black/[0.07] bg-white text-gray-900 shadow-xs dark:border-white/9 dark:bg-dark-200 dark:text-dark-950'
       >

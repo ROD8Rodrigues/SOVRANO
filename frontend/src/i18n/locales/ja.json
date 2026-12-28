@@ -45,8 +45,11 @@
     "skipToContent": "コンテンツへスキップ"
   },
   "brand": {
-    "name": "Libre WebUI",
-    "shortName": "Libre"
+    "name": "SOVRANO",
+    "shortName": "SOVRANO",
+    "category": "Personal Intelligence System",
+    "slogan": "Intelligenza senza compromessi.",
+    "customization": "© 2026 Christopher Chanquet — SOVRANO."
   },
   "appInitialization": {
     "ollamaUnavailable": "Ollama サービスを利用できません。プラグインモデルは引き続き使用できる場合があります。",
@@ -129,7 +132,7 @@
     "jwtDescription": "GitHub OAuthによるJWT認証",
     "github": "GitHub",
     "provider": "プロバイダー",
-    "tagline": "あなたのAIスタックは、あなたに応えるべきです。",
+    "tagline": "Intelligenza senza compromessi.",
     "selfHosted": "セルフホスト · Apache 2.0",
     "highlights": {
       "local": {
@@ -222,9 +225,9 @@
   },
   "setup": {
     "welcome": {
-      "title": "Libre WebUIへようこそ",
+      "title": "SOVRANOへようこそ",
       "subtitle": "始めましょう",
-      "description": "数ステップでLibre WebUIインスタンスをセットアップ",
+      "description": "数ステップでSOVRANOインスタンスをセットアップ",
       "createAdmin": "管理者アカウントを作成",
       "features": {
         "secure": {
@@ -244,7 +247,7 @@
     "admin": {
       "title": "管理者アカウントを作成",
       "subtitle": "管理者セットアップ",
-      "description": "Libre WebUIインスタンスの最初の管理者アカウントを作成します",
+      "description": "SOVRANOインスタンスの最初の管理者アカウントを作成します",
       "usernamePlaceholder": "管理者ユーザー名を入力",
       "passwordPlaceholder": "パスワードを入力（12文字以上）",
       "confirmPlaceholder": "パスワードを確認",
@@ -254,7 +257,7 @@
       "failed": "管理者アカウントの作成に失敗しました",
       "approvalUnexpected": "初期管理者を有効化できませんでした。もう一度お試しください。",
       "fillAllFields": "すべてのフィールドを入力してください",
-      "note": "これはLibre WebUIインスタンスの主要な管理者アカウントになります"
+      "note": "これはSOVRANOインスタンスの主要な管理者アカウントになります"
     },
     "encryptionKey": {
       "title": "暗号化キーを保存",
@@ -270,7 +273,7 @@
       "envNote": "このキーはbackend/.envファイルにENCRYPTION_KEYとして保存されています",
       "acknowledgment": "暗号化キーを安全な場所に保存しました。紛失するとデータ損失の可能性があることを理解しています。",
       "confirmRequired": "暗号化キーを保存したことを確認してください",
-      "continue": "Libre WebUIを開始",
+      "continue": "SOVRANOを開始",
       "loadFailed": "暗号化キーを読み込めませんでした。再試行して続行してください。"
     },
     "connectModels": {
@@ -1172,7 +1175,7 @@
       "toSkip": "スキップ予定",
       "documents": "ドキュメント",
       "warnings": "警告",
-      "refreshAfterImportFailed": "データはインポートされましたが、一部の画面を更新できませんでした。すべての変更を表示するには Libre WebUI を再読み込みしてください。",
+      "refreshAfterImportFailed": "データはインポートされましたが、一部の画面を更新できませんでした。すべての変更を表示するには SOVRANO を再読み込みしてください。",
       "exportSuccess": "ポータブルデータアーカイブをエクスポートしました",
       "exportFailed": "エクスポートに失敗しました",
       "importSuccess": "ポータブルデータアーカイブをインポートしました",
@@ -1181,7 +1184,7 @@
         "invalidJson": "ポータブルアーカイブは有効な JSON ではありません。",
         "objectRequired": "ポータブルアーカイブには JSON オブジェクトが必要です。",
         "unsupportedVersion": "ポータブルアーカイブのバージョン {{version}} はサポートされていません。",
-        "unrecognized": "このファイルは Libre WebUI のポータブルアーカイブではありません。"
+        "unrecognized": "このファイルは SOVRANO のポータブルアーカイブではありません。"
       },
       "errors": "エラー",
       "archivedChats": {
@@ -1244,6 +1247,11 @@
         "ahead": "最新リリースより先行しています（{{version}}）",
         "checkFailed": "更新を確認できませんでした",
         "viewChangelog": "変更履歴を見る"
+      },
+      "legal": {
+        "title": "Legal & customization",
+        "basedOn": "SOVRANO is a customized distribution of Libre WebUI. Original code © 2025 Kroonen AI, Inc. and contributors, licensed under the Apache License, Version 2.0.",
+        "license": "Apache License 2.0"
       }
     },
     "groups": {
@@ -1460,7 +1468,7 @@
       "saveFile": "ファイルを保存",
       "formatCode": "コードを整形"
     },
-    "description": "Libre WebUI で使えるすべてのキーボードショートカット。",
+    "description": "SOVRANO で使えるすべてのキーボードショートカット。",
     "newChat": "新しいチャット",
     "newWork": "新しい Work セッション",
     "openPalette": "コマンドパレットを開く"
@@ -1854,7 +1862,7 @@
   "userManager": {
     "title": "ユーザー管理",
     "subtitle": "ユーザーアカウントと権限を管理",
-    "pageDescription": "Libre WebUIインスタンスのユーザーアカウント、権限、アクセス制御を管理します。",
+    "pageDescription": "SOVRANOインスタンスのユーザーアカウント、権限、アクセス制御を管理します。",
     "sections": {
       "users": "ユーザー",
       "access": "アクセスとポリシー",
@@ -2268,7 +2276,7 @@
       "title": "プロバイダ呼び出しはまだありません",
       "description": "プロバイダーやエージェントがチャット、Work、埋め込み、画像、音声、サウンド、動画のリクエストを処理すると、ここに表示されます。"
     },
-    "privacyNote": "プロバイダーとエージェントへのリクエストの使用量はサーバー上で記録されます。Libre WebUIはプロバイダ、モデル、タイミング、ステータス、および報告されたカウンターを保存しますが、プロンプト、レスポンス、エンドポイント、資格情報、またはプロバイダのエラー本文は保存しません。トークン合計には、プロバイダが使用量メタデータを返した呼び出しのみが含まれます。",
+    "privacyNote": "プロバイダーとエージェントへのリクエストの使用量はサーバー上で記録されます。SOVRANOはプロバイダ、モデル、タイミング、ステータス、および報告されたカウンターを保存しますが、プロンプト、レスポンス、エンドポイント、資格情報、またはプロバイダのエラー本文は保存しません。トークン合計には、プロバイダが使用量メタデータを返した呼び出しのみが含まれます。",
     "heatmap": {
       "title": "1年間のアクティビティ",
       "description": "過去1年間の日次プロバイダー呼び出し。各日の最も使用されたモデルごとに色分けされています。",
@@ -2291,7 +2299,7 @@
   "systemPage": {
     "eyebrow": "管理",
     "title": "システム",
-    "description": "この Libre WebUI インスタンスをホストしているマシンとランタイムを監視します。",
+    "description": "この SOVRANO インスタンスをホストしているマシンとランタイムを監視します。",
     "updated": "更新日時: {{date}}",
     "refresh": "システム情報を更新",
     "loadFailed": "システム情報を読み込めませんでした。",
@@ -2309,7 +2317,7 @@
     },
     "host": {
       "title": "ホストとランタイム",
-      "description": "オペレーティングシステム、プロセッサ、および Libre WebUI プロセスの詳細。",
+      "description": "オペレーティングシステム、プロセッサ、および SOVRANO プロセスの詳細。",
       "container": "コンテナランタイム",
       "native": "ネイティブランタイム",
       "hostname": "ホスト名",
@@ -2317,7 +2325,7 @@
       "processor": "プロセッサー",
       "logicalCpus": "論理 CPU",
       "loadAverage": "負荷平均 · 1 / 5 / 15 分",
-      "libreVersion": "Libre WebUI",
+      "libreVersion": "SOVRANO",
       "nodeVersion": "Node.js",
       "process": "プロセス",
       "workingDirectory": "作業ディレクトリ"
@@ -2369,7 +2377,7 @@
       "internal": "内部",
       "empty": "アプリケーションランタイムに表示されるネットワークインターフェースはありません。"
     },
-    "securityNote": "このページは管理者に限定されています。サーバーは運用上の要約のみを返します。環境変数、認証情報、Dockerラベル、マウント、コンテナコマンド、またはinspectペイロードは公開されません。Libre WebUIがコンテナ内で実行されている場合、ローカルソケットが利用可能であれば、ホストレベルのCPUおよびメモリの詳細はDocker Engineから取得されます。その他の値はアプリケーションランタイムを示します。",
+    "securityNote": "このページは管理者に限定されています。サーバーは運用上の要約のみを返します。環境変数、認証情報、Dockerラベル、マウント、コンテナコマンド、またはinspectペイロードは公開されません。SOVRANOがコンテナ内で実行されている場合、ローカルソケットが利用可能であれば、ホストレベルのCPUおよびメモリの詳細はDocker Engineから取得されます。その他の値はアプリケーションランタイムを示します。",
     "work": {
       "title": "Work",
       "description": "全ユーザーのサンドボックス",
@@ -2553,9 +2561,9 @@
     "referenceTranscript": "参照録音の正確な文字起こし",
     "referenceTranscriptPlaceholder": "参照録音で話されている内容を正確に入力してください…",
     "referenceAudioTooLarge": "参照オーディオは{{max}}以下にしてください。",
-    "cloneConsent": "話者の許可を得ている場合にのみ声をクローンしてください。この生成のために録音が選択したプロバイダーへ送信されますが、Libre WebUIには保存されません。",
+    "cloneConsent": "話者の許可を得ている場合にのみ声をクローンしてください。この生成のために録音が選択したプロバイダーへ送信されますが、SOVRANOには保存されません。",
     "saveVoiceProfile": "再利用可能な声として保存",
-    "saveVoiceProfileDescription": "この参照録音と文字起こしを安全に保存します。この声を使用する音声バッチごとに、Libre WebUI が選択したプロバイダーへ両方を送信します。",
+    "saveVoiceProfileDescription": "この参照録音と文字起こしを安全に保存します。この声を使用する音声バッチごとに、SOVRANO が選択したプロバイダーへ両方を送信します。",
     "voiceProfileName": "保存する声の名前",
     "voiceProfileNamePlaceholder": "例：自分の声",
     "voiceStorageConsent": "この声のクローンと保存について話者の許可を得ていることを確認します。参照データは削除するまで保存されます。",
@@ -2849,7 +2857,7 @@
       "noModelSelected": "作業対応モデルが選択されていません。",
       "mentionAgents": "エージェントをメンション",
       "engine": "エンジン",
-      "libreModels": "Libre WebUIモデル",
+      "libreModels": "SOVRANOモデル",
       "strandsDisabled": "このアカウントでは Strands エンジンを利用できません。",
       "modelLabel": "モデル"
     },
@@ -3241,7 +3249,7 @@
     "title": "新機能",
     "releaseNotes": "リリースノート",
     "cta": "さあ、始めましょう",
-    "starAsk": "Libre WebUI を気に入りましたか？GitHub でスターをお願いします"
+    "starAsk": "SOVRANO を気に入りましたか？GitHub でスターをお願いします"
   },
   "notes": {
     "title": "ノート",
@@ -3730,7 +3738,7 @@
     "description": "モデルが呼び出せるツールサーバーと、あなたが与えた承認です。",
     "approvalNotice": "チャットの外のデータを変えるツールは、そのツールに常時承認またはチャット単位の承認を与えていない限り、毎回承認を求めます。",
     "registerServer": "サーバーを登録",
-    "registerHint": "Libre WebUI はサーバーを一度読み取り、公開されているツールを固定します。変更を取り込むには、あとでサーバーを更新してください。",
+    "registerHint": "SOVRANO はサーバーを一度読み取り、公開されているツールを固定します。変更を取り込むには、あとでサーバーを更新してください。",
     "editServer": "サーバーを編集",
     "empty": "ツールサーバーがありません",
     "emptyHintAdmin": "OpenAPI か MCP のサーバーを登録して、モデルに呼び出せるものを用意しましょう。",
@@ -4195,7 +4203,7 @@
   },
   "strands": {
     "title": "Strands",
-    "subtitle": "Libre WebUI のモデルで動く組み込みエージェントエンジン。",
+    "subtitle": "SOVRANO のモデルで動く組み込みエージェントエンジン。",
     "subtitleVersion": "組み込みエージェントエンジン、harness {{version}}。",
     "newSession": "新しいセッション",
     "sessions": "セッション",

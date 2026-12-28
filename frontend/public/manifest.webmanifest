@@ -1,7 +1,7 @@
 {
-  "name": "Libre WebUI",
-  "short_name": "Libre WebUI",
-  "description": "A private, local-first AI workspace: chat, documents, artifacts, and sandboxed model-driven work.",
+  "name": "SOVRANO",
+  "short_name": "SOVRANO",
+  "description": "SOVRANO — Personal Intelligence System. A private, local-first AI workspace: chat, documents, artifacts, and sandboxed model-driven work.",
   "id": "/",
   "start_url": "/",
   "scope": "/",

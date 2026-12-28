@@ -45,8 +45,11 @@
     "skipToContent": "Aller au contenu"
   },
   "brand": {
-    "name": "Libre WebUI",
-    "shortName": "Libre"
+    "name": "SOVRANO",
+    "shortName": "SOVRANO",
+    "category": "Personal Intelligence System",
+    "slogan": "Intelligenza senza compromessi.",
+    "customization": "© 2026 Christopher Chanquet — SOVRANO."
   },
   "appInitialization": {
     "ollamaUnavailable": "Le service Ollama n'est pas disponible. Les modèles de plugins peuvent toujours être utilisés.",
@@ -129,7 +132,7 @@
     "jwtDescription": "Authentification JWT avec GitHub OAuth",
     "github": "GitHub",
     "provider": "Fournisseur",
-    "tagline": "Votre pile d'IA devrait répondre à vos ordres.",
+    "tagline": "Intelligenza senza compromessi.",
     "selfHosted": "Auto-hébergé · Apache 2.0",
     "highlights": {
       "local": {
@@ -222,9 +225,9 @@
   },
   "setup": {
     "welcome": {
-      "title": "Bienvenue sur Libre WebUI",
+      "title": "Bienvenue sur SOVRANO",
       "subtitle": "Commencer",
-      "description": "Configurez votre instance Libre WebUI en quelques étapes",
+      "description": "Configurez votre instance SOVRANO en quelques étapes",
       "createAdmin": "Créer un compte administrateur",
       "features": {
         "secure": {
@@ -244,7 +247,7 @@
     "admin": {
       "title": "Créer un compte administrateur",
       "subtitle": "Configuration administrateur",
-      "description": "Créez le premier compte administrateur pour votre instance Libre WebUI",
+      "description": "Créez le premier compte administrateur pour votre instance SOVRANO",
       "usernamePlaceholder": "Entrez le nom d'utilisateur admin",
       "passwordPlaceholder": "Saisissez un mot de passe (au moins 12 caractères)",
       "confirmPlaceholder": "Confirmez votre mot de passe",
@@ -254,7 +257,7 @@
       "failed": "Échec de la création du compte administrateur",
       "approvalUnexpected": "L'administrateur initial n'a pas pu être activé. Veuillez réessayer.",
       "fillAllFields": "Veuillez remplir tous les champs",
-      "note": "Ce sera le compte administrateur principal pour votre instance Libre WebUI"
+      "note": "Ce sera le compte administrateur principal pour votre instance SOVRANO"
     },
     "encryptionKey": {
       "title": "Sauvegardez votre clé de chiffrement",
@@ -270,7 +273,7 @@
       "envNote": "Cette clé est également sauvegardée dans votre fichier backend/.env sous ENCRYPTION_KEY",
       "acknowledgment": "J'ai sauvegardé ma clé de chiffrement dans un endroit sécurisé et je comprends que la perdre peut entraîner une perte de données.",
       "confirmRequired": "Veuillez confirmer que vous avez sauvegardé la clé de chiffrement",
-      "continue": "Continuer vers Libre WebUI",
+      "continue": "Continuer vers SOVRANO",
       "loadFailed": "Impossible de charger la clé de chiffrement. Réessayez pour continuer."
     },
     "connectModels": {
@@ -1172,7 +1175,7 @@
       "toSkip": "à ignorer",
       "documents": "Documents",
       "warnings": "Avertissements",
-      "refreshAfterImportFailed": "Les données ont été importées, mais certaines vues n'ont pas pu être actualisées. Rechargez Libre WebUI pour voir toutes les modifications.",
+      "refreshAfterImportFailed": "Les données ont été importées, mais certaines vues n'ont pas pu être actualisées. Rechargez SOVRANO pour voir toutes les modifications.",
       "exportSuccess": "Archive de données portable exportée",
       "exportFailed": "Échec de l'exportation",
       "importSuccess": "Archive de données portable importée",
@@ -1181,7 +1184,7 @@
         "invalidJson": "L'archive portable ne contient pas de JSON valide.",
         "objectRequired": "L'archive portable doit contenir un objet JSON.",
         "unsupportedVersion": "Version {{version}} de l'archive portable non prise en charge.",
-        "unrecognized": "Ce fichier n'est pas une archive portable Libre WebUI."
+        "unrecognized": "Ce fichier n'est pas une archive portable SOVRANO."
       },
       "errors": "Erreurs",
       "archivedChats": {
@@ -1244,6 +1247,11 @@
         "ahead": "En avance sur la dernière version publiée ({{version}})",
         "checkFailed": "Impossible de vérifier les mises à jour",
         "viewChangelog": "Voir le journal des modifications"
+      },
+      "legal": {
+        "title": "Legal & customization",
+        "basedOn": "SOVRANO is a customized distribution of Libre WebUI. Original code © 2025 Kroonen AI, Inc. and contributors, licensed under the Apache License, Version 2.0.",
+        "license": "Apache License 2.0"
       }
     },
     "groups": {
@@ -1460,7 +1468,7 @@
       "saveFile": "Enregistrer le fichier",
       "formatCode": "Formater le code"
     },
-    "description": "Tous les raccourcis clavier disponibles dans Libre WebUI.",
+    "description": "Tous les raccourcis clavier disponibles dans SOVRANO.",
     "newChat": "Nouvelle conversation",
     "newWork": "Nouvelle session Work",
     "openPalette": "Ouvrir la palette de commandes"
@@ -1854,7 +1862,7 @@
   "userManager": {
     "title": "Gestion des utilisateurs",
     "subtitle": "Gérez les comptes utilisateurs et les permissions",
-    "pageDescription": "Gérez les comptes utilisateurs, les permissions et les contrôles d'accès pour votre instance Libre WebUI.",
+    "pageDescription": "Gérez les comptes utilisateurs, les permissions et les contrôles d'accès pour votre instance SOVRANO.",
     "sections": {
       "users": "Utilisateurs",
       "access": "Accès et politiques",
@@ -2268,7 +2276,7 @@
       "title": "Aucun appel fournisseur pour le moment",
       "description": "Les requêtes apparaissent ici après le traitement des discussions, tâches Work, embeddings, images, paroles, sons ou vidéos par un fournisseur ou un agent."
     },
-    "privacyNote": "L'utilisation des requêtes aux fournisseurs et agents est enregistrée sur le serveur. Libre WebUI stocke le fournisseur, le modèle, le minutage, le statut et les compteurs signalés — jamais les prompts, les réponses, les points de terminaison, les identifiants ou les corps d'erreur du fournisseur. Les totaux de jetons incluent uniquement les appels où le fournisseur a renvoyé des métadonnées d'utilisation.",
+    "privacyNote": "L'utilisation des requêtes aux fournisseurs et agents est enregistrée sur le serveur. SOVRANO stocke le fournisseur, le modèle, le minutage, le statut et les compteurs signalés — jamais les prompts, les réponses, les points de terminaison, les identifiants ou les corps d'erreur du fournisseur. Les totaux de jetons incluent uniquement les appels où le fournisseur a renvoyé des métadonnées d'utilisation.",
     "heatmap": {
       "title": "Une année d'activité",
       "description": "Appels quotidiens aux fournisseurs sur l'année écoulée, colorés selon le modèle le plus utilisé chaque jour.",
@@ -2291,7 +2299,7 @@
   "systemPage": {
     "eyebrow": "Administration",
     "title": "Système",
-    "description": "Surveillez la machine et l'environnement d'exécution hébergeant cette instance de Libre WebUI.",
+    "description": "Surveillez la machine et l'environnement d'exécution hébergeant cette instance de SOVRANO.",
     "updated": "Mis à jour le {{date}}",
     "refresh": "Actualiser les informations système",
     "loadFailed": "Les informations système n'ont pas pu être chargées.",
@@ -2309,7 +2317,7 @@
     },
     "host": {
       "title": "Hôte et environnement d'exécution",
-      "description": "Détails du système d'exploitation, du processeur et du processus Libre WebUI.",
+      "description": "Détails du système d'exploitation, du processeur et du processus SOVRANO.",
       "container": "Environnement d'exécution de conteneurs",
       "native": "Runtime natif",
       "hostname": "Nom d'hôte",
@@ -2317,7 +2325,7 @@
       "processor": "Processeur",
       "logicalCpus": "CPU logiques",
       "loadAverage": "Charge moyenne · 1 / 5 / 15 min",
-      "libreVersion": "Libre WebUI",
+      "libreVersion": "SOVRANO",
       "nodeVersion": "Node.js",
       "process": "Processus",
       "workingDirectory": "Répertoire de travail"
@@ -2369,7 +2377,7 @@
       "internal": "interne",
       "empty": "Aucune interface réseau n'est visible pour l'environnement d'exécution de l'application."
     },
-    "securityNote": "Cette page est réservée aux administrateurs. Le serveur renvoie uniquement des résumés opérationnels : il n'expose pas les variables d'environnement, les identifiants, les étiquettes Docker, les points de montage, les commandes de conteneur ou les charges utiles d'inspection. Lorsque Libre WebUI s'exécute dans un conteneur, les détails du CPU et de la mémoire au niveau de l'hôte proviennent de Docker Engine lorsque son socket local est disponible ; les autres valeurs décrivent l'environnement d'exécution de l'application.",
+    "securityNote": "Cette page est réservée aux administrateurs. Le serveur renvoie uniquement des résumés opérationnels : il n'expose pas les variables d'environnement, les identifiants, les étiquettes Docker, les points de montage, les commandes de conteneur ou les charges utiles d'inspection. Lorsque SOVRANO s'exécute dans un conteneur, les détails du CPU et de la mémoire au niveau de l'hôte proviennent de Docker Engine lorsque son socket local est disponible ; les autres valeurs décrivent l'environnement d'exécution de l'application.",
     "work": {
       "title": "Work",
       "description": "Bacs à sable de tous les utilisateurs",
@@ -2553,9 +2561,9 @@
     "referenceTranscript": "Transcription exacte de la référence",
     "referenceTranscriptPlaceholder": "Saisissez exactement ce qui est prononcé dans l'enregistrement de référence…",
     "referenceAudioTooLarge": "L'audio de référence doit avoir une taille maximale de {{max}}.",
-    "cloneConsent": "Ne clonez une voix qu'avec l'autorisation de la personne qui parle. L'enregistrement est envoyé au fournisseur sélectionné pour cette génération et n'est pas conservé par Libre WebUI.",
+    "cloneConsent": "Ne clonez une voix qu'avec l'autorisation de la personne qui parle. L'enregistrement est envoyé au fournisseur sélectionné pour cette génération et n'est pas conservé par SOVRANO.",
     "saveVoiceProfile": "Enregistrer comme voix réutilisable",
-    "saveVoiceProfileDescription": "Conservez cet enregistrement de référence et sa transcription de façon sécurisée. Libre WebUI les envoie au fournisseur sélectionné pour chaque lot de parole utilisant cette voix.",
+    "saveVoiceProfileDescription": "Conservez cet enregistrement de référence et sa transcription de façon sécurisée. SOVRANO les envoie au fournisseur sélectionné pour chaque lot de parole utilisant cette voix.",
     "voiceProfileName": "Nom de la voix enregistrée",
     "voiceProfileNamePlaceholder": "Par exemple, Ma voix",
     "voiceStorageConsent": "Je confirme avoir l'autorisation de la personne qui parle pour cloner et enregistrer cette voix. La référence restera enregistrée jusqu'à ce que je la supprime.",
@@ -2849,7 +2857,7 @@
       "noModelSelected": "Aucun modèle compatible avec le mode Travail n'est sélectionné.",
       "mentionAgents": "Mentionner un agent",
       "engine": "Moteur",
-      "libreModels": "Modèles Libre WebUI",
+      "libreModels": "Modèles SOVRANO",
       "strandsDisabled": "Le moteur Strands n'est pas disponible pour votre compte.",
       "modelLabel": "Modèle"
     },
@@ -3241,7 +3249,7 @@
     "title": "Nouveautés",
     "releaseNotes": "Notes de version",
     "cta": "C'est parti",
-    "starAsk": "Vous aimez Libre WebUI ? Laissez une étoile sur GitHub"
+    "starAsk": "Vous aimez SOVRANO ? Laissez une étoile sur GitHub"
   },
   "notes": {
     "title": "Notes",
@@ -3730,7 +3738,7 @@
     "description": "Les serveurs d'outils que le modèle peut appeler, et les approbations que vous leur avez accordées.",
     "approvalNotice": "Les outils qui modifient des données en dehors de la conversation demandent toujours une approbation, sauf si vous leur avez accordé une approbation permanente ou valable pour la conversation.",
     "registerServer": "Enregistrer un serveur",
-    "registerHint": "Libre WebUI lit le serveur une fois et fige les outils qu'il expose. Actualisez le serveur plus tard pour récupérer les changements.",
+    "registerHint": "SOVRANO lit le serveur une fois et fige les outils qu'il expose. Actualisez le serveur plus tard pour récupérer les changements.",
     "editServer": "Modifier le serveur",
     "empty": "Aucun serveur d'outils",
     "emptyHintAdmin": "Enregistrez un serveur OpenAPI ou MCP pour donner au modèle quelque chose à appeler.",
@@ -4195,7 +4203,7 @@
   },
   "strands": {
     "title": "Strands",
-    "subtitle": "Moteur d'agents intégré, sur vos modèles Libre WebUI.",
+    "subtitle": "Moteur d'agents intégré, sur vos modèles SOVRANO.",
     "subtitleVersion": "Moteur d'agents intégré, harness {{version}}.",
     "newSession": "Nouvelle session",
     "sessions": "Sessions",

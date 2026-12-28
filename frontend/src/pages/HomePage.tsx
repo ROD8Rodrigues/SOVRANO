@@ -107,7 +107,7 @@ export const HomePage: React.FC = () => {
           data-testid='app-version'
           className='mt-1 font-mono text-xs text-ink-subtle'
         >
-          {window.location.host || 'Libre WebUI'}
+          {window.location.host || 'SOVRANO'}
           {appVersion ? ` · v${appVersion}` : ''}
         </p>
 

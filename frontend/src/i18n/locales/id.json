@@ -45,8 +45,11 @@
     "skipToContent": "Lewati ke konten"
   },
   "brand": {
-    "name": "Libre WebUI",
-    "shortName": "Libre"
+    "name": "SOVRANO",
+    "shortName": "SOVRANO",
+    "category": "Personal Intelligence System",
+    "slogan": "Intelligenza senza compromessi.",
+    "customization": "© 2026 Christopher Chanquet — SOVRANO."
   },
   "appInitialization": {
     "ollamaUnavailable": "Layanan Ollama tidak tersedia. Model plugin tetap dapat digunakan.",
@@ -129,7 +132,7 @@
     "jwtDescription": "Autentikasi berbasis JWT dengan GitHub OAuth",
     "github": "GitHub",
     "provider": "Penyedia",
-    "tagline": "Stack AI Anda harus tunduk pada Anda.",
+    "tagline": "Intelligenza senza compromessi.",
     "selfHosted": "Dihosting sendiri · Apache 2.0",
     "highlights": {
       "local": {
@@ -222,9 +225,9 @@
   },
   "setup": {
     "welcome": {
-      "title": "Selamat Datang di Libre WebUI",
+      "title": "Selamat Datang di SOVRANO",
       "subtitle": "Mari Mulai",
-      "description": "Siapkan instance Libre WebUI Anda dalam beberapa langkah",
+      "description": "Siapkan instance SOVRANO Anda dalam beberapa langkah",
       "createAdmin": "Buat Akun Admin",
       "features": {
         "secure": {
@@ -244,7 +247,7 @@
     "admin": {
       "title": "Buat Akun Admin",
       "subtitle": "Pengaturan Administrator",
-      "description": "Buat akun admin pertama untuk instance Libre WebUI Anda",
+      "description": "Buat akun admin pertama untuk instance SOVRANO Anda",
       "usernamePlaceholder": "Masukkan nama pengguna admin",
       "passwordPlaceholder": "Masukkan kata sandi (minimal 12 karakter)",
       "confirmPlaceholder": "Konfirmasi kata sandi Anda",
@@ -254,7 +257,7 @@
       "failed": "Gagal membuat akun admin",
       "approvalUnexpected": "Administrator awal tidak dapat diaktifkan. Silakan coba lagi.",
       "fillAllFields": "Silakan isi semua field",
-      "note": "Ini akan menjadi akun administrator utama untuk instance Libre WebUI Anda"
+      "note": "Ini akan menjadi akun administrator utama untuk instance SOVRANO Anda"
     },
     "encryptionKey": {
       "title": "Simpan Kunci Enkripsi Anda",
@@ -270,7 +273,7 @@
       "envNote": "Kunci ini juga disimpan di file backend/.env sebagai ENCRYPTION_KEY",
       "acknowledgment": "Saya telah menyimpan kunci enkripsi di lokasi yang aman dan memahami bahwa kehilangannya dapat mengakibatkan kehilangan data.",
       "confirmRequired": "Silakan konfirmasi bahwa Anda telah menyimpan kunci enkripsi",
-      "continue": "Lanjutkan ke Libre WebUI",
+      "continue": "Lanjutkan ke SOVRANO",
       "loadFailed": "Tidak dapat memuat kunci enkripsi. Coba lagi untuk melanjutkan."
     },
     "connectModels": {
@@ -1172,7 +1175,7 @@
       "toSkip": "akan dilewati",
       "documents": "Dokumen",
       "warnings": "Peringatan",
-      "refreshAfterImportFailed": "Data telah diimpor, tetapi beberapa tampilan tidak dapat disegarkan. Muat ulang Libre WebUI untuk melihat semua perubahan.",
+      "refreshAfterImportFailed": "Data telah diimpor, tetapi beberapa tampilan tidak dapat disegarkan. Muat ulang SOVRANO untuk melihat semua perubahan.",
       "exportSuccess": "Arsip data portabel berhasil diekspor",
       "exportFailed": "Ekspor gagal",
       "importSuccess": "Arsip data portabel berhasil diimpor",
@@ -1181,7 +1184,7 @@
         "invalidJson": "Arsip portabel bukan JSON yang valid.",
         "objectRequired": "Arsip portabel harus berisi objek JSON.",
         "unsupportedVersion": "Versi arsip portabel {{version}} tidak didukung.",
-        "unrecognized": "File ini bukan arsip portabel Libre WebUI."
+        "unrecognized": "File ini bukan arsip portabel SOVRANO."
       },
       "errors": "Error",
       "archivedChats": {
@@ -1244,6 +1247,11 @@
         "ahead": "Lebih maju dari rilis terbaru ({{version}})",
         "checkFailed": "Tidak dapat memeriksa pembaruan",
         "viewChangelog": "Lihat catatan perubahan"
+      },
+      "legal": {
+        "title": "Legal & customization",
+        "basedOn": "SOVRANO is a customized distribution of Libre WebUI. Original code © 2025 Kroonen AI, Inc. and contributors, licensed under the Apache License, Version 2.0.",
+        "license": "Apache License 2.0"
       }
     },
     "groups": {
@@ -1460,7 +1468,7 @@
       "saveFile": "Simpan berkas",
       "formatCode": "Format kode"
     },
-    "description": "Semua pintasan keyboard yang tersedia di Libre WebUI.",
+    "description": "Semua pintasan keyboard yang tersedia di SOVRANO.",
     "newChat": "Obrolan baru",
     "newWork": "Sesi Work baru",
     "openPalette": "Buka palet perintah"
@@ -1854,7 +1862,7 @@
   "userManager": {
     "title": "Manajemen Pengguna",
     "subtitle": "Kelola akun dan izin pengguna",
-    "pageDescription": "Kelola akun pengguna, izin, dan kontrol akses untuk instance Libre WebUI Anda.",
+    "pageDescription": "Kelola akun pengguna, izin, dan kontrol akses untuk instance SOVRANO Anda.",
     "sections": {
       "users": "Pengguna",
       "access": "Akses dan kebijakan",
@@ -2268,7 +2276,7 @@
       "title": "Belum ada panggilan provider",
       "description": "Permintaan muncul di sini setelah penyedia atau agen menangani chat, Work, embedding, gambar, ucapan, suara, atau video."
     },
-    "privacyNote": "Penggunaan permintaan penyedia dan agen dicatat di server. Libre WebUI menyimpan provider, model, waktu, status, dan penghitung yang dilaporkan—tidak pernah menyimpan prompt, respons, endpoint, kredensial, atau isi error provider. Total token hanya mencakup panggilan di mana provider mengembalikan metadata penggunaan.",
+    "privacyNote": "Penggunaan permintaan penyedia dan agen dicatat di server. SOVRANO menyimpan provider, model, waktu, status, dan penghitung yang dilaporkan—tidak pernah menyimpan prompt, respons, endpoint, kredensial, atau isi error provider. Total token hanya mencakup panggilan di mana provider mengembalikan metadata penggunaan.",
     "heatmap": {
       "title": "Setahun aktivitas",
       "description": "Panggilan penyedia harian selama setahun terakhir, diwarnai berdasarkan model yang paling banyak digunakan setiap hari.",
@@ -2291,7 +2299,7 @@
   "systemPage": {
     "eyebrow": "Administrasi",
     "title": "Sistem",
-    "description": "Pantau mesin dan runtime yang menampung instance Libre WebUI ini.",
+    "description": "Pantau mesin dan runtime yang menampung instance SOVRANO ini.",
     "updated": "Diperbarui {{date}}",
     "refresh": "Segarkan informasi sistem",
     "loadFailed": "Informasi sistem tidak dapat dimuat.",
@@ -2309,7 +2317,7 @@
     },
     "host": {
       "title": "Host & runtime",
-      "description": "Detail sistem operasi, prosesor, dan proses Libre WebUI.",
+      "description": "Detail sistem operasi, prosesor, dan proses SOVRANO.",
       "container": "Runtime container",
       "native": "Runtime native",
       "hostname": "Nama host",
@@ -2317,7 +2325,7 @@
       "processor": "Prosesor",
       "logicalCpus": "CPU logis",
       "loadAverage": "Rata-rata beban · 1 / 5 / 15 menit",
-      "libreVersion": "Libre WebUI",
+      "libreVersion": "SOVRANO",
       "nodeVersion": "Node.js",
       "process": "Proses",
       "workingDirectory": "Direktori kerja"
@@ -2369,7 +2377,7 @@
       "internal": "internal",
       "empty": "Tidak ada antarmuka jaringan yang terlihat oleh runtime aplikasi."
     },
-    "securityNote": "Halaman ini dibatasi untuk administrator. Server hanya mengembalikan ringkasan operasional: tidak mengekspos variabel lingkungan, kredensial, label Docker, mount, perintah container, atau payload inspect. Saat Libre WebUI berjalan di dalam container, detail CPU dan memori tingkat host berasal dari Docker Engine ketika soket lokalnya tersedia; nilai lainnya menjelaskan runtime aplikasi.",
+    "securityNote": "Halaman ini dibatasi untuk administrator. Server hanya mengembalikan ringkasan operasional: tidak mengekspos variabel lingkungan, kredensial, label Docker, mount, perintah container, atau payload inspect. Saat SOVRANO berjalan di dalam container, detail CPU dan memori tingkat host berasal dari Docker Engine ketika soket lokalnya tersedia; nilai lainnya menjelaskan runtime aplikasi.",
     "work": {
       "title": "Work",
       "description": "Sandbox semua pengguna",
@@ -2553,9 +2561,9 @@
     "referenceTranscript": "Transkrip referensi yang persis",
     "referenceTranscriptPlaceholder": "Masukkan persis apa yang diucapkan dalam rekaman referensi…",
     "referenceAudioTooLarge": "Ukuran audio referensi harus {{max}} atau kurang.",
-    "cloneConsent": "Kloning suara hanya jika Anda memiliki izin dari penutur. Rekaman dikirim ke penyedia yang dipilih untuk pembuatan ini dan tidak disimpan oleh Libre WebUI.",
+    "cloneConsent": "Kloning suara hanya jika Anda memiliki izin dari penutur. Rekaman dikirim ke penyedia yang dipilih untuk pembuatan ini dan tidak disimpan oleh SOVRANO.",
     "saveVoiceProfile": "Simpan sebagai suara yang dapat digunakan kembali",
-    "saveVoiceProfileDescription": "Simpan rekaman referensi dan transkrip ini dengan aman. Libre WebUI mengirim keduanya ke penyedia yang dipilih untuk setiap batch Ucapan yang menggunakan suara ini.",
+    "saveVoiceProfileDescription": "Simpan rekaman referensi dan transkrip ini dengan aman. SOVRANO mengirim keduanya ke penyedia yang dipilih untuk setiap batch Ucapan yang menggunakan suara ini.",
     "voiceProfileName": "Nama suara tersimpan",
     "voiceProfileNamePlaceholder": "Contoh: Suara saya",
     "voiceStorageConsent": "Saya menyatakan telah mendapat izin penutur untuk mengkloning dan menyimpan suara ini. Referensi tetap tersimpan hingga saya menghapusnya.",
@@ -2849,7 +2857,7 @@
       "noModelSelected": "Tidak ada model kompatibel Kerja yang dipilih.",
       "mentionAgents": "Sebut agen",
       "engine": "Mesin",
-      "libreModels": "Model Libre WebUI",
+      "libreModels": "Model SOVRANO",
       "strandsDisabled": "Mesin Strands tidak tersedia untuk akun Anda.",
       "modelLabel": "Model"
     },
@@ -3241,7 +3249,7 @@
     "title": "Yang baru",
     "releaseNotes": "Catatan rilis",
     "cta": "Oke, ayo mulai",
-    "starAsk": "Suka Libre WebUI? Beri bintang di GitHub"
+    "starAsk": "Suka SOVRANO? Beri bintang di GitHub"
   },
   "notes": {
     "title": "Catatan",
@@ -3730,7 +3738,7 @@
     "description": "Server alat yang bisa dipanggil model, dan persetujuan yang sudah Anda berikan.",
     "approvalNotice": "Alat yang mengubah data di luar obrolan selalu meminta persetujuan, kecuali Anda sudah memberi alat itu persetujuan permanen atau persetujuan untuk obrolan ini.",
     "registerServer": "Daftarkan server",
-    "registerHint": "Libre WebUI membaca server sekali dan menyematkan alat yang ditawarkannya. Segarkan server nanti untuk mengambil perubahan.",
+    "registerHint": "SOVRANO membaca server sekali dan menyematkan alat yang ditawarkannya. Segarkan server nanti untuk mengambil perubahan.",
     "editServer": "Edit server",
     "empty": "Tidak ada server alat",
     "emptyHintAdmin": "Daftarkan server OpenAPI atau MCP agar model punya sesuatu untuk dipanggil.",
@@ -4195,7 +4203,7 @@
   },
   "strands": {
     "title": "Strands",
-    "subtitle": "Mesin agen tertanam yang berjalan di model Libre WebUI Anda.",
+    "subtitle": "Mesin agen tertanam yang berjalan di model SOVRANO Anda.",
     "subtitleVersion": "Mesin agen tertanam, harness {{version}}.",
     "newSession": "Sesi baru",
     "sessions": "Sesi",

@@ -45,8 +45,11 @@
     "skipToContent": "Chuyển đến nội dung"
   },
   "brand": {
-    "name": "Libre WebUI",
-    "shortName": "Libre"
+    "name": "SOVRANO",
+    "shortName": "SOVRANO",
+    "category": "Personal Intelligence System",
+    "slogan": "Intelligenza senza compromessi.",
+    "customization": "© 2026 Christopher Chanquet — SOVRANO."
   },
   "appInitialization": {
     "ollamaUnavailable": "Dịch vụ Ollama không khả dụng. Vẫn có thể sử dụng các mô hình plugin.",
@@ -129,7 +132,7 @@
     "jwtDescription": "Xác thực dựa trên JWT với GitHub OAuth",
     "github": "GitHub",
     "provider": "Nhà cung cấp",
-    "tagline": "Ngăn xếp AI của bạn nên trả lời bạn.",
+    "tagline": "Intelligenza senza compromessi.",
     "selfHosted": "Tự lưu trữ · Apache 2.0",
     "highlights": {
       "local": {
@@ -222,9 +225,9 @@
   },
   "setup": {
     "welcome": {
-      "title": "Chào mừng đến với Libre WebUI",
+      "title": "Chào mừng đến với SOVRANO",
       "subtitle": "Hãy bắt đầu",
-      "description": "Thiết lập phiên bản Libre WebUI của bạn chỉ trong vài bước",
+      "description": "Thiết lập phiên bản SOVRANO của bạn chỉ trong vài bước",
       "createAdmin": "Tạo tài khoản quản trị",
       "features": {
         "secure": {
@@ -244,7 +247,7 @@
     "admin": {
       "title": "Tạo tài khoản quản trị",
       "subtitle": "Thiết lập quản trị viên",
-      "description": "Tạo tài khoản quản trị đầu tiên cho phiên bản Libre WebUI của bạn",
+      "description": "Tạo tài khoản quản trị đầu tiên cho phiên bản SOVRANO của bạn",
       "usernamePlaceholder": "Nhập tên người dùng quản trị",
       "passwordPlaceholder": "Nhập mật khẩu (ít nhất 12 ký tự)",
       "confirmPlaceholder": "Xác nhận mật khẩu của bạn",
@@ -254,7 +257,7 @@
       "failed": "Không thể tạo tài khoản quản trị",
       "approvalUnexpected": "Không thể kích hoạt quản trị viên ban đầu. Vui lòng thử lại.",
       "fillAllFields": "Vui lòng điền tất cả các trường",
-      "note": "Đây sẽ là tài khoản quản trị chính cho phiên bản Libre WebUI của bạn"
+      "note": "Đây sẽ là tài khoản quản trị chính cho phiên bản SOVRANO của bạn"
     },
     "encryptionKey": {
       "title": "Lưu khóa mã hóa của bạn",
@@ -270,7 +273,7 @@
       "envNote": "Khóa này cũng được lưu trong tệp backend/.env của bạn dưới dạng ENCRYPTION_KEY",
       "acknowledgment": "Tôi đã lưu khóa mã hóa của tôi ở nơi an toàn và hiểu rằng việc mất nó có thể dẫn đến mất dữ liệu.",
       "confirmRequired": "Vui lòng xác nhận rằng bạn đã lưu khóa mã hóa",
-      "continue": "Tiếp tục đến Libre WebUI",
+      "continue": "Tiếp tục đến SOVRANO",
       "loadFailed": "Không thể tải khóa mã hóa. Hãy thử lại để tiếp tục."
     },
     "connectModels": {
@@ -1172,7 +1175,7 @@
       "toSkip": "sẽ bỏ qua",
       "documents": "Tài liệu",
       "warnings": "Cảnh báo",
-      "refreshAfterImportFailed": "Dữ liệu đã được nhập, nhưng không thể làm mới một số chế độ xem. Hãy tải lại Libre WebUI để xem mọi thay đổi.",
+      "refreshAfterImportFailed": "Dữ liệu đã được nhập, nhưng không thể làm mới một số chế độ xem. Hãy tải lại SOVRANO để xem mọi thay đổi.",
       "exportSuccess": "Đã xuất tệp lưu trữ dữ liệu di động",
       "exportFailed": "Xuất thất bại",
       "importSuccess": "Đã nhập tệp lưu trữ dữ liệu di động",
@@ -1181,7 +1184,7 @@
         "invalidJson": "Tệp lưu trữ di động không phải là JSON hợp lệ.",
         "objectRequired": "Tệp lưu trữ di động phải chứa một đối tượng JSON.",
         "unsupportedVersion": "Không hỗ trợ phiên bản {{version}} của tệp lưu trữ di động.",
-        "unrecognized": "Tệp này không phải là tệp lưu trữ di động của Libre WebUI."
+        "unrecognized": "Tệp này không phải là tệp lưu trữ di động của SOVRANO."
       },
       "errors": "Lỗi",
       "archivedChats": {
@@ -1244,6 +1247,11 @@
         "ahead": "Đang chạy trước bản phát hành mới nhất ({{version}})",
         "checkFailed": "Không thể kiểm tra bản cập nhật",
         "viewChangelog": "Xem nhật ký thay đổi"
+      },
+      "legal": {
+        "title": "Legal & customization",
+        "basedOn": "SOVRANO is a customized distribution of Libre WebUI. Original code © 2025 Kroonen AI, Inc. and contributors, licensed under the Apache License, Version 2.0.",
+        "license": "Apache License 2.0"
       }
     },
     "groups": {
@@ -1460,7 +1468,7 @@
       "saveFile": "Lưu tệp",
       "formatCode": "Định dạng mã"
     },
-    "description": "Tất cả phím tắt có trong Libre WebUI.",
+    "description": "Tất cả phím tắt có trong SOVRANO.",
     "newChat": "Trò chuyện mới",
     "newWork": "Phiên Work mới",
     "openPalette": "Mở bảng lệnh"
@@ -1854,7 +1862,7 @@
   "userManager": {
     "title": "Quản lý người dùng",
     "subtitle": "Quản lý tài khoản và quyền hạn người dùng",
-    "pageDescription": "Quản lý tài khoản người dùng, quyền và kiểm soát truy cập cho phiên bản Libre WebUI của bạn.",
+    "pageDescription": "Quản lý tài khoản người dùng, quyền và kiểm soát truy cập cho phiên bản SOVRANO của bạn.",
     "sections": {
       "users": "Người dùng",
       "access": "Quyền truy cập và chính sách",
@@ -2268,7 +2276,7 @@
       "title": "Chưa có lệnh gọi nhà cung cấp",
       "description": "Yêu cầu xuất hiện ở đây sau khi nhà cung cấp hoặc tác nhân xử lý trò chuyện, Work, embedding, hình ảnh, giọng nói, âm thanh hoặc video."
     },
-    "privacyNote": "Mức sử dụng của yêu cầu đến nhà cung cấp và tác nhân được ghi lại trên máy chủ. Libre WebUI lưu trữ nhà cung cấp, mô hình, thời gian, trạng thái và bộ đếm đã báo cáo—không bao gồm lời nhắc, phản hồi, điểm cuối, thông tin xác thực hoặc nội dung lỗi của nhà cung cấp. Tổng token chỉ bao gồm các lệnh gọi mà nhà cung cấp trả về siêu dữ liệu sử dụng.",
+    "privacyNote": "Mức sử dụng của yêu cầu đến nhà cung cấp và tác nhân được ghi lại trên máy chủ. SOVRANO lưu trữ nhà cung cấp, mô hình, thời gian, trạng thái và bộ đếm đã báo cáo—không bao gồm lời nhắc, phản hồi, điểm cuối, thông tin xác thực hoặc nội dung lỗi của nhà cung cấp. Tổng token chỉ bao gồm các lệnh gọi mà nhà cung cấp trả về siêu dữ liệu sử dụng.",
     "heatmap": {
       "title": "Một năm hoạt động",
       "description": "Lượt gọi nhà cung cấp hằng ngày trong năm qua, tô màu theo mô hình được dùng nhiều nhất mỗi ngày.",
@@ -2291,7 +2299,7 @@
   "systemPage": {
     "eyebrow": "Quản trị",
     "title": "Hệ thống",
-    "description": "Giám sát máy và môi trường chạy lưu trữ phiên bản Libre WebUI này.",
+    "description": "Giám sát máy và môi trường chạy lưu trữ phiên bản SOVRANO này.",
     "updated": "Đã cập nhật {{date}}",
     "refresh": "Làm mới thông tin hệ thống",
     "loadFailed": "Không thể tải thông tin hệ thống.",
@@ -2309,7 +2317,7 @@
     },
     "host": {
       "title": "Máy chủ & môi trường chạy",
-      "description": "Hệ điều hành, bộ xử lý và chi tiết tiến trình Libre WebUI.",
+      "description": "Hệ điều hành, bộ xử lý và chi tiết tiến trình SOVRANO.",
       "container": "Môi trường chạy container",
       "native": "Runtime gốc",
       "hostname": "Tên máy chủ",
@@ -2317,7 +2325,7 @@
       "processor": "Bộ xử lý",
       "logicalCpus": "CPU logic",
       "loadAverage": "Tải trung bình · 1 / 5 / 15 phút",
-      "libreVersion": "Libre WebUI",
+      "libreVersion": "SOVRANO",
       "nodeVersion": "Node.js",
       "process": "Tiến trình",
       "workingDirectory": "Thư mục làm việc"
@@ -2369,7 +2377,7 @@
       "internal": "nội bộ",
       "empty": "Không có giao diện mạng nào hiển thị với thời gian chạy của ứng dụng."
     },
-    "securityNote": "Trang này chỉ dành cho quản trị viên. Máy chủ chỉ trả về tóm tắt hoạt động: nó không tiết lộ biến môi trường, thông tin xác thực, nhãn Docker, điểm gắn kết, lệnh container hoặc payload kiểm tra. Khi Libre WebUI chạy trong container, chi tiết CPU và bộ nhớ cấp máy chủ đến từ Docker Engine khi socket cục bộ của nó khả dụng; các giá trị khác mô tả thời gian chạy của ứng dụng.",
+    "securityNote": "Trang này chỉ dành cho quản trị viên. Máy chủ chỉ trả về tóm tắt hoạt động: nó không tiết lộ biến môi trường, thông tin xác thực, nhãn Docker, điểm gắn kết, lệnh container hoặc payload kiểm tra. Khi SOVRANO chạy trong container, chi tiết CPU và bộ nhớ cấp máy chủ đến từ Docker Engine khi socket cục bộ của nó khả dụng; các giá trị khác mô tả thời gian chạy của ứng dụng.",
     "work": {
       "title": "Work",
       "description": "Sandbox của mọi người dùng",
@@ -2553,9 +2561,9 @@
     "referenceTranscript": "Bản chép lời tham chiếu chính xác",
     "referenceTranscriptPlaceholder": "Nhập chính xác nội dung được nói trong bản ghi tham chiếu…",
     "referenceAudioTooLarge": "Âm thanh tham chiếu phải có dung lượng {{max}} trở xuống.",
-    "cloneConsent": "Chỉ sao chép giọng khi bạn có sự cho phép của người nói. Bản ghi được gửi đến nhà cung cấp đã chọn cho lần tạo này và Libre WebUI không lưu bản ghi.",
+    "cloneConsent": "Chỉ sao chép giọng khi bạn có sự cho phép của người nói. Bản ghi được gửi đến nhà cung cấp đã chọn cho lần tạo này và SOVRANO không lưu bản ghi.",
     "saveVoiceProfile": "Lưu làm giọng có thể tái sử dụng",
-    "saveVoiceProfileDescription": "Lưu an toàn bản ghi tham chiếu và bản chép lời này. Libre WebUI gửi chúng đến nhà cung cấp đã chọn cho mỗi lô Giọng nói sử dụng giọng này.",
+    "saveVoiceProfileDescription": "Lưu an toàn bản ghi tham chiếu và bản chép lời này. SOVRANO gửi chúng đến nhà cung cấp đã chọn cho mỗi lô Giọng nói sử dụng giọng này.",
     "voiceProfileName": "Tên giọng đã lưu",
     "voiceProfileNamePlaceholder": "Ví dụ: Giọng của tôi",
     "voiceStorageConsent": "Tôi xác nhận đã được người nói cho phép sao chép và lưu giọng này. Bản tham chiếu sẽ được lưu cho đến khi tôi xóa.",
@@ -2849,7 +2857,7 @@
       "noModelSelected": "Chưa chọn mô hình tương thích với chế độ Công việc.",
       "mentionAgents": "Nhắc đến một agent",
       "engine": "Bộ máy",
-      "libreModels": "Mô hình Libre WebUI",
+      "libreModels": "Mô hình SOVRANO",
       "strandsDisabled": "Công cụ Strands không khả dụng cho tài khoản của bạn.",
       "modelLabel": "Mô hình"
     },
@@ -3241,7 +3249,7 @@
     "title": "Có gì mới",
     "releaseNotes": "Ghi chú phát hành",
     "cta": "Được rồi, bắt đầu thôi",
-    "starAsk": "Thích Libre WebUI? Hãy để lại một ngôi sao trên GitHub"
+    "starAsk": "Thích SOVRANO? Hãy để lại một ngôi sao trên GitHub"
   },
   "notes": {
     "title": "Ghi chú",
@@ -3730,7 +3738,7 @@
     "description": "Các máy chủ công cụ mà mô hình có thể gọi, và những phê duyệt bạn đã cấp cho chúng.",
     "approvalNotice": "Các công cụ làm thay đổi dữ liệu bên ngoài cuộc trò chuyện luôn hỏi phê duyệt, trừ khi bạn đã cấp cho công cụ đó phê duyệt vĩnh viễn hoặc phê duyệt cho cuộc trò chuyện.",
     "registerServer": "Đăng ký máy chủ",
-    "registerHint": "Libre WebUI đọc máy chủ một lần và ghim lại các công cụ mà nó cung cấp. Làm mới máy chủ sau này để cập nhật thay đổi.",
+    "registerHint": "SOVRANO đọc máy chủ một lần và ghim lại các công cụ mà nó cung cấp. Làm mới máy chủ sau này để cập nhật thay đổi.",
     "editServer": "Sửa máy chủ",
     "empty": "Không có máy chủ công cụ",
     "emptyHintAdmin": "Đăng ký một máy chủ OpenAPI hoặc MCP để mô hình có thứ để gọi.",
@@ -4195,7 +4203,7 @@
   },
   "strands": {
     "title": "Strands",
-    "subtitle": "Công cụ tác tử tích hợp chạy trên các mô hình Libre WebUI của bạn.",
+    "subtitle": "Công cụ tác tử tích hợp chạy trên các mô hình SOVRANO của bạn.",
     "subtitleVersion": "Công cụ tác tử tích hợp, harness {{version}}.",
     "newSession": "Phiên mới",
     "sessions": "Phiên",

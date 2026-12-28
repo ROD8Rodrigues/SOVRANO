@@ -45,8 +45,11 @@
     "skipToContent": "Hoppa till innehåll"
   },
   "brand": {
-    "name": "Libre WebUI",
-    "shortName": "Libre"
+    "name": "SOVRANO",
+    "shortName": "SOVRANO",
+    "category": "Personal Intelligence System",
+    "slogan": "Intelligenza senza compromessi.",
+    "customization": "© 2026 Christopher Chanquet — SOVRANO."
   },
   "appInitialization": {
     "ollamaUnavailable": "Ollama-tjänsten är inte tillgänglig. Pluginmodeller kan fortfarande användas.",
@@ -129,7 +132,7 @@
     "jwtDescription": "JWT-baserad autentisering med GitHub OAuth",
     "github": "GitHub",
     "provider": "Leverantör",
-    "tagline": "Din AI-stack bör svara dig.",
+    "tagline": "Intelligenza senza compromessi.",
     "selfHosted": "Egenhostad · Apache 2.0",
     "highlights": {
       "local": {
@@ -222,9 +225,9 @@
   },
   "setup": {
     "welcome": {
-      "title": "Välkommen till Libre WebUI",
+      "title": "Välkommen till SOVRANO",
       "subtitle": "Låt oss komma igång",
-      "description": "Konfigurera din Libre WebUI-instans i några enkla steg",
+      "description": "Konfigurera din SOVRANO-instans i några enkla steg",
       "createAdmin": "Skapa administratörskonto",
       "features": {
         "secure": {
@@ -244,7 +247,7 @@
     "admin": {
       "title": "Skapa administratörskonto",
       "subtitle": "Administratörskonfiguration",
-      "description": "Skapa det första administratörskontot för din Libre WebUI-instans",
+      "description": "Skapa det första administratörskontot för din SOVRANO-instans",
       "usernamePlaceholder": "Ange administratörens användarnamn",
       "passwordPlaceholder": "Ange lösenord (minst 12 tecken)",
       "confirmPlaceholder": "Bekräfta ditt lösenord",
@@ -254,7 +257,7 @@
       "failed": "Kunde inte skapa administratörskonto",
       "approvalUnexpected": "Den initiala administratören kunde inte aktiveras. Försök igen.",
       "fillAllFields": "Fyll i alla fält",
-      "note": "Detta blir det primära administratörskontot för din Libre WebUI-instans"
+      "note": "Detta blir det primära administratörskontot för din SOVRANO-instans"
     },
     "encryptionKey": {
       "title": "Spara din krypteringsnyckel",
@@ -270,7 +273,7 @@
       "envNote": "Denna nyckel sparas också i din backend/.env-fil som ENCRYPTION_KEY",
       "acknowledgment": "Jag har sparat min krypteringsnyckel på ett säkert ställe och förstår att förlust av den kan resultera i dataförlust.",
       "confirmRequired": "Bekräfta att du har sparat krypteringsnyckeln",
-      "continue": "Fortsätt till Libre WebUI",
+      "continue": "Fortsätt till SOVRANO",
       "loadFailed": "Det gick inte att ladda krypteringsnyckeln. Försök igen för att fortsätta."
     },
     "connectModels": {
@@ -1172,7 +1175,7 @@
       "toSkip": "att hoppa över",
       "documents": "Dokument",
       "warnings": "Varningar",
-      "refreshAfterImportFailed": "Data importerades, men vissa vyer kunde inte uppdateras. Läs in Libre WebUI igen för att se alla ändringar.",
+      "refreshAfterImportFailed": "Data importerades, men vissa vyer kunde inte uppdateras. Läs in SOVRANO igen för att se alla ändringar.",
       "exportSuccess": "Det portabla dataarkivet har exporterats",
       "exportFailed": "Exporten misslyckades",
       "importSuccess": "Det portabla dataarkivet har importerats",
@@ -1181,7 +1184,7 @@
         "invalidJson": "Det portabla arkivet innehåller inte giltig JSON.",
         "objectRequired": "Det portabla arkivet måste innehålla ett JSON-objekt.",
         "unsupportedVersion": "Version {{version}} av det portabla arkivet stöds inte.",
-        "unrecognized": "Den här filen är inte ett portabelt Libre WebUI-arkiv."
+        "unrecognized": "Den här filen är inte ett portabelt SOVRANO-arkiv."
       },
       "errors": "Fel",
       "archivedChats": {
@@ -1244,6 +1247,11 @@
         "ahead": "Före den senaste utgåvan ({{version}})",
         "checkFailed": "Kunde inte söka efter uppdateringar",
         "viewChangelog": "Visa ändringslogg"
+      },
+      "legal": {
+        "title": "Legal & customization",
+        "basedOn": "SOVRANO is a customized distribution of Libre WebUI. Original code © 2025 Kroonen AI, Inc. and contributors, licensed under the Apache License, Version 2.0.",
+        "license": "Apache License 2.0"
       }
     },
     "groups": {
@@ -1460,7 +1468,7 @@
       "saveFile": "Spara fil",
       "formatCode": "Formatera kod"
     },
-    "description": "Alla kortkommandon som finns i Libre WebUI.",
+    "description": "Alla kortkommandon som finns i SOVRANO.",
     "newChat": "Ny chatt",
     "newWork": "Ny Work-session",
     "openPalette": "Öppna kommandopaletten"
@@ -1854,7 +1862,7 @@
   "userManager": {
     "title": "Användarhantering",
     "subtitle": "Hantera användarkonton och behörigheter",
-    "pageDescription": "Hantera användarkonton, behörigheter och åtkomstkontroller för din Libre WebUI-instans.",
+    "pageDescription": "Hantera användarkonton, behörigheter och åtkomstkontroller för din SOVRANO-instans.",
     "sections": {
       "users": "Användare",
       "access": "Åtkomst och policyer",
@@ -2268,7 +2276,7 @@
       "title": "Inga leverantörsanrop ännu",
       "description": "Förfrågningar visas här när en leverantör eller agent behandlar chatt, Work, inbäddningar, bilder, tal, ljud eller video."
     },
-    "privacyNote": "Användning för leverantörs- och agentförfrågningar registreras på servern. Libre WebUI lagrar leverantör, modell, tidsmätning, status och rapporterade räknare—aldrig prompts, svar, ändpunkter, autentiseringsuppgifter eller leverantörsfelkroppar. Token-totaler inkluderar endast anrop där leverantören returnerade användningsmetadata.",
+    "privacyNote": "Användning för leverantörs- och agentförfrågningar registreras på servern. SOVRANO lagrar leverantör, modell, tidsmätning, status och rapporterade räknare—aldrig prompts, svar, ändpunkter, autentiseringsuppgifter eller leverantörsfelkroppar. Token-totaler inkluderar endast anrop där leverantören returnerade användningsmetadata.",
     "heatmap": {
       "title": "Ett år av aktivitet",
       "description": "Dagliga leverantörsanrop under det senaste året, färgade efter dagens mest använda modell.",
@@ -2291,7 +2299,7 @@
   "systemPage": {
     "eyebrow": "Administration",
     "title": "System",
-    "description": "Övervaka maskinen och körningsmiljön som är värd för denna Libre WebUI-instans.",
+    "description": "Övervaka maskinen och körningsmiljön som är värd för denna SOVRANO-instans.",
     "updated": "Uppdaterad {{date}}",
     "refresh": "Uppdatera systeminformation",
     "loadFailed": "Systeminformation kunde inte läsas in.",
@@ -2309,7 +2317,7 @@
     },
     "host": {
       "title": "Värd & körningsmiljö",
-      "description": "Operativsystem, processor och Libre WebUI-processdetaljer.",
+      "description": "Operativsystem, processor och SOVRANO-processdetaljer.",
       "container": "Container-körningsmiljö",
       "native": "Inbyggd körning",
       "hostname": "Värdnamn",
@@ -2317,7 +2325,7 @@
       "processor": "Processor",
       "logicalCpus": "logiska CPU:er",
       "loadAverage": "Belastningsmedelvärde · 1 / 5 / 15 min",
-      "libreVersion": "Libre WebUI",
+      "libreVersion": "SOVRANO",
       "nodeVersion": "Node.js",
       "process": "Process",
       "workingDirectory": "Arbetskatalog"
@@ -2369,7 +2377,7 @@
       "internal": "intern",
       "empty": "Inga nätverksgränssnitt är synliga för programmets körningsmiljö."
     },
-    "securityNote": "Denna sida är begränsad till administratörer. Servern returnerar endast driftsammanfattningar: den exponerar inte miljövariabler, autentiseringsuppgifter, Docker-etiketter, monteringar, container-kommandon eller inspektionsnyttolaster. När Libre WebUI körs i en container kommer värdnivåns CPU- och minnesdetaljer från Docker Engine när dess lokala socket är tillgänglig; andra värden beskriver programmets körningsmiljö.",
+    "securityNote": "Denna sida är begränsad till administratörer. Servern returnerar endast driftsammanfattningar: den exponerar inte miljövariabler, autentiseringsuppgifter, Docker-etiketter, monteringar, container-kommandon eller inspektionsnyttolaster. När SOVRANO körs i en container kommer värdnivåns CPU- och minnesdetaljer från Docker Engine när dess lokala socket är tillgänglig; andra värden beskriver programmets körningsmiljö.",
     "work": {
       "title": "Work",
       "description": "Sandlådor för alla användare",
@@ -2553,9 +2561,9 @@
     "referenceTranscript": "Exakt transkription av referensen",
     "referenceTranscriptPlaceholder": "Ange exakt vad som sägs i referensinspelningen…",
     "referenceAudioTooLarge": "Referensljudet får vara högst {{max}}.",
-    "cloneConsent": "Klona bara en röst när du har talarens tillstånd. Inspelningen skickas till den valda leverantören för denna generering och sparas inte av Libre WebUI.",
+    "cloneConsent": "Klona bara en röst när du har talarens tillstånd. Inspelningen skickas till den valda leverantören för denna generering och sparas inte av SOVRANO.",
     "saveVoiceProfile": "Spara som en återanvändbar röst",
-    "saveVoiceProfileDescription": "Spara referensinspelningen och transkriptionen säkert. Libre WebUI skickar dem till den valda leverantören för varje talbatch som använder rösten.",
+    "saveVoiceProfileDescription": "Spara referensinspelningen och transkriptionen säkert. SOVRANO skickar dem till den valda leverantören för varje talbatch som använder rösten.",
     "voiceProfileName": "Namn på sparad röst",
     "voiceProfileNamePlaceholder": "Till exempel Min röst",
     "voiceStorageConsent": "Jag bekräftar att jag har talarens tillstånd att klona och spara rösten. Referensen sparas tills jag tar bort den.",
@@ -2849,7 +2857,7 @@
       "noModelSelected": "Ingen modell som är kompatibel med Arbete har valts.",
       "mentionAgents": "Nämn en agent",
       "engine": "Motor",
-      "libreModels": "Libre WebUI-modeller",
+      "libreModels": "SOVRANO-modeller",
       "strandsDisabled": "Strands-motorn är inte tillgänglig för ditt konto.",
       "modelLabel": "Modell"
     },
@@ -3241,7 +3249,7 @@
     "title": "Nyheter",
     "releaseNotes": "Versionsinformation",
     "cta": "Okej, nu kör vi",
-    "starAsk": "Gillar du Libre WebUI? Lämna en stjärna på GitHub"
+    "starAsk": "Gillar du SOVRANO? Lämna en stjärna på GitHub"
   },
   "notes": {
     "title": "Anteckningar",
@@ -3730,7 +3738,7 @@
     "description": "Verktygsservrar som modellen kan anropa, och de godkännanden du har gett dem.",
     "approvalNotice": "Verktyg som ändrar data utanför chatten frågar alltid om godkännande, om du inte har gett verktyget ett permanent godkännande eller ett godkännande för chatten.",
     "registerServer": "Registrera server",
-    "registerHint": "Libre WebUI läser servern en gång och fäster de verktyg den exponerar. Uppdatera servern senare för att fånga ändringar.",
+    "registerHint": "SOVRANO läser servern en gång och fäster de verktyg den exponerar. Uppdatera servern senare för att fånga ändringar.",
     "editServer": "Redigera server",
     "empty": "Inga verktygsservrar",
     "emptyHintAdmin": "Registrera en OpenAPI- eller MCP-server så att modellen har något att anropa.",
@@ -4195,7 +4203,7 @@
   },
   "strands": {
     "title": "Strands",
-    "subtitle": "Inbyggd agentmotor som körs på dina Libre WebUI-modeller.",
+    "subtitle": "Inbyggd agentmotor som körs på dina SOVRANO-modeller.",
     "subtitleVersion": "Inbyggd agentmotor, harness {{version}}.",
     "newSession": "Ny session",
     "sessions": "Sessioner",

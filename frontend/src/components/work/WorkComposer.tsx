@@ -359,7 +359,7 @@ export function WorkComposer({
           agentEngineName
             ? [{ value: 'agent', label: agentEngineName }]
             : [
-                { value: 'libre', label: 'Libre WebUI' },
+                { value: 'libre', label: 'SOVRANO' },
                 { value: 'strands', label: 'Strands' },
               ]
         }

@@ -465,7 +465,7 @@ export const EmailNotificationSettings: React.FC = () => {
               <Input
                 value={draft.from}
                 onChange={event => update('from', event.target.value)}
-                placeholder='Libre WebUI <notifications@example.com>'
+                placeholder='SOVRANO <notifications@example.com>'
                 spellCheck={false}
                 dir='ltr'
                 data-testid='email-smtp-from'

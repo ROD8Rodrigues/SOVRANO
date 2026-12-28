@@ -35,42 +35,24 @@ const MARK_SIZE: Record<NonNullable<LogoMarkProps['size']>, string> = {
 };
 
 /**
- * The Libre WebUI mark, drawn rather than typeset.
- *
- * Inlined instead of loaded from /logo.svg so the strokes take `currentColor`:
- * one file serves both themes, it repaints with the surrounding text in the
- * same frame as a theme change, and there is no second request or flash of the
- * wrong variant. Colour comes from the caller's text colour, which keeps the
- * mark monochrome by construction.
+ * The SOVRANO mark, inlined from Sovrano.svg.
  */
 export const LogoMark: React.FC<LogoMarkProps> = ({
   className,
   size = 'md',
-  label = 'Libre WebUI',
+  label = 'SOVRANO',
 }) => {
   return (
     <svg
-      viewBox='0 0 64 64'
+      viewBox='24 15 52 63'
       className={cn('shrink-0', MARK_SIZE[size], className)}
       role={label ? 'img' : 'presentation'}
       aria-label={label ?? undefined}
       aria-hidden={label ? undefined : true}
       focusable='false'
     >
-      <path
-        d='M 11.5 18.0 L 11.5 32 A 20.5 20.5 0 0 0 50.58 40.66'
-        fill='none'
-        stroke='currentColor'
-        strokeWidth='11'
-        strokeLinecap='round'
-      />
-      <path
-        d='M 50.58 18.0 L 50.58 25.66'
-        fill='none'
-        stroke='currentColor'
-        strokeWidth='11'
-        strokeLinecap='round'
-      />
+      <path d='M24 15 L50 78 L76 15 L64 15 L50 49 L36 15Z' fill='#a71930' />
+      <path d='M44 15 H56 L50 30Z' fill='#eeeeee' />
     </svg>
   );
 };

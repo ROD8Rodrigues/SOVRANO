@@ -136,7 +136,7 @@ for (const { transport, outcome } of [
       'test-backup-key'
     );
     await expect(
-      page.getByRole('button', { name: 'Continue to Libre WebUI' })
+      page.getByRole('button', { name: 'Continue to SOVRANO' })
     ).toBeDisabled();
     if (outcome !== 'complete') {
       if (outcome === 'account-switch') {
@@ -185,7 +185,7 @@ for (const { transport, outcome } of [
       return;
     }
     await page.getByRole('checkbox').check();
-    await page.getByRole('button', { name: 'Continue to Libre WebUI' }).click();
+    await page.getByRole('button', { name: 'Continue to SOVRANO' }).click();
     await expect(
       page.getByRole('heading', { name: 'Connect your models' })
     ).toBeVisible();

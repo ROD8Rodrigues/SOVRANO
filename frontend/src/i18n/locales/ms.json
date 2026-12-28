@@ -45,8 +45,11 @@
     "skipToContent": "Langkau ke kandungan"
   },
   "brand": {
-    "name": "Libre WebUI",
-    "shortName": "Libre"
+    "name": "SOVRANO",
+    "shortName": "SOVRANO",
+    "category": "Personal Intelligence System",
+    "slogan": "Intelligenza senza compromessi.",
+    "customization": "© 2026 Christopher Chanquet — SOVRANO."
   },
   "appInitialization": {
     "ollamaUnavailable": "Perkhidmatan Ollama tidak tersedia. Model pemalam masih boleh digunakan.",
@@ -129,7 +132,7 @@
     "jwtDescription": "Pengesahan berasaskan JWT dengan GitHub OAuth",
     "github": "GitHub",
     "provider": "Pembekal",
-    "tagline": "Tindanan AI anda patut menjawab kepada anda.",
+    "tagline": "Intelligenza senza compromessi.",
     "selfHosted": "Dihoskan sendiri · Apache 2.0",
     "highlights": {
       "local": {
@@ -222,9 +225,9 @@
   },
   "setup": {
     "welcome": {
-      "title": "Selamat Datang ke Libre WebUI",
+      "title": "Selamat Datang ke SOVRANO",
       "subtitle": "Mari Mulakan",
-      "description": "Sediakan Libre WebUI anda dalam beberapa langkah mudah",
+      "description": "Sediakan SOVRANO anda dalam beberapa langkah mudah",
       "createAdmin": "Cipta Akaun Pentadbir",
       "features": {
         "secure": {
@@ -244,7 +247,7 @@
     "admin": {
       "title": "Cipta Akaun Pentadbir",
       "subtitle": "Persediaan Pentadbir",
-      "description": "Cipta akaun pentadbir pertama untuk Libre WebUI anda",
+      "description": "Cipta akaun pentadbir pertama untuk SOVRANO anda",
       "usernamePlaceholder": "Masukkan nama pengguna pentadbir",
       "passwordPlaceholder": "Masukkan kata laluan (sekurang-kurangnya 12 aksara)",
       "confirmPlaceholder": "Sahkan kata laluan anda",
@@ -254,7 +257,7 @@
       "failed": "Gagal mencipta akaun pentadbir",
       "approvalUnexpected": "Pentadbir awal tidak dapat diaktifkan. Sila cuba lagi.",
       "fillAllFields": "Sila isi semua ruangan",
-      "note": "Ini akan menjadi akaun pentadbir utama untuk Libre WebUI anda"
+      "note": "Ini akan menjadi akaun pentadbir utama untuk SOVRANO anda"
     },
     "encryptionKey": {
       "title": "Simpan Kunci Penyulitan Anda",
@@ -270,7 +273,7 @@
       "envNote": "Kunci ini juga disimpan dalam fail backend/.env anda sebagai ENCRYPTION_KEY",
       "acknowledgment": "Saya telah menyimpan kunci penyulitan saya di lokasi yang selamat dan memahami bahawa kehilangannya boleh menyebabkan kehilangan data.",
       "confirmRequired": "Sila sahkan bahawa anda telah menyimpan kunci penyulitan",
-      "continue": "Teruskan ke Libre WebUI",
+      "continue": "Teruskan ke SOVRANO",
       "loadFailed": "Tidak dapat memuatkan kunci penyulitan. Cuba lagi untuk meneruskan."
     },
     "connectModels": {
@@ -1172,7 +1175,7 @@
       "toSkip": "untuk dilangkau",
       "documents": "Dokumen",
       "warnings": "Amaran",
-      "refreshAfterImportFailed": "Data telah diimport, tetapi sesetengah paparan tidak dapat disegar semula. Muat semula Libre WebUI untuk melihat semua perubahan.",
+      "refreshAfterImportFailed": "Data telah diimport, tetapi sesetengah paparan tidak dapat disegar semula. Muat semula SOVRANO untuk melihat semua perubahan.",
       "exportSuccess": "Arkib data mudah alih berjaya dieksport",
       "exportFailed": "Eksport gagal",
       "importSuccess": "Arkib data mudah alih berjaya diimport",
@@ -1181,7 +1184,7 @@
         "invalidJson": "Arkib mudah alih bukan JSON yang sah.",
         "objectRequired": "Arkib mudah alih mesti mengandungi objek JSON.",
         "unsupportedVersion": "Versi arkib mudah alih {{version}} tidak disokong.",
-        "unrecognized": "Fail ini bukan arkib mudah alih Libre WebUI."
+        "unrecognized": "Fail ini bukan arkib mudah alih SOVRANO."
       },
       "errors": "Ralat",
       "archivedChats": {
@@ -1244,6 +1247,11 @@
         "ahead": "Mendahului keluaran terkini ({{version}})",
         "checkFailed": "Tidak dapat menyemak kemas kini",
         "viewChangelog": "Lihat log perubahan"
+      },
+      "legal": {
+        "title": "Legal & customization",
+        "basedOn": "SOVRANO is a customized distribution of Libre WebUI. Original code © 2025 Kroonen AI, Inc. and contributors, licensed under the Apache License, Version 2.0.",
+        "license": "Apache License 2.0"
       }
     },
     "groups": {
@@ -1460,7 +1468,7 @@
       "saveFile": "Simpan fail",
       "formatCode": "Formatkan kod"
     },
-    "description": "Semua pintasan papan kekunci yang ada dalam Libre WebUI.",
+    "description": "Semua pintasan papan kekunci yang ada dalam SOVRANO.",
     "newChat": "Sembang baharu",
     "newWork": "Sesi Work baharu",
     "openPalette": "Buka palet arahan"
@@ -1854,7 +1862,7 @@
   "userManager": {
     "title": "Pengurusan Pengguna",
     "subtitle": "Urus akaun pengguna dan kebenaran",
-    "pageDescription": "Urus akaun pengguna, kebenaran dan kawalan akses untuk contoh Libre WebUI anda.",
+    "pageDescription": "Urus akaun pengguna, kebenaran dan kawalan akses untuk contoh SOVRANO anda.",
     "sections": {
       "users": "Pengguna",
       "access": "Akses dan dasar",
@@ -2268,7 +2276,7 @@
       "title": "Tiada panggilan pembekal lagi",
       "description": "Permintaan muncul di sini selepas penyedia atau ejen mengendalikan sembang, Work, pembenaman, imej, pertuturan, bunyi atau video."
     },
-    "privacyNote": "Penggunaan permintaan penyedia dan ejen direkodkan pada pelayan. Libre WebUI menyimpan pembekal, model, masa, status, dan pembilang dilaporkan—tidak pernah gesaan, respons, titik akhir, kelayakan, atau badan ralat pembekal. Jumlah token hanya termasuk panggilan di mana pembekal memulangkan metadata penggunaan.",
+    "privacyNote": "Penggunaan permintaan penyedia dan ejen direkodkan pada pelayan. SOVRANO menyimpan pembekal, model, masa, status, dan pembilang dilaporkan—tidak pernah gesaan, respons, titik akhir, kelayakan, atau badan ralat pembekal. Jumlah token hanya termasuk panggilan di mana pembekal memulangkan metadata penggunaan.",
     "heatmap": {
       "title": "Setahun aktiviti",
       "description": "Panggilan penyedia harian sepanjang tahun lalu, diwarnakan mengikut model paling banyak digunakan setiap hari.",
@@ -2291,7 +2299,7 @@
   "systemPage": {
     "eyebrow": "Pentadbiran",
     "title": "Sistem",
-    "description": "Pantau mesin dan masa jalan yang menempatkan kejadian Libre WebUI ini.",
+    "description": "Pantau mesin dan masa jalan yang menempatkan kejadian SOVRANO ini.",
     "updated": "Dikemas kini {{date}}",
     "refresh": "Muat semula maklumat sistem",
     "loadFailed": "Maklumat sistem tidak dapat dimuatkan.",
@@ -2309,7 +2317,7 @@
     },
     "host": {
       "title": "Hos & masa jalan",
-      "description": "Butiran sistem pengendalian, pemproses, dan proses Libre WebUI.",
+      "description": "Butiran sistem pengendalian, pemproses, dan proses SOVRANO.",
       "container": "Masa jalan kontena",
       "native": "Runtime asli",
       "hostname": "Nama hos",
@@ -2317,7 +2325,7 @@
       "processor": "Pemproses",
       "logicalCpus": "CPU logikal",
       "loadAverage": "Purata beban · 1 / 5 / 15 min",
-      "libreVersion": "Libre WebUI",
+      "libreVersion": "SOVRANO",
       "nodeVersion": "Node.js",
       "process": "Proses",
       "workingDirectory": "Direktori kerja"
@@ -2369,7 +2377,7 @@
       "internal": "dalaman",
       "empty": "Tiada antara muka rangkaian yang boleh dilihat oleh masa jalan aplikasi."
     },
-    "securityNote": "Halaman ini terhad kepada pentadbir. Pelayan hanya memulangkan ringkasan operasi: ia tidak mendedahkan pembolehubah persekitaran, kelayakan, label Docker, lekap, arahan kontena atau muatan pemeriksaan. Apabila Libre WebUI berjalan dalam kontena, butiran CPU dan ingatan peringkat hos datang dari Docker Engine apabila soket tempatannya tersedia; nilai lain menerangkan masa jalan aplikasi.",
+    "securityNote": "Halaman ini terhad kepada pentadbir. Pelayan hanya memulangkan ringkasan operasi: ia tidak mendedahkan pembolehubah persekitaran, kelayakan, label Docker, lekap, arahan kontena atau muatan pemeriksaan. Apabila SOVRANO berjalan dalam kontena, butiran CPU dan ingatan peringkat hos datang dari Docker Engine apabila soket tempatannya tersedia; nilai lain menerangkan masa jalan aplikasi.",
     "work": {
       "title": "Work",
       "description": "Kotak pasir semua pengguna",
@@ -2553,9 +2561,9 @@
     "referenceTranscript": "Transkrip rujukan yang tepat",
     "referenceTranscriptPlaceholder": "Masukkan dengan tepat perkara yang dituturkan dalam rakaman rujukan…",
     "referenceAudioTooLarge": "Audio rujukan mestilah {{max}} atau lebih kecil.",
-    "cloneConsent": "Klon suara hanya apabila anda mendapat kebenaran penutur. Rakaman dihantar kepada penyedia yang dipilih untuk penjanaan ini dan tidak disimpan oleh Libre WebUI.",
+    "cloneConsent": "Klon suara hanya apabila anda mendapat kebenaran penutur. Rakaman dihantar kepada penyedia yang dipilih untuk penjanaan ini dan tidak disimpan oleh SOVRANO.",
     "saveVoiceProfile": "Simpan sebagai suara yang boleh digunakan semula",
-    "saveVoiceProfileDescription": "Simpan rakaman rujukan dan transkrip ini dengan selamat. Libre WebUI menghantar kedua-duanya kepada penyedia yang dipilih untuk setiap kelompok Pertuturan yang menggunakan suara ini.",
+    "saveVoiceProfileDescription": "Simpan rakaman rujukan dan transkrip ini dengan selamat. SOVRANO menghantar kedua-duanya kepada penyedia yang dipilih untuk setiap kelompok Pertuturan yang menggunakan suara ini.",
     "voiceProfileName": "Nama suara tersimpan",
     "voiceProfileNamePlaceholder": "Contohnya, Suara saya",
     "voiceStorageConsent": "Saya mengesahkan bahawa saya mendapat kebenaran penutur untuk mengklon dan menyimpan suara ini. Rujukan akan kekal tersimpan sehingga saya memadamkannya.",
@@ -2849,7 +2857,7 @@
       "noModelSelected": "Tiada model serasi Kerja yang dipilih.",
       "mentionAgents": "Sebut ejen",
       "engine": "Enjin",
-      "libreModels": "Model Libre WebUI",
+      "libreModels": "Model SOVRANO",
       "strandsDisabled": "Enjin Strands tidak tersedia untuk akaun anda.",
       "modelLabel": "Model"
     },
@@ -3241,7 +3249,7 @@
     "title": "Apa yang baharu",
     "releaseNotes": "Nota keluaran",
     "cta": "Okay, mari mula",
-    "starAsk": "Suka Libre WebUI? Beri bintang di GitHub"
+    "starAsk": "Suka SOVRANO? Beri bintang di GitHub"
   },
   "notes": {
     "title": "Nota",
@@ -3730,7 +3738,7 @@
     "description": "Pelayan alat yang boleh dipanggil model, dan kelulusan yang anda berikan kepadanya.",
     "approvalNotice": "Alat yang mengubah data di luar sembang sentiasa meminta kelulusan, melainkan anda telah memberi alat itu kelulusan kekal atau kelulusan untuk sembang ini.",
     "registerServer": "Daftar pelayan",
-    "registerHint": "Libre WebUI membaca pelayan sekali dan menyemat alat yang didedahkannya. Segarkan pelayan kemudian untuk menangkap perubahan.",
+    "registerHint": "SOVRANO membaca pelayan sekali dan menyemat alat yang didedahkannya. Segarkan pelayan kemudian untuk menangkap perubahan.",
     "editServer": "Edit pelayan",
     "empty": "Tiada pelayan alat",
     "emptyHintAdmin": "Daftarkan pelayan OpenAPI atau MCP supaya model ada sesuatu untuk dipanggil.",
@@ -4195,7 +4203,7 @@
   },
   "strands": {
     "title": "Strands",
-    "subtitle": "Enjin ejen terbenam yang berjalan pada model Libre WebUI anda.",
+    "subtitle": "Enjin ejen terbenam yang berjalan pada model SOVRANO anda.",
     "subtitleVersion": "Enjin ejen terbenam, harness {{version}}.",
     "newSession": "Sesi baharu",
     "sessions": "Sesi",

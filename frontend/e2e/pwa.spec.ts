@@ -43,7 +43,7 @@ test('the app page links a complete web app manifest', async ({ page }) => {
     return { status: response.status, body: await response.json() };
   });
   expect(manifest.status).toBe(200);
-  expect(manifest.body.name).toBe('Libre WebUI');
+  expect(manifest.body.name).toBe('SOVRANO');
   expect(manifest.body.display).toBe('standalone');
   expect(manifest.body.start_url).toBe('/');
   const sizes = manifest.body.icons.map(

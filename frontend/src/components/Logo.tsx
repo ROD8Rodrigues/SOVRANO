@@ -21,37 +21,25 @@ import { cn } from '@/utils';
 interface LogoProps {
   className?: string;
   size?: 'sm' | 'md' | 'lg';
-  /** Render the "WebUI" suffix after "Libre". Defaults to true. */
-  wordmark?: boolean;
 }
 
-// Single source of truth for the "Libre WebUI" wordmark so it reads identically
-// everywhere it appears. "WebUI" keeps the same type size as "Libre"; the
-// lighter weight is the only distinction.
-const LIBRE_SIZE: Record<NonNullable<LogoProps['size']>, string> = {
+const WORDMARK_SIZE: Record<NonNullable<LogoProps['size']>, string> = {
   sm: 'text-[1.0625rem] leading-none',
   md: 'text-[1.625rem] leading-none',
   lg: 'text-[2.5rem] leading-none',
 };
 
-export const Logo: React.FC<LogoProps> = ({
-  className,
-  size = 'md',
-  wordmark = true,
-}) => {
+export const Logo: React.FC<LogoProps> = ({ className, size = 'md' }) => {
   return (
     <span
       dir='ltr'
       className={cn(
         'libre-brand inline-flex items-baseline whitespace-nowrap',
-        LIBRE_SIZE[size],
+        WORDMARK_SIZE[size],
         className
       )}
     >
-      Libre
-      {wordmark && (
-        <span className='ms-1 font-normal tracking-[-0.035em]'>WebUI</span>
-      )}
+      SOVRANO
     </span>
   );
 };

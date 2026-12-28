@@ -106,7 +106,7 @@ export const LoginPage: React.FC = () => {
 
           <div className='relative z-10 max-w-lg'>
             <p className='text-[2.6rem] font-light leading-[1.05] tracking-[-0.04em] text-ink xl:text-5xl xl:leading-none'>
-              {t('auth.tagline', 'Your AI stack should answer to you.')}
+              {t('auth.tagline', 'Intelligenza senza compromessi.')}
             </p>
 
             <ul className='mt-10 space-y-5'>
@@ -131,23 +131,9 @@ export const LoginPage: React.FC = () => {
 
           <div className='relative z-10 space-y-1 font-mono text-[11px] text-ink-muted'>
             <p>
-              <a
-                href='https://librewebui.org'
-                target='_blank'
-                rel='noopener noreferrer'
-                className='transition-colors hover:text-ink'
-              >
-                librewebui.org
-              </a>
+              {t('brand.name', 'SOVRANO')}
               {' · '}
-              <a
-                href='https://docs.librewebui.org'
-                target='_blank'
-                rel='noopener noreferrer'
-                className='transition-colors hover:text-ink'
-              >
-                docs.librewebui.org
-              </a>
+              {t('brand.category', 'Personal Intelligence System')}
             </p>
             <p data-testid='app-version'>
               {version ? `v${version}` : ''}
@@ -162,6 +148,12 @@ export const LoginPage: React.FC = () => {
               >
                 kroonen.ai
               </a>
+            </p>
+            <p>
+              {t(
+                'brand.customization',
+                '© 2026 Christopher Chanquet — SOVRANO.'
+              )}
             </p>
           </div>
         </section>

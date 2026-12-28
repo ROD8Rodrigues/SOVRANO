@@ -97,7 +97,7 @@ self.addEventListener('push', event => {
   } catch {
     payload = { title: event.data ? event.data.text() : '' };
   }
-  const title = payload.title || 'Libre WebUI';
+  const title = payload.title || 'SOVRANO';
   event.waitUntil(
     self.registration.showNotification(title, {
       body: payload.body || '',

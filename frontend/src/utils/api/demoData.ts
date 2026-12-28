@@ -65,7 +65,7 @@ export const getDemoSessions = (): ChatSession[] => {
           id: 'demo-msg-2',
           role: 'assistant',
           content:
-            'This is a demo of Libre WebUI! In a real deployment, I would be powered by Ollama running locally on your machine. This demo shows the beautiful interface and features without the backend connection.',
+            'This is a demo of SOVRANO! In a real deployment, I would be powered by Ollama running locally on your machine. This demo shows the beautiful interface and features without the backend connection.',
           timestamp: Date.now(),
         },
       ],

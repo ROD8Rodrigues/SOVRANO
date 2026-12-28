@@ -45,8 +45,11 @@
     "skipToContent": "跳到内容"
   },
   "brand": {
-    "name": "Libre WebUI",
-    "shortName": "Libre"
+    "name": "SOVRANO",
+    "shortName": "SOVRANO",
+    "category": "Personal Intelligence System",
+    "slogan": "Intelligenza senza compromessi.",
+    "customization": "© 2026 Christopher Chanquet — SOVRANO."
   },
   "appInitialization": {
     "ollamaUnavailable": "Ollama 服务不可用。仍可使用插件模型。",
@@ -129,7 +132,7 @@
     "jwtDescription": "基于 JWT 的 GitHub OAuth 认证",
     "github": "GitHub",
     "provider": "提供商",
-    "tagline": "你的 AI 技术栈应由你掌控。",
+    "tagline": "Intelligenza senza compromessi.",
     "selfHosted": "自托管 · Apache 2.0",
     "highlights": {
       "local": {
@@ -222,9 +225,9 @@
   },
   "setup": {
     "welcome": {
-      "title": "欢迎使用 Libre WebUI",
+      "title": "欢迎使用 SOVRANO",
       "subtitle": "开始使用",
-      "description": "只需几步即可设置您的 Libre WebUI 实例",
+      "description": "只需几步即可设置您的 SOVRANO 实例",
       "createAdmin": "创建管理员账户",
       "features": {
         "secure": {
@@ -244,7 +247,7 @@
     "admin": {
       "title": "创建管理员账户",
       "subtitle": "管理员设置",
-      "description": "为您的 Libre WebUI 实例创建第一个管理员账户",
+      "description": "为您的 SOVRANO 实例创建第一个管理员账户",
       "usernamePlaceholder": "请输入管理员用户名",
       "passwordPlaceholder": "输入密码（至少 12 个字符）",
       "confirmPlaceholder": "请确认密码",
@@ -254,7 +257,7 @@
       "failed": "创建管理员账户失败",
       "approvalUnexpected": "无法激活初始管理员。请重试。",
       "fillAllFields": "请填写所有字段",
-      "note": "这将是您 Libre WebUI 实例的主管理员账户"
+      "note": "这将是您 SOVRANO 实例的主管理员账户"
     },
     "encryptionKey": {
       "title": "保存您的加密密钥",
@@ -270,7 +273,7 @@
       "envNote": "此密钥也保存在您的 backend/.env 文件中，名为 ENCRYPTION_KEY",
       "acknowledgment": "我已将加密密钥保存在安全的位置，并了解丢失它可能导致数据丢失。",
       "confirmRequired": "请确认您已保存加密密钥",
-      "continue": "继续使用 Libre WebUI",
+      "continue": "继续使用 SOVRANO",
       "loadFailed": "无法加载加密密钥。请重试以继续。"
     },
     "connectModels": {
@@ -1172,7 +1175,7 @@
       "toSkip": "待跳过",
       "documents": "文档",
       "warnings": "警告",
-      "refreshAfterImportFailed": "数据已导入，但部分视图无法刷新。请重新加载 Libre WebUI 以查看所有更改。",
+      "refreshAfterImportFailed": "数据已导入，但部分视图无法刷新。请重新加载 SOVRANO 以查看所有更改。",
       "exportSuccess": "便携式数据归档已导出",
       "exportFailed": "导出失败",
       "importSuccess": "便携式数据归档已导入",
@@ -1181,7 +1184,7 @@
         "invalidJson": "便携式归档不是有效的 JSON。",
         "objectRequired": "便携式归档必须包含 JSON 对象。",
         "unsupportedVersion": "不支持便携式归档版本 {{version}}。",
-        "unrecognized": "此文件不是 Libre WebUI 便携式归档。"
+        "unrecognized": "此文件不是 SOVRANO 便携式归档。"
       },
       "errors": "错误",
       "archivedChats": {
@@ -1244,6 +1247,11 @@
         "ahead": "领先于最新发布版本（{{version}}）",
         "checkFailed": "无法检查更新",
         "viewChangelog": "查看更新日志"
+      },
+      "legal": {
+        "title": "Legal & customization",
+        "basedOn": "SOVRANO is a customized distribution of Libre WebUI. Original code © 2025 Kroonen AI, Inc. and contributors, licensed under the Apache License, Version 2.0.",
+        "license": "Apache License 2.0"
       }
     },
     "groups": {
@@ -1460,7 +1468,7 @@
       "saveFile": "保存文件",
       "formatCode": "格式化代码"
     },
-    "description": "Libre WebUI 中可用的全部键盘快捷键。",
+    "description": "SOVRANO 中可用的全部键盘快捷键。",
     "newChat": "新建对话",
     "newWork": "新建 Work 会话",
     "openPalette": "打开命令面板"
@@ -1854,7 +1862,7 @@
   "userManager": {
     "title": "用户管理",
     "subtitle": "管理用户账户和权限",
-    "pageDescription": "管理 Libre WebUI 实例的用户账户、权限和访问控制。",
+    "pageDescription": "管理 SOVRANO 实例的用户账户、权限和访问控制。",
     "sections": {
       "users": "用户",
       "access": "访问与策略",
@@ -2268,7 +2276,7 @@
       "title": "暂无提供商调用",
       "description": "提供商或代理处理聊天、Work、嵌入、图像、语音、声音或视频请求后，请求将显示在此处。"
     },
-    "privacyNote": "提供商和代理请求的使用量在服务器上记录。Libre WebUI 存储提供商、模型、计时、状态和已报告的计数器——绝不存储提示词、响应、端点、凭据或提供商错误正文。Token 总量仅包含提供商返回使用元数据的调用。",
+    "privacyNote": "提供商和代理请求的使用量在服务器上记录。SOVRANO 存储提供商、模型、计时、状态和已报告的计数器——绝不存储提示词、响应、端点、凭据或提供商错误正文。Token 总量仅包含提供商返回使用元数据的调用。",
     "heatmap": {
       "title": "一年的活动",
       "description": "过去一年每日的提供商调用量，按当天使用最多的模型着色。",
@@ -2291,7 +2299,7 @@
   "systemPage": {
     "eyebrow": "管理",
     "title": "系统",
-    "description": "监控托管此 Libre WebUI 实例的机器和运行时。",
+    "description": "监控托管此 SOVRANO 实例的机器和运行时。",
     "updated": "已更新于 {{date}}",
     "refresh": "刷新系统信息",
     "loadFailed": "无法加载系统信息。",
@@ -2309,7 +2317,7 @@
     },
     "host": {
       "title": "主机与运行时",
-      "description": "操作系统、处理器和 Libre WebUI 进程详情。",
+      "description": "操作系统、处理器和 SOVRANO 进程详情。",
       "container": "容器运行时",
       "native": "原生运行时",
       "hostname": "主机名",
@@ -2317,7 +2325,7 @@
       "processor": "处理器",
       "logicalCpus": "逻辑 CPU",
       "loadAverage": "平均负载 · 1 / 5 / 15 分钟",
-      "libreVersion": "Libre WebUI",
+      "libreVersion": "SOVRANO",
       "nodeVersion": "Node.js",
       "process": "进程",
       "workingDirectory": "工作目录"
@@ -2369,7 +2377,7 @@
       "internal": "内部",
       "empty": "应用运行时未显示任何网络接口。"
     },
-    "securityNote": "此页面仅限管理员访问。服务器仅返回运行状态摘要：不会暴露环境变量、凭据、Docker 标签、挂载点、容器命令或 inspect 负载。当 Libre WebUI 在容器中运行时，如果本地套接字可用，主机级别的 CPU 和内存详情来自 Docker Engine；其他值描述的是应用运行时。",
+    "securityNote": "此页面仅限管理员访问。服务器仅返回运行状态摘要：不会暴露环境变量、凭据、Docker 标签、挂载点、容器命令或 inspect 负载。当 SOVRANO 在容器中运行时，如果本地套接字可用，主机级别的 CPU 和内存详情来自 Docker Engine；其他值描述的是应用运行时。",
     "work": {
       "title": "Work",
       "description": "所有用户的沙箱",
@@ -2553,9 +2561,9 @@
     "referenceTranscript": "准确的参考文字稿",
     "referenceTranscriptPlaceholder": "请准确输入参考录音中说出的内容…",
     "referenceAudioTooLarge": "参考音频不得大于 {{max}}。",
-    "cloneConsent": "仅在获得说话者许可后克隆其声音。该录音会发送给所选提供商以完成本次生成，Libre WebUI 不会保存录音。",
+    "cloneConsent": "仅在获得说话者许可后克隆其声音。该录音会发送给所选提供商以完成本次生成，SOVRANO 不会保存录音。",
     "saveVoiceProfile": "保存为可重复使用的声音",
-    "saveVoiceProfileDescription": "安全存储此参考录音及其文字稿。每当语音批次使用此声音时，Libre WebUI 都会将两者发送给所选提供商。",
+    "saveVoiceProfileDescription": "安全存储此参考录音及其文字稿。每当语音批次使用此声音时，SOVRANO 都会将两者发送给所选提供商。",
     "voiceProfileName": "已保存声音名称",
     "voiceProfileNamePlaceholder": "例如：我的声音",
     "voiceStorageConsent": "我确认已获得说话者许可，可以克隆和存储此声音。参考资料会一直保存，直到我将其删除。",
@@ -2849,7 +2857,7 @@
       "noModelSelected": "尚未选择兼容工作模式的模型。",
       "mentionAgents": "提及智能体",
       "engine": "引擎",
-      "libreModels": "Libre WebUI模型",
+      "libreModels": "SOVRANO模型",
       "strandsDisabled": "你的账户无法使用 Strands 引擎。",
       "modelLabel": "模型"
     },
@@ -3241,7 +3249,7 @@
     "title": "新功能",
     "releaseNotes": "版本说明",
     "cta": "好的，开始吧",
-    "starAsk": "喜欢 Libre WebUI？在 GitHub 上给我们一颗星吧"
+    "starAsk": "喜欢 SOVRANO？在 GitHub 上给我们一颗星吧"
   },
   "notes": {
     "title": "笔记",
@@ -3730,7 +3738,7 @@
     "description": "模型可以调用的工具服务器，以及你授予它们的批准。",
     "approvalNotice": "会改动对话之外数据的工具始终会请求批准，除非你已经给该工具授予了始终批准或本对话内的批准。",
     "registerServer": "注册服务器",
-    "registerHint": "Libre WebUI 会读取服务器一次，并固定它公开的工具。之后刷新服务器即可获取变更。",
+    "registerHint": "SOVRANO 会读取服务器一次，并固定它公开的工具。之后刷新服务器即可获取变更。",
     "editServer": "编辑服务器",
     "empty": "没有工具服务器",
     "emptyHintAdmin": "注册一个 OpenAPI 或 MCP 服务器，让模型有东西可以调用。",
@@ -4195,7 +4203,7 @@
   },
   "strands": {
     "title": "Strands",
-    "subtitle": "在你的 Libre WebUI 模型上运行的内置智能体引擎。",
+    "subtitle": "在你的 SOVRANO 模型上运行的内置智能体引擎。",
     "subtitleVersion": "内置智能体引擎，harness {{version}}。",
     "newSession": "新建会话",
     "sessions": "会话",
