@@ -88,8 +88,41 @@ interface BuiltinToolSpec {
   ): Promise<BuiltinToolResult>;
 }
 
+async function canUseWorkTools({
+  actor,
+}: BuiltinToolContext): Promise<boolean> {
+  const { userModel } = await import('../models/userModel.js');
+  const { userHasWorkAccess } = await import('./workAccessService.js');
+  const user = await userModel.getUserById(actor.userId);
+  return user?.status === 'active' && (await userHasWorkAccess(user));
+}
+
 const asString = (value: unknown): string =>
   typeof value === 'string' ? value : '';
+
+const calendarToolTimeSchema = {
+  anyOf: [{ type: 'string', format: 'date-time' }, { type: 'integer' }],
+};
+
+function readCalendarToolTime(value: unknown): number {
+  if (typeof value === 'number') return value;
+  if (typeof value !== 'string') return NaN;
+  const parts =
+    /^(\d{4})-(\d{2})-(\d{2})T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2})$/.exec(
+      value
+    );
+  if (!parts) return NaN;
+  const [, year, month, day] = parts;
+  // Date.parse normalizes dates such as February 30 rather than rejecting them.
+  const date = `${year}-${month}-${day}`;
+  const midnight = new Date(`${date}T00:00:00Z`);
+  if (
+    !Number.isFinite(midnight.getTime()) ||
+    !midnight.toISOString().startsWith(date)
+  )
+    return NaN;
+  return Date.parse(value);
+}
 
 const BUILTIN_TOOLS: readonly BuiltinToolSpec[] = [
   {
@@ -514,21 +547,25 @@ const BUILTIN_TOOLS: readonly BuiltinToolSpec[] = [
   {
     name: 'create_calendar_event',
     description:
-      'Create a calendar event. Times are epoch milliseconds. Requires approval.',
+      'Create a calendar event after approval. Use ISO 8601 times with an explicit UTC offset. Ask for the time zone if it is unclear. Confirm creation only after a successful tool result.',
     sideEffect: true,
     paramsSchema: {
       type: 'object',
       properties: {
         title: { type: 'string', description: 'The event title' },
         start_at: {
-          type: 'number',
-          description: 'Event start as epoch milliseconds',
+          ...calendarToolTimeSchema,
+          description:
+            'Event start, e.g. 2027-01-15T14:00:00-03:00, or epoch milliseconds',
         },
         end_at: {
-          type: 'number',
-          description: 'Optional event end as epoch milliseconds',
+          anyOf: [...calendarToolTimeSchema.anyOf, { type: 'null' }],
+          description: 'Optional event end, with the same format as start_at',
         },
-        notes: { type: 'string', description: 'Optional event notes' },
+        notes: {
+          type: ['string', 'null'],
+          description: 'Optional event notes',
+        },
         all_day: {
           type: 'boolean',
           description: 'Whether the event is all-day',
@@ -538,15 +575,23 @@ const BUILTIN_TOOLS: readonly BuiltinToolSpec[] = [
     },
     available: async () => true,
     execute: async (args, context) => {
-      const startAt = Number(args.start_at);
-      const endAt = args.end_at !== undefined ? Number(args.end_at) : undefined;
+      const startAt = readCalendarToolTime(args.start_at);
+      const endAt =
+        args.end_at == null ? undefined : readCalendarToolTime(args.end_at);
+      const title = asString(args.title).trim();
       if (
+        !title ||
+        (args.notes != null && typeof args.notes !== 'string') ||
+        (args.all_day != null && typeof args.all_day !== 'boolean') ||
         !Number.isSafeInteger(startAt) ||
+        !Number.isFinite(new Date(startAt).getTime()) ||
         (endAt !== undefined &&
-          (!Number.isSafeInteger(endAt) || endAt < startAt))
+          (!Number.isSafeInteger(endAt) ||
+            !Number.isFinite(new Date(endAt).getTime()) ||
+            endAt < startAt))
       ) {
         return {
-          text: 'start_at (and optional end_at) must be epoch milliseconds.',
+          text: 'A title and valid start are required. Use ISO 8601 with a UTC offset or epoch milliseconds; the end must be at or after the start.',
           isError: true,
           truncated: false,
         };
@@ -558,7 +603,7 @@ const BUILTIN_TOOLS: readonly BuiltinToolSpec[] = [
           context.actor,
           {
             id: randomUUID(),
-            title: asString(args.title),
+            title,
             ...(typeof args.notes === 'string' && args.notes
               ? { notes: args.notes }
               : {}),
@@ -610,6 +655,227 @@ const BUILTIN_TOOLS: readonly BuiltinToolSpec[] = [
       return deleted
         ? { text: 'Event deleted.', isError: false, truncated: false }
         : { text: 'Event not found.', isError: true, truncated: false };
+    },
+  },
+  {
+    name: 'list_automations',
+    description:
+      'List the current user’s automations and their status and next run.',
+    paramsSchema: {
+      type: 'object',
+      properties: {},
+      additionalProperties: false,
+    },
+    available: async () => true,
+    execute: async (_args, { actor }) => {
+      const { default: automationService } =
+        await import('./automationService.js');
+      const automations = await automationService.getAutomations(actor.userId);
+      const entries = automations
+        .slice(0, 25)
+        .map(({ id, name, status, nextRunAt }) => ({
+          id,
+          name,
+          status,
+          nextRunAt,
+        }));
+      return { ...bounded(JSON.stringify(entries)), isError: false };
+    },
+  },
+  {
+    name: 'list_notifications',
+    description: 'List the current user’s recent unread in-app notifications.',
+    paramsSchema: {
+      type: 'object',
+      properties: {},
+      additionalProperties: false,
+    },
+    available: async () => true,
+    execute: async (_args, { actor }) => {
+      const { notificationService } = await import('./notificationService.js');
+      const notifications = await notificationService.list(actor.userId, {
+        unreadOnly: true,
+        limit: 20,
+      });
+      return {
+        ...bounded(
+          JSON.stringify(
+            notifications.map(({ id, title, type, createdAt }) => ({
+              id,
+              title,
+              type,
+              createdAt,
+            }))
+          )
+        ),
+        isError: false,
+      };
+    },
+  },
+  {
+    name: 'list_personas',
+    description:
+      'List the current user’s persona names, identifiers and base models.',
+    paramsSchema: {
+      type: 'object',
+      properties: {},
+      additionalProperties: false,
+    },
+    available: async () => true,
+    execute: async (_args, { actor }) => {
+      const { personaService } = await import('./personaService.js');
+      const personas = await personaService.getBasicPersonas(actor.userId);
+      const entries = personas
+        .slice(0, 25)
+        .map(({ id, name, model }) => ({ id, name, model }));
+      return { ...bounded(JSON.stringify(entries)), isError: false };
+    },
+  },
+  {
+    name: 'read_persona_memory',
+    description:
+      'Read up to five core memories from the persona bound to this chat, owned by the current user.',
+    paramsSchema: {
+      type: 'object',
+      properties: {},
+      additionalProperties: false,
+    },
+    available: async () => true,
+    execute: async (_args, { actor, sessionId }) => {
+      const { default: chatService } = await import('./chatService.js');
+      const personaId = sessionId
+        ? (await chatService.getSession(sessionId, actor.userId))?.personaId
+        : undefined;
+      if (!personaId)
+        return {
+          text: 'This chat has no persona.',
+          isError: true,
+          truncated: false,
+        };
+      const { memoryService } = await import('./memoryService.js');
+      const memories = await memoryService.getCoreMemories(
+        actor.userId,
+        personaId,
+        5
+      );
+      return {
+        ...bounded(
+          JSON.stringify(
+            memories.map(({ content, timestamp }) => ({ content, timestamp }))
+          )
+        ),
+        isError: false,
+      };
+    },
+  },
+  {
+    name: 'list_work_tasks',
+    description:
+      'List the current user’s Work tasks and their workspace and run status.',
+    paramsSchema: {
+      type: 'object',
+      properties: {},
+      additionalProperties: false,
+    },
+    available: canUseWorkTools,
+    execute: async (_args, { actor }) => {
+      const { workTaskService } = await import('./workTaskService.js');
+      const tasks = await workTaskService.listTasks(actor.userId);
+      const entries = tasks
+        .slice(0, 25)
+        .map(({ id, title, status, hostPath }) => ({
+          id,
+          title,
+          status,
+          workspace: hostPath ? 'host-folder' : 'managed',
+        }));
+      return { ...bounded(JSON.stringify(entries)), isError: false };
+    },
+  },
+  {
+    name: 'list_workspace_files',
+    description:
+      'List files in a directory inside a Work task workspace owned by the current user.',
+    paramsSchema: {
+      type: 'object',
+      properties: {
+        task_id: { type: 'string' },
+        path: {
+          type: 'string',
+          description:
+            'Workspace-relative directory; defaults to the workspace root.',
+        },
+      },
+      required: ['task_id'],
+      additionalProperties: false,
+    },
+    available: canUseWorkTools,
+    execute: async (args, { actor }) => {
+      const taskId = asString(args.task_id).trim();
+      if (
+        !taskId ||
+        (args.path !== undefined && typeof args.path !== 'string')
+      ) {
+        return {
+          text: 'Provide a Work task id and an optional relative directory path.',
+          isError: true,
+          truncated: false,
+        };
+      }
+      const { workTaskService } = await import('./workTaskService.js');
+      const { workRuntimeService } = await import('./workRuntimeService.js');
+      const task = await workTaskService.requireMutableTaskRecord(
+        taskId,
+        actor.userId
+      );
+      const files = await workRuntimeService.listFiles(
+        task,
+        asString(args.path) || '.'
+      );
+      return { ...bounded(JSON.stringify(files)), isError: false };
+    },
+  },
+  {
+    name: 'get_workspace_git_status',
+    description:
+      'Check the Git branch and changes in a Work task workspace owned by the current user.',
+    paramsSchema: {
+      type: 'object',
+      properties: { task_id: { type: 'string' } },
+      required: ['task_id'],
+      additionalProperties: false,
+    },
+    available: canUseWorkTools,
+    execute: async (args, { actor }) => {
+      const taskId = asString(args.task_id).trim();
+      if (!taskId) {
+        return {
+          text: 'Provide a Work task id.',
+          isError: true,
+          truncated: false,
+        };
+      }
+      const { workTaskService } = await import('./workTaskService.js');
+      const { workRuntimeService } = await import('./workRuntimeService.js');
+      const task = await workTaskService.requireMutableTaskRecord(
+        taskId,
+        actor.userId
+      );
+      const { initialized, branch, detached, ahead, behind, changes } =
+        await workRuntimeService.getGitStatus(task);
+      return {
+        ...bounded(
+          JSON.stringify({
+            initialized,
+            branch,
+            detached,
+            ahead,
+            behind,
+            changes,
+          })
+        ),
+        isError: false,
+      };
     },
   },
   {
@@ -787,6 +1053,19 @@ export async function executeBuiltinTool(
   if (!(await tool.available(context))) {
     return {
       text: `The ${name} tool is not available to this account.`,
+      isError: true,
+      truncated: false,
+    };
+  }
+  if (
+    tool.paramsSchema.additionalProperties === false &&
+    Object.keys(args).some(
+      key =>
+        !Object.prototype.hasOwnProperty.call(tool.paramsSchema.properties, key)
+    )
+  ) {
+    return {
+      text: 'Tool arguments contain an unsupported field.',
       isError: true,
       truncated: false,
     };
