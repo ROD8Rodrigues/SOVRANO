@@ -8,15 +8,23 @@ node_modules/
 .env
 .env.*
 !.env.example
-!.env.production
+!/.env.production
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
 *.pem
 *.key
+*.crt
+*.cer
+*.der
 *.p12
 *.pfx
+.ssh/
+.aws/
+.netrc
+id_rsa*
+id_ed25519*
 
 # Build and package outputs
 dist/
@@ -57,11 +65,29 @@ data.sqlite
 *.sqlite-journal
 *.sqlite-wal
 *.sqlite-shm
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
 *.db
 *.db-journal
 *.db-wal
 *.db-shm
 *.json.backup
+.encryption_key
+.jwt_secret
+
+# Downloaded models and local inference state
+.ollama/
+.huggingface/
+*.gguf
+*.ggml
+*.safetensors
+*.ckpt
+*.onnx
+*.pth
+*.pt
+pytorch_model*.bin
 
 # Installed plugins and backend data
 backend/plugins/*
@@ -75,6 +101,7 @@ backend/data/data.sqlite-wal
 
 # Python environments and bytecode
 venv/
+.venv/
 examples/qwen-tts-server/venv/
 __pycache__/
 *.py[cod]
