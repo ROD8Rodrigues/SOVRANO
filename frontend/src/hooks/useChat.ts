@@ -412,6 +412,7 @@ export const useChat = (sessionId: string) => {
         thinkingTotal?: string;
         done: boolean;
         messageId?: string;
+        resetAttempt?: boolean;
       };
 
       // Use messageId from backend if provided, otherwise fall back to current streaming ID
@@ -429,6 +430,11 @@ export const useChat = (sessionId: string) => {
       }
 
       if (messageId) {
+        if (chunkData.resetAttempt) {
+          setToolActivities([]);
+          setActiveToolCalls([]);
+          setPendingToolApproval(null);
+        }
         // Always update the content buffer and UI immediately for responsive
         // streaming. WebSocket chunks carry the accumulated total; durable
         // replay events carry only their delta, and the buffer accumulates
@@ -638,11 +644,11 @@ export const useChat = (sessionId: string) => {
       setPendingToolApproval(null);
 
       if (completeData && messageId) {
-        // Ensure final update with the complete content
-        const finalContent =
-          streamingContentRef.current || completeData.content;
+        // A retry can emit deltas from more than one attempt. Use the
+        // committed answer, or reload it when it exceeded the event budget.
+        const finalContent = completeData.content;
         const finalThinking =
-          streamingThinkingRef.current || completeData.thinking;
+          completeData.thinking ?? streamingThinkingRef.current;
 
         // Use updateMessageWithStatistics to include generation statistics
         // The backend times the thinking phase for Ollama streams; the local
@@ -656,15 +662,20 @@ export const useChat = (sessionId: string) => {
                 thinking_duration_ms: thinkingDurationMs,
               }
             : completeData.statistics;
-        updateMessageWithStatistics(
-          sessionId,
-          messageId,
-          finalContent,
-          statistics,
-          completeData.providerMetadata,
-          finalThinking
-        );
-        if (announceCompletion) announceReplyFinished(finalContent);
+        if (completeData.truncated) {
+          void reloadCompletedDurableGeneration(sessionId, messageId);
+        } else {
+          updateMessageWithStatistics(
+            sessionId,
+            messageId,
+            finalContent,
+            statistics,
+            completeData.providerMetadata,
+            finalThinking
+          );
+        }
+        if (announceCompletion && finalContent)
+          announceReplyFinished(finalContent);
 
         // Bring a freshly generated artifact forward. Only the turn that just
         // finished passes through here, so historical messages never trigger
@@ -729,9 +740,19 @@ export const useChat = (sessionId: string) => {
         error: string;
         code?: string;
         sessionId?: string;
+        messageId?: string;
       };
+      if (errorData.sessionId && errorData.sessionId !== sessionId) return;
+      if (
+        errorData.messageId &&
+        errorData.messageId !== streamingMessageIdRef.current
+      )
+        return;
+      const failedMessageId = streamingMessageIdRef.current;
+      if (failedMessageId) removeMessage(sessionId, failedMessageId);
       setIsStreaming(false);
       resetVisibleStreamingMessage();
+      setStreamingMessageId(null);
       setIsGenerating(false);
       setActiveToolCalls([]);
       setPendingToolApproval(null);
@@ -1104,10 +1125,17 @@ export const useChat = (sessionId: string) => {
           return;
         }
         logger.error('Failed to send message:', error);
+        if (attemptedDurableAssistantId) {
+          removeMessage(sessionId, attemptedDurableAssistantId);
+          if (streamingMessageIdRef.current !== attemptedDurableAssistantId)
+            return;
+        }
         setIsStreaming(false);
         resetVisibleStreamingMessage();
         setStreamingMessageId(null);
         setIsGenerating(false);
+        setActiveToolCalls([]);
+        setPendingToolApproval(null);
         streamingMessageIdRef.current = null;
         streamingThinkingRef.current = '';
         toast.error(t('chat.toasts.sendFailed'));
@@ -1116,6 +1144,7 @@ export const useChat = (sessionId: string) => {
     [
       sessionId,
       addMessage,
+      removeMessage,
       updateMessage,
       setIsGenerating,
       resetVisibleStreamingMessage,

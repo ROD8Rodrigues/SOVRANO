@@ -237,7 +237,10 @@ const consumeSse = async (
   try {
     for (;;) {
       const { done, value } = await reader.read();
-      buffer += decoder.decode(value, { stream: !done }).replace(/\r\n/g, '\n');
+      buffer = (buffer + decoder.decode(value, { stream: !done })).replace(
+        /\r\n/g,
+        '\n'
+      );
       let boundary = buffer.indexOf('\n\n');
       while (boundary >= 0) {
         parse(buffer.slice(0, boundary));
@@ -286,9 +289,12 @@ export const streamDurableChatGeneration = async (input: {
       const result = await consumeSse(response, (cursor, payload) => {
         input.onEvent(payload);
         after = cursor;
+        failures = 0;
       });
       if (result.terminal) return;
-      failures = 0;
+      throw new Error(
+        'Chat event stream closed before the generation finished.'
+      );
     } catch (error) {
       if (input.signal.aborted) throw error;
       failures += 1;
@@ -309,6 +315,7 @@ export const streamDurableChatGeneration = async (input: {
         reject(input.signal.reason ?? new Error('Chat stream cancelled'));
       };
       input.signal.addEventListener('abort', abort, { once: true });
+      if (input.signal.aborted) abort();
     });
   }
 };
