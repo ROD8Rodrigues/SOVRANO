@@ -1145,7 +1145,7 @@ test('plugin routes require authentication and preserve non-admin generation set
             adminUser.id,
             'openai'
           ),
-          /API key not found/
+          /saved API key is not usable with the current provider configuration/
         );
       }
     );
@@ -1784,7 +1784,7 @@ test('environment credentials never reach imported or user-stored routes', async
             adminUser.id,
             pluginId
           ),
-          /API key not found/
+          /is set but is not used for this provider/
         );
         assert.equal(requests.length, 0);
 
@@ -1880,7 +1880,7 @@ test('environment credentials never reach imported or user-stored routes', async
             adminUser.id,
             pluginId
           ),
-          /API key not found/
+          /is set but is not used for this provider/
         );
         assert.equal(requests.length, 0);
       }
@@ -1984,7 +1984,7 @@ test('administrator definition retargeting revokes activation and cannot carry a
             user.id,
             pluginId
           ),
-          /API key not found/
+          /saved API key is not usable with the current provider configuration/
         );
         assert.equal(networkRequests.length, 0);
 
@@ -2559,7 +2559,7 @@ test('bundled-ID shadows cannot consume environment credentials', async () => {
         adminUser.id,
         pluginId
       ),
-      /API key not found/
+      /is set but is not used for this provider/
     );
     assert.equal(networkRequests.length, 0);
   };
@@ -2713,7 +2713,7 @@ test('environment fallback fails closed when bundled and writable directories al
             adminUser.id,
             pluginId
           ),
-          /API key not found/
+          /is set but is not used for this provider/
         );
         assert.equal(networkRequests.length, 0);
       }
