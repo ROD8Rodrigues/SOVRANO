@@ -678,10 +678,11 @@ router.post(
       // Report the outcome rather than only the catalog: without a usable API
       // key or a reachable provider the returned models are the previous ones,
       // and the caller must not present that as a refresh.
-      const result = await pluginService.discoverModelsResult(
-        id,
-        getRequestUserId(req)
-      );
+      const userId = getRequestUserId(req);
+      const result =
+        req.body?.testConnection === true
+          ? await pluginService.testChatConnection(id, userId)
+          : await pluginService.discoverModelsResult(id, userId);
 
       res.json({
         success: true,

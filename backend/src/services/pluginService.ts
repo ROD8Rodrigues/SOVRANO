@@ -95,6 +95,13 @@ import {
   type PluginStreamChunk,
 } from '../utils/pluginStreamAdapter.js';
 import {
+  claudConnectionError,
+  claudResponseError,
+  missingClaudKey,
+  SOVRANO_CLAUD_PLUGIN_ID,
+  SovranoClaudChatError,
+} from '../utils/sovranoClaud.js';
+import {
   applyModelEndpointTemplate,
   assertSafePluginEndpoint,
   buildPluginAuthHeaders,
@@ -110,12 +117,17 @@ import {
   isProviderHttpError,
   isProviderTimeout,
   providerRequest,
+  readBodyBounded,
 } from '../utils/providerFetch.js';
 import { createLogger } from '../utils/logger.js';
 import {
   isChatGenerationCancelled,
   throwIfChatGenerationCancelled,
 } from '../utils/chatCancellation.js';
+import {
+  ChatProviderError,
+  chatProviderHttpError,
+} from '../utils/chatProviderError.js';
 import { resolveBundledPluginsDir } from '../utils/packagePaths.js';
 import {
   BACKEND_DIRECTORY,
@@ -1661,6 +1673,13 @@ export class PluginService {
     return attempt;
   }
 
+  testChatConnection(
+    pluginId: string,
+    userId?: string
+  ): Promise<PluginModelDiscoveryResult> {
+    return this.runModelDiscovery(pluginId, userId, undefined);
+  }
+
   /**
    * Whether a plugin's catalog should be re-fetched. Missing catalogs are due
    * immediately; stored ones age out after the TTL. Both cases are gated by a
@@ -1860,7 +1879,7 @@ export class PluginService {
       return {
         models: definition.model_map,
         outcome: 'missing_credentials',
-        reason: this.describeMissingCredential(plugin),
+        reason: await this.describeMissingCredential(plugin, userId),
       };
     }
 
@@ -1942,7 +1961,13 @@ export class PluginService {
    * because that file can be edited to point the credential somewhere else — a
    * silent "no API key" hides that distinction from whoever set the variable.
    */
-  private describeMissingCredential(plugin: Plugin): string {
+  private async describeMissingCredential(
+    plugin: Plugin,
+    userId?: string
+  ): Promise<string> {
+    if (await pluginCredentialsService.hasStoredCredential(plugin.id, userId)) {
+      return 'The saved API key is not usable with the current provider configuration. Verify the endpoint and save the key again in Settings.';
+    }
     const keyEnv = plugin.auth.key_env;
     if (
       keyEnv &&
@@ -1952,23 +1977,44 @@ export class PluginService {
       return `${keyEnv} is set but is not used for this provider because it runs an installed definition instead of the bundled one. Save the key in the provider's settings, or remove the installed copy to fall back to the bundled provider.`;
     }
 
-    return 'No API key is configured for this provider.';
+    return 'API key not found for this provider. Save a provider credential in Settings.';
+  }
+
+  private async chatRequiresCredential(
+    plugin: Plugin,
+    endpoint: string,
+    userId?: string
+  ): Promise<boolean> {
+    if (!pluginRequiresApiKey(plugin)) return false;
+    if (
+      plugin.id !== SOVRANO_CLAUD_PLUGIN_ID ||
+      !this.usesTrustedBundledRouting(plugin) ||
+      !['localhost', '127.0.0.1', '[::1]'].includes(new URL(endpoint).hostname)
+    ) {
+      return true;
+    }
+    // The bundled Claud engine permits anonymous loopback when it has no key
+    // configured. Let the engine enforce its own policy. A withheld saved
+    // credential remains an error, even on loopback.
+    return pluginCredentialsService.hasStoredCredential(plugin.id, userId);
   }
 
   private async runModelDiscovery(
     pluginId: string,
     userId: string | undefined,
-    expectedRevision: number
+    expectedRevision: number | undefined
   ): Promise<PluginModelDiscoveryResult> {
     const plugin = await this.getPlugin(pluginId, userId);
     if (!plugin) {
       return { models: [], outcome: 'unavailable', reason: 'Plugin not found' };
     }
 
-    this.discoveryAttemptedAt.set(
-      this.discoveredModelsCacheKey(pluginId, userId || 'default'),
-      Date.now()
-    );
+    if (expectedRevision !== undefined) {
+      this.discoveryAttemptedAt.set(
+        this.discoveredModelsCacheKey(pluginId, userId || 'default'),
+        Date.now()
+      );
+    }
 
     const pluginVars = await this.getPluginVariables(plugin, userId);
     const { endpoint: effectiveEndpoint } = resolvePluginApiConfig(
@@ -1984,7 +2030,10 @@ export class PluginService {
     assertSafePluginEndpoint(modelsEndpoint, 'model discovery endpoint');
 
     const apiKey = await this.getApiKey(plugin, userId);
-    if (pluginRequiresApiKey(plugin) && !apiKey) {
+    if (
+      !apiKey &&
+      (await this.chatRequiresCredential(plugin, modelsEndpoint, userId))
+    ) {
       logger.debug(
         '[Plugin] Model discovery for %s has no usable API key; keeping the existing catalog',
         pluginId
@@ -1992,7 +2041,7 @@ export class PluginService {
       return {
         models: plugin.model_map,
         outcome: 'missing_credentials',
-        reason: this.describeMissingCredential(plugin),
+        reason: await this.describeMissingCredential(plugin, userId),
       };
     }
     const headers = buildPluginModelDiscoveryHeaders(
@@ -2033,6 +2082,9 @@ export class PluginService {
               BEDROCK_RUNTIME_CLAUDE_MODELS
             ).filter(id => !reported.has(id))
           );
+        }
+        if (expectedRevision === undefined) {
+          return { models, outcome: 'unchanged' };
         }
         // Providers that publish a context window are worth remembering: it is
         // the only way the application can say how full a conversation is.
@@ -2509,25 +2561,37 @@ export class PluginService {
     if (pluginId) {
       let plugin = await this.getPlugin(pluginId, userId);
       if (!plugin) {
-        throw new Error(`Plugin not found: ${pluginId}`);
+        throw new ChatProviderError(
+          'provider-not-found',
+          'Plugin not found. The selected provider is no longer installed.'
+        );
       }
       if (!(await this.isPluginActive(pluginId, userId))) {
-        throw new Error(`Plugin is not active: ${pluginId}`);
+        throw new ChatProviderError(
+          'provider-inactive',
+          'Plugin is not active. Enable the selected provider in Settings before using this model.'
+        );
       }
       if (!plugin.model_map.includes(model)) {
         plugin = await this.refreshMissingModel(plugin, userId);
         if (!plugin?.active || !plugin.model_map.includes(model)) {
-          throw new Error(
-            `Model ${model} is not supported by plugin ${pluginId}`
+          throw new ChatProviderError(
+            'provider-model-unavailable',
+            'The selected model is not supported by plugin. Refresh the provider catalog in Settings and reselect the model.'
           );
         }
       }
 
-      await this.resolveOperationEndpoint(plugin, userId);
+      const endpoint = await this.resolveOperationEndpoint(plugin, userId);
       const apiKey = await this.getApiKey(plugin, userId);
-      if (pluginRequiresApiKey(plugin) && !apiKey) {
-        throw new Error(
-          `API key not found for plugin ${pluginId} (save a provider credential in Settings)`
+      if (
+        !apiKey &&
+        (await this.chatRequiresCredential(plugin, endpoint, userId))
+      ) {
+        if (pluginId === SOVRANO_CLAUD_PLUGIN_ID) throw missingClaudKey();
+        throw new ChatProviderError(
+          'provider-credentials-missing',
+          await this.describeMissingCredential(plugin, userId)
         );
       }
 
@@ -2542,9 +2606,12 @@ export class PluginService {
       if (plugin.model_map.includes(model)) {
         // Local OpenAI-compatible servers can explicitly opt out of auth by
         // leaving both auth fields empty.
-        await this.resolveOperationEndpoint(plugin, userId);
+        const endpoint = await this.resolveOperationEndpoint(plugin, userId);
         const apiKey = await this.getApiKey(plugin, userId);
-        if (pluginRequiresApiKey(plugin) && !apiKey) {
+        if (
+          !apiKey &&
+          (await this.chatRequiresCredential(plugin, endpoint, userId))
+        ) {
           continue;
         }
 
@@ -2569,9 +2636,12 @@ export class PluginService {
     if (refreshedAnyCatalog) {
       for (const plugin of await this.getActivePlugins(userId)) {
         if (plugin.model_map.includes(model)) {
-          await this.resolveOperationEndpoint(plugin, userId);
+          const endpoint = await this.resolveOperationEndpoint(plugin, userId);
           const apiKey = await this.getApiKey(plugin, userId);
-          if (pluginRequiresApiKey(plugin) && !apiKey) {
+          if (
+            !apiKey &&
+            (await this.chatRequiresCredential(plugin, endpoint, userId))
+          ) {
             continue;
           }
           return plugin;
@@ -2605,13 +2675,23 @@ export class PluginService {
   async getPluginStatus(userId?: string): Promise<PluginStatus[]> {
     const plugins = await this.getAllPlugins(userId);
     return Promise.all(
-      plugins.map(async plugin => ({
-        id: plugin.id,
-        active: plugin.active || false,
-        available:
-          !pluginRequiresApiKey(plugin) ||
-          (await this.getApiKey(plugin, userId)) !== null,
-      }))
+      plugins.map(async plugin => {
+        const requiresCredential =
+          plugin.id === SOVRANO_CLAUD_PLUGIN_ID
+            ? await this.chatRequiresCredential(
+                plugin,
+                await this.resolveOperationEndpoint(plugin, userId),
+                userId
+              )
+            : pluginRequiresApiKey(plugin);
+        return {
+          id: plugin.id,
+          active: plugin.active || false,
+          available:
+            !requiresCredential ||
+            (await this.getApiKey(plugin, userId)) !== null,
+        };
+      })
     );
   }
 
@@ -2680,7 +2760,15 @@ export class PluginService {
     );
     assertSafePluginEndpoint(processedEndpoint, 'endpoint URL constructed');
     const apiKey = await this.getApiKey(activePlugin, userId);
-    if (pluginRequiresApiKey(activePlugin) && !apiKey) {
+    if (
+      !apiKey &&
+      (await this.chatRequiresCredential(
+        activePlugin,
+        processedEndpoint,
+        userId
+      ))
+    ) {
+      if (activePlugin.id === SOVRANO_CLAUD_PLUGIN_ID) throw missingClaudKey();
       throw new Error(
         `API key not found for plugin ${activePlugin.id} (save a provider credential in Settings)`
       );
@@ -2763,41 +2851,46 @@ export class PluginService {
         status: cancelled ? 'cancelled' : 'error',
         durationMs: Date.now() - startedAt,
       });
-      if (!cancelled) {
-        logger.error(`Plugin request failed for ${activePlugin.id}:`, error);
-      }
-
       if (cancelled) {
         throw error;
       }
 
-      if (error && typeof error === 'object' && 'response' in error) {
-        const httpError = error as {
-          response: {
-            status: number;
-            data?: { error?: string | { message?: string } };
-            statusText: string;
-          };
-        };
-        const providerError = httpError.response.data?.error;
-        // Most providers nest the message; some, Modal among them, send it
-        // as the error itself.
-        const detail =
-          typeof providerError === 'string'
-            ? providerError
-            : providerError?.message;
-        throw new Error(
-          `Plugin API error: ${httpError.response.status} - ${detail || httpError.response.statusText}`
-        );
-      } else if (error && typeof error === 'object' && 'request' in error) {
-        throw new Error(
-          `Plugin connection error: Unable to reach ${processedEndpoint}`
-        );
-      } else {
-        const errorMessage =
-          error instanceof Error ? error.message : 'Unknown error';
-        throw new Error(`Plugin error: ${errorMessage}`);
+      if (activePlugin.id === SOVRANO_CLAUD_PLUGIN_ID) {
+        if (isProviderHttpError(error)) {
+          throw claudResponseError(
+            error.response.data,
+            error.response.status,
+            error.response.headers['x-sovrano-request-id']
+          );
+        }
+        if (isProviderTimeout(error))
+          throw claudResponseError({ error: { code: 'request_timeout' } }, 504);
+        if (error instanceof ProviderNetworkError) throw claudConnectionError();
+        throw error;
       }
+
+      if (isProviderHttpError(error)) {
+        throw chatProviderHttpError(
+          error.response.status,
+          error.response.data,
+          error.response.headers['x-request-id']
+        );
+      }
+      if (isProviderTimeout(error)) {
+        throw new ChatProviderError(
+          'provider-timeout',
+          'The provider timed out during chat generation.',
+          true
+        );
+      }
+      if (error instanceof ProviderNetworkError) {
+        throw new ChatProviderError(
+          'provider-network',
+          'Could not connect to the configured provider endpoint.',
+          true
+        );
+      }
+      throw error;
     }
   }
 
@@ -2857,7 +2950,15 @@ export class PluginService {
         : templatedEndpoint;
     assertSafePluginEndpoint(processedEndpoint);
     const apiKey = await this.getApiKey(activePlugin, userId);
-    if (pluginRequiresApiKey(activePlugin) && !apiKey) {
+    if (
+      !apiKey &&
+      (await this.chatRequiresCredential(
+        activePlugin,
+        processedEndpoint,
+        userId
+      ))
+    ) {
+      if (activePlugin.id === SOVRANO_CLAUD_PLUGIN_ID) throw missingClaudKey();
       throw new Error(
         `API key not found for plugin ${activePlugin.id} (save a provider credential in Settings)`
       );
@@ -2888,8 +2989,8 @@ export class PluginService {
     );
     const payload = pluginRequest.payload;
     Object.assign(headers, pluginRequest.headers);
-    if (chatProtocol === 'openai' && apiMode !== 'responses') {
-      // Completion streams otherwise omit usage on OpenAI-compatible servers.
+    if (activePlugin.id === 'openai' && apiMode !== 'responses') {
+      // This optional OpenAI extension is not accepted by every compatible API.
       payload.stream_options = { include_usage: true };
     }
 
@@ -2923,7 +3024,10 @@ export class PluginService {
       }
     };
 
+    const timeout = AbortSignal.timeout(5 * 60_000);
+    const requestSignal = signal ? AbortSignal.any([signal, timeout]) : timeout;
     try {
+      const isClaud = activePlugin.id === SOVRANO_CLAUD_PLUGIN_ID;
       const response = await fetchPluginChat(
         activePlugin,
         processedEndpoint,
@@ -2933,34 +3037,66 @@ export class PluginService {
           headers,
           body: JSON.stringify(payload),
           redirect: 'error',
-          signal,
+          signal: requestSignal,
         }
-      );
+      ).catch(error => {
+        if (requestSignal.aborted || isChatGenerationCancelled(error, signal))
+          throw error;
+        if (isClaud) throw claudConnectionError();
+        throw new ChatProviderError(
+          'provider-network',
+          'Could not connect to the configured provider endpoint.',
+          true
+        );
+      });
+      const requestId =
+        response.headers.get('x-sovrano-request-id') ?? undefined;
+      if (!response.ok) {
+        const errorBody: unknown = await readBodyBounded(
+          response,
+          processedEndpoint,
+          64 * 1024
+        )
+          .then(bytes => JSON.parse(bytes.toString('utf8')))
+          .catch(() => null);
+        throwIfChatGenerationCancelled(requestSignal);
+        throw isClaud
+          ? claudResponseError(errorBody, response.status, requestId)
+          : chatProviderHttpError(
+              response.status,
+              errorBody,
+              response.headers.get('x-request-id') ?? undefined
+            );
+      }
 
       if (chatProtocol === 'anthropic') {
         yield* forward(streamAnthropicResponse(response));
       } else if (chatProtocol === 'gemini') {
         yield* forward(streamGeminiResponse(response, model));
-      } else if (apiMode === 'responses') {
+      } else if (
+        apiMode === 'responses' ||
+        response.headers.get('content-type')?.includes('application/json')
+      ) {
         const contentType = response.headers.get('content-type') || '';
         // The codex endpoint streams SSE without any content-type header.
         const streamedAnyway =
           activePlugin.id === CODEX_OAUTH_PLUGIN_ID && response.ok;
         if (!contentType.includes('text/event-stream') && !streamedAnyway) {
-          if (!response.ok) {
-            const errorText = await response.text();
-            throw new Error(
-              `Plugin API error: ${response.status} - ${errorText.slice(0, 200)}`
+          const json: unknown = await response.json();
+          if (!json || typeof json !== 'object' || 'error' in json) {
+            throw new ChatProviderError(
+              'provider-invalid-response',
+              'The provider returned an error document instead of chat output.'
             );
           }
           const normalized = convertProviderResponse(
             activePlugin,
-            (await response.json()) as Record<string, unknown>,
+            json as Record<string, unknown>,
             model,
             apiMode,
             providerStateScope
           );
-          const choice = normalized.choices[0];
+          const choice = normalized.choices?.[0];
           const message = choice?.message;
           if (typeof message?.content === 'string' && message.content) {
             yield { type: 'content', content: message.content };
@@ -3017,7 +3153,9 @@ export class PluginService {
             type: 'done',
             ...(incompleteReason
               ? { doneReason: `incomplete:${incompleteReason}` }
-              : {}),
+              : choice?.finish_reason
+                ? { doneReason: choice.finish_reason }
+                : {}),
             ...(normalized.providerMetadata
               ? { providerMetadata: normalized.providerMetadata }
               : {}),
@@ -3031,11 +3169,39 @@ export class PluginService {
           );
         }
       } else {
-        yield* forward(streamOpenAICompatibleResponse(response));
+        yield* forward(
+          streamOpenAICompatibleResponse(response, payload =>
+            isClaud
+              ? claudResponseError(payload, 502, requestId)
+              : new ChatProviderError(
+                  'provider-stream-error',
+                  'The provider reported an error during streaming.',
+                  true
+                )
+          )
+        );
       }
       status = 'success';
     } catch (error) {
       status = isChatGenerationCancelled(error, signal) ? 'cancelled' : 'error';
+      if (!signal?.aborted && timeout.aborted) {
+        status = 'error';
+        throw new ChatProviderError(
+          'provider-timeout',
+          'The provider stream exceeded the five-minute limit.',
+          true
+        );
+      }
+      if (
+        status === 'error' &&
+        activePlugin.id === SOVRANO_CLAUD_PLUGIN_ID &&
+        !(error instanceof SovranoClaudChatError)
+      ) {
+        throw new SovranoClaudChatError(
+          'sovrano-claud-stream-interrupted',
+          'A conexão foi interrompida durante a geração do SOVRANO Claud.'
+        );
+      }
       throw error;
     } finally {
       pluginUsageService.record({

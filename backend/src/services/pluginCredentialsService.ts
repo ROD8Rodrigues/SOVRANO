@@ -32,6 +32,14 @@ export interface PluginCredential {
 }
 
 class PluginCredentialsService {
+  async hasStoredCredential(
+    pluginId: string,
+    userId?: string
+  ): Promise<boolean> {
+    const row = await this.repository().find(pluginId, userId || 'default');
+    return Boolean(row?.api_key);
+  }
+
   /**
    * Get only the API key stored for a specific plugin and user.
    */

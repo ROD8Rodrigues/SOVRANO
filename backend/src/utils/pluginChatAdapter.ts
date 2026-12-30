@@ -388,6 +388,10 @@ export function getOpenAICompatibleThinkingParameters(
   plugin: Pick<Plugin, 'id'>,
   think: unknown
 ): Record<string, unknown> {
+  if (plugin.id === 'sovrano-claud') {
+    const preference = normalizeThinkingPreference(think);
+    return { think: preference !== undefined && preference !== false };
+  }
   if (
     plugin.id !== 'deepseek' &&
     plugin.id !== 'llama-cpp' &&
