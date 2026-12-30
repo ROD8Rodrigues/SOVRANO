@@ -864,6 +864,13 @@ test('ChatRequestService prepares target, persona prompt, and shared messages', 
     { role: 'system', content: 'Persona system' },
     { role: 'user', content: 'hello' },
   ]);
+  assert.deepEqual(
+    result.pluginMessages.map(({ role, content }) => ({ role, content })),
+    [
+      { role: 'system', content: 'Persona system' },
+      { role: 'user', content: 'hello' },
+    ]
+  );
 });
 
 test('streamPluginResponse emits chunks and appends formatted tool calls', async () => {
