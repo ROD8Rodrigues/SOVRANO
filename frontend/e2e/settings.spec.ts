@@ -389,6 +389,14 @@ test('provider model refresh failure preserves the catalog and unlocks retry', a
 test('parallel provider refreshes retain independent busy state', async ({
   page,
 }) => {
+  let finishCloud = () => {};
+  let finishGateway = () => {};
+  const cloudPending = new Promise<void>(resolve => {
+    finishCloud = resolve;
+  });
+  const gatewayPending = new Promise<void>(resolve => {
+    finishGateway = resolve;
+  });
   const [openAiCloud, localGateway] = createProviderWorkspacePlugins();
   localGateway.active = true;
   const mockApi = await mockLibreWebUiApi(page, {
@@ -399,7 +407,8 @@ test('parallel provider refreshes retain independent busy state', async ({
       'openai-cloud': ['gpt-refreshed'],
       'local-gateway': ['gateway-refreshed'],
     },
-    pluginDiscoveryDelayMs: 1_800,
+    beforePluginDiscovery: pluginId =>
+      pluginId === openAiCloud.id ? cloudPending : gatewayPending,
   });
   await openPluginSettings(page);
 
@@ -413,35 +422,38 @@ test('parallel provider refreshes retain independent busy state', async ({
     name: /Local AI Gateway/,
   });
 
-  await providerDetail
-    .getByRole('button', { name: 'Refresh models', exact: true })
-    .click();
-  await page.waitForTimeout(500);
-  await localProvider.click();
-  await providerDetail
-    .getByRole('button', { name: 'Refresh models', exact: true })
-    .click();
-  await expect
-    .poll(() => mockApi.pluginDiscoveryRequests)
-    .toEqual(['openai-cloud', 'local-gateway']);
-
-  await openAiProvider.click();
-  await expect(
-    catalog.getByText('gpt-refreshed', { exact: true })
-  ).toBeVisible();
-
-  await localProvider.click();
-  const localRefresh = providerDetail.getByRole('button', {
+  const refresh = providerDetail.getByRole('button', {
     name: 'Refresh models',
     exact: true,
   });
-  await expect(localRefresh).toBeDisabled();
-  await expect(localRefresh).toHaveAttribute('aria-busy', 'true');
-  await expect(
-    catalog.getByText('gateway-refreshed', { exact: true })
-  ).toBeVisible();
-  await expect(localRefresh).toBeEnabled();
-  await expect(localRefresh).toHaveAttribute('aria-busy', 'false');
+  try {
+    await refresh.click();
+    await localProvider.click();
+    await refresh.click();
+    await expect
+      .poll(() => mockApi.pluginDiscoveryRequests)
+      .toEqual(['openai-cloud', 'local-gateway']);
+
+    finishCloud();
+    await openAiProvider.click();
+    await expect(
+      catalog.getByText('gpt-refreshed', { exact: true })
+    ).toBeVisible();
+    await expect(refresh).toBeEnabled();
+
+    await localProvider.click();
+    await expect(refresh).toBeDisabled();
+    await expect(refresh).toHaveAttribute('aria-busy', 'true');
+    finishGateway();
+    await expect(
+      catalog.getByText('gateway-refreshed', { exact: true })
+    ).toBeVisible();
+    await expect(refresh).toBeEnabled();
+    await expect(refresh).toHaveAttribute('aria-busy', 'false');
+  } finally {
+    finishCloud();
+    finishGateway();
+  }
 });
 
 test('provider workspace is two-pane on desktop and stacked without overflow on mobile', async ({

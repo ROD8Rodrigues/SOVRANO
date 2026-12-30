@@ -580,6 +580,7 @@ type MockOptions = {
   pluginVariables?: Record<string, Record<string, MockPluginVariableValue>>;
   pluginDiscoveryResults?: Record<string, string[]>;
   pluginDiscoveryDelayMs?: number;
+  beforePluginDiscovery?: (pluginId: string) => Promise<void>;
   pluginDiscoveryFailures?: Record<string, string>;
   pluginVariableResetFailures?: number;
   pluginMutationRefreshDelayMs?: number;
@@ -2718,6 +2719,7 @@ export async function mockLibreWebUiApi(page: Page, options: MockOptions = {}) {
       if (pluginDiscoveryMatch && method === 'POST') {
         const pluginId = decodeURIComponent(pluginDiscoveryMatch[1]);
         pluginDiscoveryRequests.push(pluginId);
+        await options.beforePluginDiscovery?.(pluginId);
 
         const delayMs = options.pluginDiscoveryDelayMs ?? 0;
         if (delayMs > 0) {
