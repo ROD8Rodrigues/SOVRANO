@@ -69,6 +69,7 @@ import {
 } from '../utils/chatDocumentContext.js';
 import { ChatProviderSelectionError } from '../utils/chatProviderSelection.js';
 import { formatPluginStreamToolCalls } from '../utils/pluginStreaming.js';
+import { assertChatAnswer } from '../utils/chatProviderError.js';
 import { ResourcePolicyError } from '../utils/resourceLimits.js';
 import {
   abortChatGenerationOnResponseClose,
@@ -1256,6 +1257,12 @@ router.get(
                 subscription?.cursor ?? afterCursor,
                 {
                   type: 'error',
+                  messageId: generationId,
+                  code:
+                    current.errorCode ??
+                    (current.state === 'cancelled'
+                      ? 'chat-cancelled'
+                      : 'chat-generation-failed'),
                   error:
                     current.state === 'cancelled'
                       ? 'Chat generation was cancelled'
@@ -1555,6 +1562,7 @@ router.post(
 
         throwIfChatGenerationCancelled(signal);
 
+        assertChatAnswer(fullResponse);
         const statistics = extractStatistics(
           chatGenerationService.createStreamedChatResponse(
             session.model,
@@ -1645,6 +1653,7 @@ router.post(
 
           throwIfChatGenerationCancelled(signal);
 
+          assertChatAnswer(fullResponse);
           const toolContent = formatPluginStreamToolCalls(toolCalls);
           if (toolContent) {
             fullResponse += toolContent;
@@ -1793,6 +1802,7 @@ router.post(
         () => {
           if (signal.aborted || res.writableEnded) return;
           void (async () => {
+            assertChatAnswer(fullResponse);
             if (fullResponse || fullThinking) {
               await chatService.addMessage(
                 sessionId,

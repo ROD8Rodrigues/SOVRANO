@@ -20,6 +20,10 @@ import {
 import { extractStatistics } from '../utils/generationUtils.js';
 import { formatPluginStreamToolCalls } from '../utils/pluginStreaming.js';
 import { createChatStreamCoalescer } from '../utils/chatStreamCoalescer.js';
+import {
+  assertChatAnswer,
+  ChatProviderError,
+} from '../utils/chatProviderError.js';
 import agentCliService from './agentCliService.js';
 import chatGenerationService from './chatGenerationService.js';
 import { ChatRequestService } from './chatRequestService.js';
@@ -108,7 +112,12 @@ const boundCompletionPayload = (value: {
   delete withoutThinking.thinking;
   if (size(withoutThinking) <= BUDGET_BYTES) return withoutThinking;
 
-  return { ...withoutThinking, content: '' };
+  return {
+    type: 'done',
+    messageId: value.messageId,
+    content: '',
+    truncated: true,
+  };
 };
 
 /**
@@ -183,6 +192,7 @@ interface GeneratedAssistant {
   response: OllamaChatResponse;
   content: string;
   thinking?: string;
+  finishReason?: string;
 }
 
 interface DurableToolContext {
@@ -338,12 +348,14 @@ const streamGeneratedAssistant = async (
     let providerTimings:
       { promptMs?: number; predictedMs?: number } | undefined;
     const activePluginId = prepared.target.activePlugin.id;
+    let finishReason: string | undefined;
     const toolLoop = toolContext
       ? runPluginToolLoop({
           actor: toolContext.actor,
           sessionId: input.sessionId,
           assistantMessageId: input.assistantMessageId,
           catalog: toolContext.catalog,
+          deferMutationText: true,
           skillIds: toolContext.skillIds,
           sink: toolSink,
           signal: context.signal,
@@ -381,6 +393,7 @@ const streamGeneratedAssistant = async (
           if (chunk.timings)
             providerTimings = { ...providerTimings, ...chunk.timings };
         } else if (chunk.type === 'done') {
+          finishReason = chunk.doneReason;
           if (chunk.doneReason?.startsWith('incomplete:')) {
             throw new Error(
               `Provider returned an incomplete response (${chunk.doneReason.slice('incomplete:'.length) || 'unknown'})`
@@ -394,6 +407,7 @@ const streamGeneratedAssistant = async (
     }
     const toolContent = formatPluginStreamToolCalls(toolCalls);
     if (toolContent) {
+      assertChatAnswer(content, finishReason);
       content += toolContent;
       queuePublish(toolContent);
       await streamPublisher.drain();
@@ -441,6 +455,7 @@ const streamGeneratedAssistant = async (
       ),
       content,
       ...(thinking ? { thinking } : {}),
+      finishReason,
     };
   }
 
@@ -450,7 +465,6 @@ const streamGeneratedAssistant = async (
       ollamaMessages: prepared.ollamaMessages,
       pluginMessages: prepared.pluginMessages,
       userId: input.actorUserId,
-      pluginFallbackPolicy: 'allow',
       signal: context.signal,
     });
     content = generated.assistantContent;
@@ -473,6 +487,7 @@ const streamGeneratedAssistant = async (
       sessionId: input.sessionId,
       assistantMessageId: input.assistantMessageId,
       catalog: toolContext.catalog,
+      deferMutationText: true,
       skillIds: toolContext.skillIds,
       sink: toolSink,
       signal: context.signal,
@@ -519,6 +534,7 @@ const streamGeneratedAssistant = async (
       },
       content,
       ...(thinking ? { thinking } : {}),
+      finishReason: finalChunk.done_reason,
     };
   }
 
@@ -561,6 +577,7 @@ const streamGeneratedAssistant = async (
     },
     content,
     ...(thinking ? { thinking } : {}),
+    finishReason: finalResponse.done_reason,
   };
 };
 
@@ -596,6 +613,55 @@ class DurableChatGenerationService {
         false,
         'chat-message-conflict',
         'The assistant message identity is already in use'
+      );
+    }
+    // A recovered attempt cannot tell whether a previously started mutation
+    // committed. The running event is written before invoking the tool.
+    if (input.tools && context.attemptCount > 1) {
+      const jobs = getDurableJobRuntime().service;
+      let cursor = 0;
+      for (;;) {
+        const events = await jobs.replayEvents(cursor, {
+          streamId: streamId(input.sessionId),
+          subjectId: input.assistantMessageId,
+          limit: 100,
+        });
+        if (
+          events.some(event => {
+            const payload = event.payload as {
+              toolCall?: { sideEffect?: boolean; status?: string };
+            };
+            return (
+              event.eventType === 'chat.tool.v1' &&
+              payload.toolCall?.sideEffect === true &&
+              payload.toolCall.status === 'running'
+            );
+          })
+        ) {
+          throw new ChatProviderError(
+            'chat-tool-outcome-uncertain',
+            'An earlier attempt started a tool that changes data. Verify its result before repeating the request.'
+          );
+        }
+        if (events.length < 100) break;
+        cursor = events[events.length - 1].cursor;
+      }
+    }
+    if (context.attemptCount > 1) {
+      await context.assertSideEffectAllowed();
+      await append(
+        input,
+        'chat.stream.v1',
+        {
+          type: 'chunk',
+          messageId: input.assistantMessageId,
+          content: '',
+          total: '',
+          thinkingTotal: '',
+          done: false,
+          resetAttempt: true,
+        },
+        `attempt:${context.attemptCount}:reset`
       );
     }
 
@@ -746,6 +812,7 @@ class DurableChatGenerationService {
         context,
         toolContext
       );
+      assertChatAnswer(generated.content, generated.finishReason);
       await context.assertSideEffectAllowed();
       const authoritative = await chatService.getSession(
         input.sessionId,

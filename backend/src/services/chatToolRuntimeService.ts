@@ -118,6 +118,8 @@ export interface PluginToolLoopOptions {
    * Read-only tools and standing approvals behave the same either way.
    */
   approvals?: 'interactive' | 'deny';
+  /** Keep text from mutating rounds out of the displayed assistant answer. */
+  deferMutationText?: boolean;
   signal?: AbortSignal;
 }
 
@@ -388,6 +390,7 @@ export function runPluginToolLoop(options: PluginToolLoopOptions): {
 } {
   const state: PluginToolLoopState = { toolCalls: [], rounds: 0 };
   const tools = providerToolSpecs(options.catalog);
+  const canMutate = options.catalog.tools.some(tool => tool.sideEffect);
 
   async function* compose(): AsyncGenerator<PluginStreamChunk, void, unknown> {
     const forced = await boundSkillApprovals(options);
@@ -406,7 +409,10 @@ export function runPluginToolLoop(options: PluginToolLoopOptions): {
       // The final permitted round runs without tools so the model must
       // answer instead of requesting work nothing will execute.
       const roundTools = round < MAX_TOOL_ROUNDS ? tools : [];
+      const deferText =
+        options.deferMutationText && canMutate && roundTools.length > 0;
       const roundCalls: RoundToolCall[] = [];
+      const deferredText: PluginStreamChunk[] = [];
       let roundContent = '';
       let roundReasoning: string | undefined;
       let roundMetadata: Record<string, unknown> | undefined;
@@ -443,11 +449,18 @@ export function runPluginToolLoop(options: PluginToolLoopOptions): {
         }
         if (chunk.type === 'content' && chunk.content) {
           roundContent += chunk.content;
+          // A model may claim success in the same round that asks to run a
+          // tool. Only publish the answer from a round without tool calls.
+          if (deferText) {
+            deferredText.push(chunk);
+            continue;
+          }
         }
         yield chunk;
       }
 
       if (roundCalls.length === 0) {
+        yield* deferredText;
         if (sawUsage) {
           yield {
             type: 'usage',

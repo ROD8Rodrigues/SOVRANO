@@ -24,6 +24,7 @@ import {
   OPENAI_RESPONSES_STATE_SCOPE_METADATA_KEY,
 } from './openAIResponsesAdapter.js';
 import { extractPluginReasoningDetails } from './pluginResponse.js';
+import { ChatProviderError } from './chatProviderError.js';
 
 export interface PluginToolCall {
   id: string;
@@ -183,7 +184,8 @@ export function pluginContentChunks(
 }
 
 export async function* streamOpenAICompatibleResponse(
-  response: Awaited<ReturnType<typeof fetch>>
+  response: Awaited<ReturnType<typeof fetch>>,
+  streamError?: (payload: Record<string, unknown>) => Error
 ): AsyncGenerator<PluginStreamChunk, void, unknown> {
   if (!response.ok) {
     const errorText = await response.text();
@@ -201,7 +203,6 @@ export async function* streamOpenAICompatibleResponse(
   let buffer = '';
   const toolCallsInProgress = new Map<number, PluginToolCall>();
   let reasoningContent = '';
-  let completed = false;
   let doneReason: string | undefined;
 
   const completedToolCalls = (): PluginToolCall[] => {
@@ -218,39 +219,34 @@ export async function* streamOpenAICompatibleResponse(
   try {
     while (true) {
       const { done, value } = await reader.read();
-      if (done) break;
-
-      buffer += decoder.decode(value, { stream: true });
+      buffer += decoder.decode(value, { stream: !done });
+      if (done) buffer += '\n';
       const lines = buffer.split('\n');
       buffer = lines.pop() || '';
 
       for (const line of lines) {
         const trimmed = line.trim();
-        if (!trimmed || trimmed === 'data: [DONE]') {
-          if (trimmed === 'data: [DONE]') {
-            for (const toolCall of completedToolCalls()) {
-              yield { type: 'tool_call', toolCall };
-            }
-            toolCallsInProgress.clear();
-            completed = true;
-            yield { type: 'done', ...(doneReason ? { doneReason } : {}) };
+        if (!trimmed.startsWith('data:')) continue;
+        const data = trimmed.slice(5).trimStart();
+        if (data === '[DONE]') {
+          for (const toolCall of completedToolCalls()) {
+            yield { type: 'tool_call', toolCall };
           }
-          continue;
-        }
-
-        if (!trimmed.startsWith('data: ')) {
-          continue;
+          yield { type: 'done', ...(doneReason ? { doneReason } : {}) };
+          return;
         }
 
         let payload: Record<string, unknown>;
         try {
-          payload = JSON.parse(trimmed.slice(6)) as Record<string, unknown>;
+          payload = JSON.parse(data) as Record<string, unknown>;
         } catch {
           // Ignore malformed SSE payloads and keep the stream alive.
           continue;
         }
+        if (!payload || typeof payload !== 'object') continue;
         const providerError = pluginStreamError(payload);
         if (providerError) {
+          if (streamError) throw streamError(payload);
           throw new Error(`Plugin API error: ${providerError}`);
         }
         const usage = parseOpenAIUsage(payload.usage);
@@ -302,14 +298,20 @@ export async function* streamOpenAICompatibleResponse(
           }
         }
       }
+      if (done) break;
     }
 
-    if (!completed) {
-      for (const toolCall of completedToolCalls()) {
-        yield { type: 'tool_call', toolCall };
-      }
-      yield { type: 'done', ...(doneReason ? { doneReason } : {}) };
+    if (!doneReason) {
+      throw new ChatProviderError(
+        'provider-stream-interrupted',
+        'The provider stream closed before sending a completion marker.',
+        true
+      );
     }
+    for (const toolCall of completedToolCalls()) {
+      yield { type: 'tool_call', toolCall };
+    }
+    yield { type: 'done', doneReason };
   } finally {
     await reader.cancel().catch(() => undefined);
     reader.releaseLock();
@@ -960,7 +962,6 @@ export async function* streamAnthropicResponse(
   const toolCallsInProgress = new Map<number, PluginToolCall>();
   const thinkingBlocks = new Map<number, Record<string, unknown>>();
   let buffer = '';
-  let completed = false;
   let doneReason: string | undefined;
   let attachedThinking = false;
   let inputTokens: number | undefined;
@@ -1159,18 +1160,17 @@ export async function* streamAnthropicResponse(
             yield { type: 'tool_call', toolCall: attachThinking(toolCall) };
           }
           toolCallsInProgress.clear();
-          completed = true;
           yield { type: 'done', ...(doneReason ? { doneReason } : {}) };
+          return;
         }
       }
     }
 
-    if (!completed) {
-      for (const toolCall of toolCallsInProgress.values()) {
-        yield { type: 'tool_call', toolCall: attachThinking(toolCall) };
-      }
-      yield { type: 'done', ...(doneReason ? { doneReason } : {}) };
-    }
+    throw new ChatProviderError(
+      'provider-stream-interrupted',
+      'The Anthropic stream closed before sending its completion marker.',
+      true
+    );
   } finally {
     await reader.cancel().catch(() => undefined);
     reader.releaseLock();

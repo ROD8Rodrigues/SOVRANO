@@ -16,6 +16,7 @@
  */
 
 import type { Readable } from 'node:stream';
+import { StringDecoder } from 'node:string_decoder';
 import { getOllamaRuntimeConfig } from '../platform/ollamaRuntimeConfig.js';
 import {
   OllamaModel,
@@ -36,10 +37,17 @@ import {
 } from '../utils/ollamaModelDefaults.js';
 import {
   isProviderRequestCancelled,
+  isProviderHttpError,
+  isProviderTimeout,
+  ProviderNetworkError,
   providerRequest,
   type ProviderResponse,
   type ProviderResponseType,
 } from '../utils/providerFetch.js';
+import {
+  ChatProviderError,
+  chatProviderHttpError,
+} from '../utils/chatProviderError.js';
 import {
   isThinkingLevel,
   ollamaSupportsThinkingLevels,
@@ -860,6 +868,7 @@ export class OllamaService {
       });
 
       let buffer = '';
+      const decoder = new StringDecoder('utf8');
       await new Promise<void>(resolve => {
         let settled = false;
         const finish = (
@@ -885,39 +894,76 @@ export class OllamaService {
           );
         };
 
+        const readLine = (line: string) => {
+          if (!line.trim() || settled) return;
+          try {
+            const data = JSON.parse(line) as OllamaChatResponse & {
+              error?: string;
+            };
+            if (typeof data.error === 'string') {
+              finish(
+                'error',
+                undefined,
+                new ChatProviderError(
+                  'ollama-stream-error',
+                  'Ollama reported a generation error. Check the Ollama service logs.'
+                )
+              );
+              response.data.destroy();
+              return;
+            }
+            onChunk(data);
+            if (data.done) {
+              finish('complete', data);
+            }
+          } catch (parseError) {
+            logger.error('Failed to parse chunk:', parseError);
+            finish(
+              'error',
+              undefined,
+              new ChatProviderError(
+                'ollama-invalid-stream',
+                'Ollama returned an invalid chat stream.'
+              )
+            );
+            response.data.destroy();
+          }
+        };
         response.data.on('data', (chunk: Buffer) => {
           if (settled || signal?.aborted) return;
-          buffer += chunk.toString();
+          buffer += decoder.write(chunk);
           const lines = buffer.split('\n');
           buffer = lines.pop() || '';
-
-          for (const line of lines) {
-            if (!line.trim()) continue;
-            try {
-              const data = JSON.parse(line) as OllamaChatResponse;
-              onChunk(data);
-              if (data.done) {
-                finish('complete', data);
-                return;
-              }
-            } catch (parseError) {
-              logger.error('Failed to parse chunk:', parseError);
-            }
-          }
+          for (const line of lines) readLine(line);
         });
 
         response.data.once('error', (error: Error) => {
-          finish('error', undefined, error);
+          finish(
+            'error',
+            undefined,
+            isProviderTimeout(error)
+              ? new ChatProviderError(
+                  'provider-timeout',
+                  'Ollama stopped sending chat data before the timeout.',
+                  true
+                )
+              : error
+          );
         });
 
         response.data.once('end', () => {
+          if (!signal?.aborted) readLine(buffer + decoder.end());
           // A stream that ends without a done chunk was cut short.
           finish(
             'error',
             undefined,
             signal?.reason instanceof Error
               ? signal.reason
-              : new Error('Ollama stream ended before completion')
+              : new ChatProviderError(
+                  'provider-stream-interrupted',
+                  'Ollama stream ended before completion.',
+                  true
+                )
           );
         });
 
@@ -926,6 +972,34 @@ export class OllamaService {
       });
     } catch (error: unknown) {
       recordOnce(signal?.aborted ? 'cancelled' : 'error');
+      if (!signal?.aborted) {
+        if (isProviderHttpError(error)) {
+          onError(
+            chatProviderHttpError(error.response.status, error.response.data)
+          );
+          return;
+        }
+        if (isProviderTimeout(error)) {
+          onError(
+            new ChatProviderError(
+              'provider-timeout',
+              'Ollama timed out while opening the chat stream.',
+              true
+            )
+          );
+          return;
+        }
+        if (error instanceof ProviderNetworkError) {
+          onError(
+            new ChatProviderError(
+              'provider-network',
+              'Could not connect to the configured Ollama server.',
+              true
+            )
+          );
+          return;
+        }
+      }
       logger.error('Failed to generate chat stream response:', error);
       onError(
         new Error(

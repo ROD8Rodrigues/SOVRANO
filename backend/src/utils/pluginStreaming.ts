@@ -22,6 +22,7 @@ import {
   type WebSocketLike,
 } from './websocketMessages.js';
 import { throwIfChatGenerationCancelled } from './chatCancellation.js';
+import { assertChatAnswer } from './chatProviderError.js';
 
 export interface PluginStreamToolCall {
   id: string;
@@ -213,6 +214,7 @@ export async function streamPluginResponse({
         providerMetadata = chunk.providerMetadata
           ? { ...providerMetadata, ...chunk.providerMetadata }
           : providerMetadata;
+        assertChatAnswer(totalContent, chunk.doneReason);
         totalContent += formatPluginStreamToolCalls(toolCalls);
 
         sendAssistantChunk(ws, {
@@ -229,6 +231,7 @@ export async function streamPluginResponse({
   }
 
   throwIfChatGenerationCancelled(signal);
+  assertChatAnswer(totalContent);
 
   return {
     content: totalContent,

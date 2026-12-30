@@ -39,6 +39,7 @@ import type {
 import { createLogger } from '../utils/logger.js';
 import { normalizeChatProviderSelection } from '../utils/chatProviderSelection.js';
 import { throwIfChatGenerationCancelled } from '../utils/chatCancellation.js';
+import { assertChatAnswer } from '../utils/chatProviderError.js';
 import type { DecisionQuestions } from '../utils/decisionProtocol.js';
 import type { OllamaModelDefaults } from '../utils/ollamaModelDefaults.js';
 import { getDecisionService, type DecisionTarget } from './decisionService.js';
@@ -391,6 +392,7 @@ class ChatGenerationService {
           providerMetadata = chunk.providerMetadata;
         }
       }
+      assertChatAnswer(assistantContent);
       return {
         response: this.createStreamedChatResponse(
           target.actualModelName,
@@ -429,6 +431,7 @@ class ChatGenerationService {
           providerMetadata = chunk.providerMetadata;
         }
       }
+      assertChatAnswer(assistantContent);
       return {
         response: this.createStreamedChatResponse(
           target.actualModelName,
@@ -465,6 +468,10 @@ class ChatGenerationService {
         }
         const assistantContent =
           this.extractPluginAssistantContent(pluginResponse);
+        assertChatAnswer(
+          assistantContent,
+          pluginResponse.choices[0]?.finish_reason
+        );
         const assistantThinking =
           extractPluginAssistantThinking(pluginResponse);
 
@@ -496,6 +503,7 @@ class ChatGenerationService {
           signal,
           { userId }
         );
+        assertChatAnswer(response.message.content, response.done_reason);
         return {
           response,
           assistantContent: response.message.content,
@@ -513,6 +521,7 @@ class ChatGenerationService {
       signal,
       { userId }
     );
+    assertChatAnswer(response.message.content, response.done_reason);
     return {
       response,
       assistantContent: response.message.content,

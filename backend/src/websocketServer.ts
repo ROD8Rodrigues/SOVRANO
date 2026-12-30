@@ -106,6 +106,7 @@ import {
   isChatGenerationCancelled,
   throwIfChatGenerationCancelled,
 } from './utils/chatCancellation.js';
+import { assertChatAnswer } from './utils/chatProviderError.js';
 import { getPlatformRuntimeConfig } from './platform/coordination/service.js';
 import {
   acquireSharedCapacity,
@@ -942,6 +943,7 @@ export function registerWebSocketServer(
 
               throwIfChatGenerationCancelled(generationSignal);
 
+              assertChatAnswer(assistantContent);
               // Save the complete assistant message (skip for private sessions)
               if (
                 (assistantContent || assistantThinking) &&
@@ -1140,6 +1142,7 @@ export function registerWebSocketServer(
             }
           }
 
+          assertChatAnswer(assistantContent);
           // Save the complete assistant message with the provided ID (skip for private sessions)
           if ((assistantContent || assistantThinking) && assistantMessageId) {
             const completion =

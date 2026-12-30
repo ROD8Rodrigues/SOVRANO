@@ -32,7 +32,12 @@ import {
 } from '../coordination/sharedAdmission.js';
 import type { CoordinationLease, Coordinator } from '../coordination/types.js';
 import { createLogger } from '../../utils/logger.js';
-import { DurableJobExecutionError } from './durableJobTypes.js';
+import {
+  DurableJobError,
+  DurableJobExecutionError,
+} from './durableJobTypes.js';
+import { SovranoClaudChatError } from '../../utils/sovranoClaud.js';
+import { ChatProviderError } from '../../utils/chatProviderError.js';
 import type { DurableJobHandler } from './embeddedDurableJobWorker.js';
 import {
   EVAL_RUN_JOB_TYPE,
@@ -938,8 +943,37 @@ const generateChat: DurableJobHandler = async context => {
   try {
     await durableChatGenerationService.execute(input, context);
   } catch (error) {
-    if (error instanceof DurableJobExecutionError || context.signal.aborted) {
+    if (
+      error instanceof DurableJobExecutionError ||
+      error instanceof DurableJobError ||
+      context.signal.aborted
+    ) {
       throw error;
+    }
+    if (error instanceof SovranoClaudChatError) {
+      handlerLogger.warn(
+        'SOVRANO Claud: generation=%s code=%s request=%s',
+        input.assistantMessageId,
+        error.code,
+        error.requestId ?? '-'
+      );
+      throw new DurableJobExecutionError(
+        false,
+        error.code.replace(/_/g, '-'),
+        error.message
+      );
+    }
+    if (error instanceof ChatProviderError) {
+      handlerLogger.warn(
+        'Chat generation %s: %s',
+        input.assistantMessageId,
+        error.message
+      );
+      throw new DurableJobExecutionError(
+        error.retryable,
+        error.code,
+        error.message
+      );
     }
     // The stored job record keeps only a sanitized summary; without this line
     // the real failure is unrecoverable from any log or table.

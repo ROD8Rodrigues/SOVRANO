@@ -31,6 +31,7 @@ import type {
   PluginResponse,
   ProviderToolSpec,
 } from '../types/index.js';
+import { ChatProviderError } from './chatProviderError.js';
 import type { PluginStreamChunk } from './pluginStreamAdapter.js';
 import {
   fitThinkingBudget,
@@ -650,8 +651,8 @@ export async function* streamGeminiResponse(
   try {
     while (true) {
       const { done, value } = await body.read();
-      if (done) break;
-      buffer += decoder.decode(value, { stream: true });
+      buffer += decoder.decode(value, { stream: !done });
+      if (done) buffer += '\n';
       const lines = buffer.split('\n');
       buffer = lines.pop() || '';
       for (const line of lines) {
@@ -666,6 +667,14 @@ export async function* streamGeminiResponse(
         }
         if (payload) yield* reader.read(payload);
       }
+      if (done) break;
+    }
+    if (!reader.doneReason) {
+      throw new ChatProviderError(
+        'provider-stream-interrupted',
+        'The Gemini stream closed without a finish reason.',
+        true
+      );
     }
     yield reader.done();
   } finally {
