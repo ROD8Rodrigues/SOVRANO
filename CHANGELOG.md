@@ -9,11 +9,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### ✨ New Features
 
+- Test chat-provider connections from Settings without updating the saved model catalog or generating a reply.
+- Use chat tools to consult account automations, notifications, personas, persona memory, and authorized Work tasks, directories, and Git status.
+
 ### 🔧 Improvements
+
+- Calendar tool calls support ISO 8601 timestamps with an explicit offset, and Chat waits for the result before showing the model's confirmation.
 
 ### 🐛 Bug Fixes
 
+- Report unusable saved credentials, provider HTTP failures, timeouts, and interrupted streams without saving an empty assistant message.
+- Clear live chat state after cancellation or failure and prevent retries from repeating a tool mutation with an uncertain outcome.
+- Connect to the bundled SOVRANO Claud provider in loopback mode when its local engine allows requests without a key.
+
 ### 📚 Documentation
+
+- Document separately installed model weights and the live local chat checks.
 
 ## [0.47.0] - 2026-12-22
 

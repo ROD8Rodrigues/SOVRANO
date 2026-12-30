@@ -26,6 +26,29 @@ Libre WebUI uses plugins to connect external AI providers and model capabilities
 
 Plugins can expose static model maps and, where supported, refresh available models from provider APIs.
 
+For a chat provider, **Test connection** in the provider's model catalog
+queries the authenticated model-list endpoint using the saved settings. It
+does not change the local catalog or generate a billable chat reply.
+**Refresh models** updates the cached catalog. A successful catalog check
+does not certify inference access, available quota, or tool support for
+every model. For native Ollama, use the connection test in Model Manager.
+
+If a saved credential becomes unusable after a change to provider routing
+or authentication, verify the destination and save the credential again in
+Settings. The server does not send keys that were bound to a different
+configuration. Chat surfaces provider authentication, request, network,
+timeout, and empty-output failures without exposing raw provider error
+bodies as job messages. Plugin streams have a five-minute deadline per
+provider request, separate from the approval window between tool rounds.
+
+The bundled SOVRANO Claud manifest uses the engine's public ID
+`sovrano-claud`. Its default chat endpoint is
+`http://localhost:8000/v1/chat/completions`; the engine chooses its own
+installed backing models. The bundled adapter can connect without a key
+on loopback only when no key is saved and the engine allows it. For remote
+endpoints or an engine configured to require authentication, save the
+engine's key as the SOVRANO Claud provider credential.
+
 ## Built-In Provider Families
 
 Libre WebUI includes provider definitions for common services:

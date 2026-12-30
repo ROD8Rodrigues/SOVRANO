@@ -226,6 +226,11 @@ other deployment profiles are documented in [`docs/23-DOCKER.md`](docs/23-DOCKER
 
 Ollama is the default local-inference path.
 
+Model weights are installed separately and are not part of this Git
+repository. Use Ollama to pull models or to import a compatible GGUF. For
+Hugging Face catalog browsing and compatible `hf.co/...` pulls, see the
+[Hugging Face Hub guide](docs/29-HUGGINGFACE_HUB.md).
+
 1. Install [Ollama](https://ollama.com).
 2. Start Ollama. The default API address is `http://localhost:11434`.
 3. Pull a chat model:

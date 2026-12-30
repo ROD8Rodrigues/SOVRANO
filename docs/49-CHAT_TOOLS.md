@@ -41,7 +41,7 @@ collections restrict what the model sees for sessions using that profile.
 
 ## Built-in tools
 
-Thirteen first-party tools ship with Chat (all read-only except the
+First-party tools ship with Chat (all read-only except the
 note and calendar mutation tools, which go through the side-effect
 approval flow):
 
@@ -72,9 +72,33 @@ approval flow):
 - `list_calendar_events` — lists the user's calendar events, own and
   shared, in an epoch-millisecond range.
 - `create_calendar_event` — creates a calendar event (side-effecting,
-  requires approval).
+  requires approval). Pass a timestamp with an explicit UTC offset, or
+  an integer Unix timestamp in milliseconds.
 - `delete_calendar_event` — deletes one calendar event by id
   (side-effecting, requires approval).
+- `list_automations` and `list_notifications` — list the current account's
+  automation status and recent unread notifications.
+- `list_personas` and `read_persona_memory` — list owned personas and read
+  core memories owned by the current user for the persona bound to this chat.
+- `list_work_tasks`, `list_workspace_files` and `get_workspace_git_status` —
+  list the current account's Work tasks, browse directory entries, or inspect
+  Git status inside a task's workspace. They require Work access. Paths are
+  resolved by the existing Work runtime.
+
+The chat publishes the answer after tool results return. If a worker loses
+its lease after recording the start of a mutation, a replacement worker
+will not repeat that mutation. Inspect the tool result or the affected
+resource before submitting the request again.
+
+For a live smoke test, run `npm run test:chat:live` against a
+disposable local instance with a fresh administrator account, native Ollama,
+and `qwen3:1.7b` installed. Enable tools for administrators and keep remote
+plugins inactive and unconfigured for this test. Set `SOVRANO_TEST_URL`,
+`SOVRANO_TEST_USERNAME`, and `SOVRANO_TEST_PASSWORD`; set
+`SOVRANO_TEST_OLLAMA_MODEL` to use a different installed tool-capable model.
+The test creates a real calendar event in the disposable instance.
+Set `SOVRANO_TEST_CLAUD=1` to also check the local SOVRANO Claud engine's
+published model alias and real streaming integration.
 
 ## Tool servers
 
