@@ -83,7 +83,7 @@ interface SettingsPluginsTabProps {
   onExportPlugin: (pluginId: string) => void;
   onSaveApiKey: (pluginId: string) => void;
   onDeleteApiKey: (pluginId: string) => void;
-  onRefreshModels: (pluginId: string) => void;
+  onRefreshModels: (pluginId: string, testConnection?: boolean) => void;
 }
 
 export function SettingsPluginsTab({
@@ -416,7 +416,9 @@ export function SettingsPluginsTab({
                   onActivate={() => onActivatePlugin(selectedPlugin.id)}
                   onExport={() => onExportPlugin(selectedPlugin.id)}
                   onDelete={() => onDeletePlugin(selectedPlugin.id)}
-                  onRefreshModels={() => onRefreshModels(selectedPlugin.id)}
+                  onRefreshModels={testConnection =>
+                    onRefreshModels(selectedPlugin.id, testConnection)
+                  }
                   onApiKeyChange={apiKey =>
                     onPluginApiKeyChange(selectedPlugin.id, apiKey)
                   }
@@ -466,7 +468,7 @@ interface ProviderDetailProps {
   onActivate: () => void;
   onExport: () => void;
   onDelete: () => void;
-  onRefreshModels: () => void;
+  onRefreshModels: (testConnection?: boolean) => void;
   onApiKeyChange: (apiKey: string) => void;
   onShowApiKeyChange: (show: boolean) => void;
   onSaveApiKey: () => void;
@@ -692,7 +694,7 @@ interface ProviderModelCatalogProps {
   catalog: PluginProviderCatalogEntry[];
   canRefresh: boolean;
   refreshing: boolean;
-  onRefresh: () => void;
+  onRefresh: (testConnection?: boolean) => void;
 }
 
 function ProviderModelCatalog({
@@ -720,22 +722,33 @@ function ProviderModelCatalog({
           </p>
         </div>
         {canRefresh && (
-          <Button
-            variant='outline'
-            size='sm'
-            onClick={onRefresh}
-            disabled={refreshing}
-            aria-busy={refreshing}
-          >
-            {refreshing ? (
-              <Loader2 className='h-4 w-4 animate-spin' />
-            ) : (
-              <RefreshCw className='h-4 w-4' />
-            )}
-            {t('settings.plugins.refreshModels', {
-              defaultValue: 'Refresh models',
-            })}
-          </Button>
+          <div className='flex flex-wrap gap-2'>
+            <Button
+              variant='outline'
+              size='sm'
+              onClick={() => onRefresh(true)}
+              disabled={refreshing}
+              aria-busy={refreshing}
+            >
+              {t('modelManager.advanced.testConnection')}
+            </Button>
+            <Button
+              variant='outline'
+              size='sm'
+              onClick={() => onRefresh()}
+              disabled={refreshing}
+              aria-busy={refreshing}
+            >
+              {refreshing ? (
+                <Loader2 className='h-4 w-4 animate-spin' />
+              ) : (
+                <RefreshCw className='h-4 w-4' />
+              )}
+              {t('settings.plugins.refreshModels', {
+                defaultValue: 'Refresh models',
+              })}
+            </Button>
+          </div>
         )}
       </div>
 

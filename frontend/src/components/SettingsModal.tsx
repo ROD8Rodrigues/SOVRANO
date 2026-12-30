@@ -1235,11 +1235,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     ]);
   };
 
-  const handleRefreshPluginModels = async (id: string) => {
+  const handleRefreshPluginModels = async (
+    id: string,
+    testConnection = false
+  ) => {
     if (refreshingPluginIds[id]) return;
     setRefreshingPluginIds(current => ({ ...current, [id]: true }));
     try {
-      const response = await pluginApi.discoverModels(id);
+      const response = await pluginApi.discoverModels(id, testConnection);
       if (!response.success || !response.data) {
         toast.error(
           response.error || t('settings.plugins.modelCatalogRefreshFailed')
@@ -1247,13 +1250,15 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         return;
       }
 
-      await Promise.all([loadPlugins(), loadModels()]);
+      if (!testConnection) await Promise.all([loadPlugins(), loadModels()]);
 
       // The provider is not always reachable, and the returned catalog is then
       // the previous one. Say which of those happened instead of always
       // confirming a refresh.
       const { outcome, models, reason } = response.data;
-      if (outcome === 'updated') {
+      if (testConnection && outcome === 'unchanged') {
+        toast.success(t('common.success'));
+      } else if (outcome === 'updated') {
         toast.success(
           t('settings.plugins.modelCatalogUpdated', { count: models.length })
         );

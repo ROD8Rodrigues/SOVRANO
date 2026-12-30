@@ -175,7 +175,8 @@ export const pluginApi = {
   },
 
   discoverModels: (
-    id: string
+    id: string,
+    testConnection = false
   ): Promise<ApiResponse<PluginModelDiscoveryResult>> => {
     if (isDemoMode()) {
       return createDemoResponse<PluginModelDiscoveryResult>({
@@ -184,7 +185,10 @@ export const pluginApi = {
       });
     }
     return api
-      .post(`/plugins/discover/${encodeURIComponent(id)}`)
+      .post(
+        `/plugins/discover/${encodeURIComponent(id)}`,
+        testConnection ? { testConnection: true } : undefined
+      )
       .then(res => res.data);
   },
 
