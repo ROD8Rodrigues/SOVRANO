@@ -379,6 +379,14 @@ export class ChatRequestService {
       personaSystemPrompt: resolvedPersonaSystemPrompt,
       pluginVariables: target.pluginVariables,
     });
+    if (resolvedPersonaSystemPrompt) {
+      preparedMessages.pluginMessages.unshift({
+        id: 'system-persona',
+        role: 'system',
+        content: resolvedPersonaSystemPrompt,
+        timestamp: Date.now(),
+      });
+    }
 
     return {
       target,
